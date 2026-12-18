@@ -1,6 +1,6 @@
 import { Loading, type ParentProps } from 'solid-js';
 
-export type RouterLoadingProps = {} & ParentProps;
+export type RouterLoadingProps = ParentProps<{}>;
 
 export function RouterLoading(props: RouterLoadingProps) {
   return (
