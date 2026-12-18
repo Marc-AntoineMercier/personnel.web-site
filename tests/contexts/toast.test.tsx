@@ -10,7 +10,6 @@ import {
   type ToastContextValue,
 } from '@/contexts';
 
-/** Renders a provider and hands back the context value it exposes. */
 function setup(config: ToastConfig = {}) {
   let ctx!: ToastContextValue;
 

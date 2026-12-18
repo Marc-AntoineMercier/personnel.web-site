@@ -9,7 +9,6 @@ import {
   type ToastContextValue,
 } from '@/contexts';
 
-/** Renders a provider (which mounts the <Toaster />) and returns its context. */
 function setup(config: ToastConfig = {}) {
   let ctx!: ToastContextValue;
 
