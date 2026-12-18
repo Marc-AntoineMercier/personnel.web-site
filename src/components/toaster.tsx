@@ -43,7 +43,7 @@ export function ToastItem(props: ToastItemProps) {
           class="-m-1 rounded p-1 text-lg leading-none opacity-60 hover:opacity-100"
           onClick={() => toast.dismiss(props.toast.id)}
         >
-          <X />
+          <X class="h-4 w-4" />
         </button>
       </Show>
     </div>
