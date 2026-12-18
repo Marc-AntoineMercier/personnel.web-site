@@ -1,11 +1,11 @@
 import { For, Show } from 'solid-js';
-// Imported from the file, not the `@/contexts` barrel, to avoid a cycle.
 import { useToast } from '@/contexts/toast/toast.context';
 import type {
   Toast,
   ToastPosition,
   ToastType,
 } from '@/contexts/toast/toast.types';
+import { X } from '@lucide/solid';
 
 const typeClasses: Record<ToastType, string> = {
   info: 'border-sky-300 bg-sky-50 text-sky-900',
@@ -25,7 +25,6 @@ const positionClasses: Record<ToastPosition, string> = {
 export type ToastItemProps = { toast: Toast };
 
 export function ToastItem(props: ToastItemProps) {
-  // Keep the context object whole: `config` is made of lazy getters.
   const toast = useToast();
 
   return (
@@ -44,14 +43,13 @@ export function ToastItem(props: ToastItemProps) {
           class="-m-1 rounded p-1 text-lg leading-none opacity-60 hover:opacity-100"
           onClick={() => toast.dismiss(props.toast.id)}
         >
-          ×
+          <X class="h-4 w-4" />
         </button>
       </Show>
     </div>
   );
 }
 
-/** Rendered by `<ToastProvider>`; there is no need to mount it yourself. */
 export function Toaster() {
   const toast = useToast();
 
