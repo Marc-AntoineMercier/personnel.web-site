@@ -1,17 +1,14 @@
-import { createStore, onCleanup, type ParentProps } from 'solid-js';
-// Imported from the file, not the `@/components` barrel, to avoid a cycle.
-import { Toaster } from '@/components/toaster';
-import {
-  DEFAULT_TOAST_CONFIG,
-  ToastContext,
-  type ResolvedToastConfig,
-  type Toast,
-  type ToastConfig,
-  type ToastContextValue,
-  type ToastOptions,
-} from './toast.context';
+import { createStore, onCleanup } from 'solid-js';
+import { DEFAULT_TOAST_CONFIG } from './toast.context';
+import type {
+  ResolvedToastConfig,
+  Toast,
+  ToastConfig,
+  ToastContextValue,
+  ToastOptions,
+} from './toast.types';
 
-function createToasts(props: ToastConfig): ToastContextValue {
+export function createToasts(props: ToastConfig): ToastContextValue {
   const config: ResolvedToastConfig = {
     get defaultDuration() {
       return props.defaultDuration ?? DEFAULT_TOAST_CONFIG.defaultDuration;
@@ -68,7 +65,6 @@ function createToasts(props: ToastConfig): ToastContextValue {
       duration: options.duration ?? config.defaultDuration,
     };
 
-    // Toasts pushed out by `maxToasts` — their timers must go too.
     const evicted: number[] = [];
 
     setToasts((s) => {
@@ -92,7 +88,6 @@ function createToasts(props: ToastConfig): ToastContextValue {
     return id;
   }
 
-  // No timer must outlive the provider.
   onCleanup(clearAllTimers);
 
   return {
@@ -106,17 +101,4 @@ function createToasts(props: ToastConfig): ToastContextValue {
     dismiss,
     clear,
   };
-}
-
-/**
- * Mount once, above everything that raises toasts. It renders the
- * `<Toaster />` itself, so there is nothing else to mount.
- */
-export function ToastProvider(props: ParentProps<ToastConfig>) {
-  return (
-    <ToastContext value={createToasts(props)}>
-      {props.children}
-      <Toaster />
-    </ToastContext>
-  );
 }

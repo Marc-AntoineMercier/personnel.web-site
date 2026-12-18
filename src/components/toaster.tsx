@@ -1,11 +1,11 @@
 import { For, Show } from 'solid-js';
 // Imported from the file, not the `@/contexts` barrel, to avoid a cycle.
-import {
-  useToast,
-  type Toast,
-  type ToastPosition,
-  type ToastType,
-} from '@/contexts/toast.context';
+import { useToast } from '@/contexts/toast/toast.context';
+import type {
+  Toast,
+  ToastPosition,
+  ToastType,
+} from '@/contexts/toast/toast.types';
 
 const typeClasses: Record<ToastType, string> = {
   info: 'border-sky-300 bg-sky-50 text-sky-900',
