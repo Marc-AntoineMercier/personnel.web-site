@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "name": "Français"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "home": {
+    "title": "Bonjour",
+    "greeting": "Bienvenue, {{ name }} !"
+  }
+}

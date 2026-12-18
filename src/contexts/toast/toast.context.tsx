@@ -12,7 +12,7 @@ export const DEFAULT_TOAST_CONFIG: ResolvedToastConfig = {
   maxToasts: 5,
   position: "bottom-right",
   dismissible: true,
-};
+} as const;
 
 export const ToastContext = createContext<ToastContextValue>();
 
