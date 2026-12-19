@@ -47,6 +47,7 @@ export default defineConfig({
       site: process.env.SITE_URL,
       routesDir: fileURLToPath(new URL('./src/routes', import.meta.url)),
       postsDir: fileURLToPath(new URL('./src/content/blog', import.meta.url)),
+      projectsDir: fileURLToPath(new URL('./src/content/projects', import.meta.url)),
     }),
   ],
   resolve: {
