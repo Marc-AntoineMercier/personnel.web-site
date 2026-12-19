@@ -1,5 +1,6 @@
 import { SKILL_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
+import { textsFor } from '@/contexts/i18n/i18n.translate';
 import { getVisibleProjectSources } from '@/services/projects/project';
 
 import { selectSkillGroups } from './skill.select';
@@ -10,7 +11,7 @@ export function getSkillGroups(locale: string): readonly SkillGroup[] {
     skills: SKILLS,
     categories: SKILL_CATEGORIES,
     projects: getVisibleProjectSources(),
-    locale,
+    texts: textsFor(locale),
   });
 }
 

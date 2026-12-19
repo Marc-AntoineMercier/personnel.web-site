@@ -6,6 +6,7 @@ import type { ProjectSource } from '@/services/projects/project.types';
 import {
   PUBLISHED_PROJECT,
   PUBLISHED_SKILL,
+  mockProfileTexts,
   mockProjectContent,
   unmockProjectContent,
 } from '../helpers/project-fixtures';
@@ -15,6 +16,7 @@ vi.setConfig({ testTimeout: 15_000 });
 type Options = {
   sources?: readonly ProjectSource[];
   profile?: Record<string, unknown>;
+  profileTexts?: Record<string, Record<string, unknown>>;
   locale?: string;
 };
 
@@ -22,14 +24,19 @@ function project(slug: string, featured?: boolean): ProjectSource {
   return {
     ...PUBLISHED_PROJECT,
     slug,
-    title: { fr: slug, en: slug },
     ...(featured !== undefined && { featured }),
   };
 }
 
-async function load({ sources = [], profile = {}, locale = 'fr' }: Options = {}) {
+async function load({
+  sources = [],
+  profile = {},
+  profileTexts = {},
+  locale = 'fr',
+}: Options = {}) {
   vi.resetModules();
   mockProjectContent(sources);
+  mockProfileTexts(profileTexts);
   vi.doMock('@/content/profile', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/content/profile')>();
 
@@ -150,7 +157,7 @@ describe('<SkillsOverview />', () => {
 describe('<About />', () => {
   test('writes the paragraphs of the biography', async () => {
     const { render } = await load({
-      profile: { bio: { fr: ['Premier.', 'Deuxième.'], en: ['First.', 'Second.'] } },
+      profileTexts: { bio: { fr: ['Premier.', 'Deuxième.'], en: ['First.', 'Second.'] } },
     });
     const { getByText } = render('About');
 
@@ -160,7 +167,7 @@ describe('<About />', () => {
 
   test('shows the quote when there is one', async () => {
     const { render } = await load({
-      profile: { quote: { fr: 'Une citation.', en: 'A quote.' } },
+      profileTexts: { quote: { fr: 'Une citation.', en: 'A quote.' } },
       locale: 'en',
     });
     const { getByText } = render('About');

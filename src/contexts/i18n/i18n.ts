@@ -1,9 +1,8 @@
-import { flatten, resolveTemplate } from '@solid-primitives/i18n';
-import { createEffect, createMemo, createSignal, onCleanup } from 'solid-js';
+import { createEffect, createSignal, onCleanup } from 'solid-js';
 import { DEFAULT_I18N_CONFIG } from './i18n.config';
-import { isLocale, LOCALE_LIST, LOCALES } from './i18n.locales';
+import { isLocale, LOCALE_LIST } from './i18n.locales';
+import { textsFor } from './i18n.translate';
 import type {
-  Dictionary,
   I18nConfig,
   I18nContextValue,
   Locale,
@@ -42,14 +41,6 @@ export function createI18n(props: I18nConfig): I18nContextValue {
     if (stop) onCleanup(stop);
   }
 
-  const dictionary = createMemo<Dictionary>(() =>
-    flatten(LOCALES[locale()]),
-  );
-
-  const fallbackDictionary = createMemo<Dictionary>(() =>
-    flatten(LOCALES[config.fallbackLocale] ?? LOCALES[locale()]),
-  );
-
   createEffect(
     () => locale(),
     (code) => {
@@ -68,8 +59,7 @@ export function createI18n(props: I18nConfig): I18nContextValue {
       for (const strategy of config.strategies) strategy.save?.(next);
     },
     t(key, args) {
-      const value = dictionary()[key] ?? fallbackDictionary()[key];
-      return typeof value === 'string' ? resolveTemplate(value, args) : key;
+      return textsFor(locale(), config.fallbackLocale).text(key, args);
     },
   };
 }

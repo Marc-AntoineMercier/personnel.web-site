@@ -1,7 +1,11 @@
 import { PROJECT_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
+import { LOCALES } from '@/contexts/i18n/i18n.locales';
+import { readExact } from '@/contexts/i18n/i18n.translate';
+import { LINK_KINDS } from '@/services/texts';
 
 import { parseProject, type ProjectRegistry } from './project.parse';
+import { checkProjectTexts, type ProjectTextRegistry } from './project.texts';
 import type { ProjectSource } from './project.types';
 
 type ProjectModule = { readonly default: unknown };
@@ -15,7 +19,13 @@ const PROJECT_MODULES = import.meta.glob<ProjectModule>('/src/content/projects/*
 
 const PROJECT_REGISTRY: ProjectRegistry = {
   skills: Object.keys(SKILLS),
-  categories: Object.keys(PROJECT_CATEGORIES),
+  categories: PROJECT_CATEGORIES,
+  linkKinds: LINK_KINDS,
+};
+
+const PROJECT_TEXTS: ProjectTextRegistry = {
+  locales: Object.keys(LOCALES),
+  read: readExact,
 };
 
 function slugOf(file: string): string {
@@ -33,6 +43,7 @@ function slugOf(file: string): string {
 export function readProjectSources(
   modules: Readonly<Record<string, ProjectModule>> = PROJECT_MODULES,
   registry: ProjectRegistry = PROJECT_REGISTRY,
+  texts: ProjectTextRegistry = PROJECT_TEXTS,
 ): readonly ProjectSource[] {
   const slugs = new Set<string>();
 
@@ -42,6 +53,9 @@ export function readProjectSources(
     if (slugs.has(slug)) throw new Error(`Duplicate project slug "${slug}" in ${file}`);
     slugs.add(slug);
 
-    return { ...parseProject(file, module.default, registry), slug };
+    const shape = parseProject(file, module.default, registry);
+    checkProjectTexts(file, slug, texts);
+
+    return { ...shape, slug };
   });
 }

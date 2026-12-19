@@ -16,27 +16,32 @@ import {
   mockProjectContent,
   unmockProjectContent,
 } from '../helpers/project-fixtures';
+import { fakeTexts } from '../helpers/texts';
 
 const definition: ProfileDefinition = {
   name: 'N',
-  roles: { fr: ['Dev'], en: ['Developer'] },
-  headline: { fr: 'Titre', en: 'Headline' },
-  bio: { fr: ['P1', 'P2'], en: ['Q1'] },
-  availability: { open: true, label: { fr: 'Dispo', en: 'Open' } },
+  availability: { open: true },
   careerStart: '2022',
   contact: {
     email: 'a@b.dev',
-    channels: [{ label: { fr: 'Code', en: 'Source' }, href: 'https://x.dev' }],
+    channels: [{ kind: 'source', href: 'https://x.dev' }],
   },
 };
+const texts = fakeTexts({
+  'content.profile.roles': ['Developer'],
+  'content.profile.headline': 'Headline',
+  'content.profile.bio': ['Q1', 'Q2'],
+  'content.profile.availability': 'Open',
+  'content.links.source': 'Source',
+});
 
 describe('selectProfile', () => {
-  test('resolves every localized field', () => {
-    expect(selectProfile(definition, 'en')).toEqual({
+  test('reads every text of the profile', () => {
+    expect(selectProfile(definition, texts)).toEqual({
       name: 'N',
       roles: ['Developer'],
       headline: 'Headline',
-      bio: ['Q1'],
+      bio: ['Q1', 'Q2'],
       availability: { open: true, label: 'Open' },
       careerStart: '2022',
       contact: {
@@ -46,23 +51,25 @@ describe('selectProfile', () => {
     });
   });
 
-  test('falls back to French and keeps the quote optional', () => {
-    const profile = selectProfile(
-      { ...definition, quote: { fr: 'Citation', en: 'Quote' } },
-      'es',
-    );
-    expect(profile.headline).toBe('Titre');
-    expect(profile.quote).toBe('Citation');
-    expect(selectProfile(definition, 'fr').quote).toBeUndefined();
+  test('adds the quote when the dictionary has one', () => {
+    const withQuote = fakeTexts({ 'content.profile.quote': 'Quote' });
+
+    expect(selectProfile(definition, withQuote).quote).toBe('Quote');
   });
 
-  test('leaves the quote absent when the definition has none', () => {
-    expect('quote' in selectProfile(definition, 'fr')).toBe(false);
+  test('leaves the quote absent when the dictionary has none', () => {
+    expect('quote' in selectProfile(definition, texts)).toBe(false);
+  });
+
+  test('gives an empty list when the roles or the biography are not written', () => {
+    const profile = selectProfile(definition, fakeTexts());
+
+    expect([profile.roles, profile.bio]).toEqual([[], []]);
   });
 
   test('does not mutate its input', () => {
     const before = structuredClone(definition);
-    selectProfile(definition, 'en');
+    selectProfile(definition, texts);
     expect(definition).toEqual(before);
   });
 });

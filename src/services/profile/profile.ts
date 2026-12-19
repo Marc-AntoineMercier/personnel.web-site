@@ -1,5 +1,6 @@
 import { PROFILE } from '@/content/profile';
 import { SKILLS } from '@/content/skills';
+import { textsFor } from '@/contexts/i18n/i18n.translate';
 import { getVisibleProjectSources } from '@/services/projects/project';
 
 import { selectProfile } from './profile.select';
@@ -7,7 +8,7 @@ import { computeStats } from './stats';
 import type { Profile, SiteStats } from './profile.types';
 
 export function getProfile(locale: string): Profile {
-  return selectProfile(PROFILE, locale);
+  return selectProfile(PROFILE, textsFor(locale));
 }
 
 export function getStats(now: Date = new Date()): SiteStats {

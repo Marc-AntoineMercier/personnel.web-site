@@ -1,4 +1,5 @@
-import { localize, type Localized } from '@/services/localized';
+import type { Texts } from '@/contexts/i18n/i18n.translate';
+import { linkKey, projectCategoryKey, projectKey } from '@/services/texts';
 
 import type {
   Project,
@@ -14,23 +15,26 @@ export function visibleProjectSources(
   return includeDrafts ? sources : sources.filter((source) => !source.draft);
 }
 
-function toProject(source: ProjectSource, locale: string): Project {
+function toProject(source: ProjectSource, texts: Texts): Project {
+  const role = texts.find(projectKey(source.slug, 'role'));
+  const details = texts.list(projectKey(source.slug, 'details'));
+
   return {
     slug: source.slug,
-    title: localize(source.title, locale),
-    summary: localize(source.summary, locale),
+    title: texts.text(projectKey(source.slug, 'title')),
+    summary: texts.text(projectKey(source.slug, 'summary')),
     category: source.category,
     skills: source.skills,
     links: source.links.map((link) => ({
-      label: localize(link.label, locale),
+      label: texts.text(linkKey(link.kind)),
       href: link.href,
     })),
     period: source.period,
     ongoing: source.period.to === undefined,
-    ...(source.role && { role: localize(source.role, locale) }),
+    ...(role !== undefined && { role }),
     featured: source.featured ?? false,
     draft: source.draft ?? false,
-    ...(source.Details && { Details: localize(source.Details, locale) }),
+    ...(details.length > 0 && { details }),
   };
 }
 
@@ -44,11 +48,11 @@ function byRelevance(a: Project, b: Project) {
 
 export function selectProjects(
   sources: readonly ProjectSource[],
-  locale: string,
+  texts: Texts,
   { includeDrafts = false, category, skill, featured }: ProjectSelection = {},
 ): readonly Project[] {
   return visibleProjectSources(sources, includeDrafts)
-    .map((source) => toProject(source, locale))
+    .map((source) => toProject(source, texts))
     .filter(
       (project) =>
         (category === undefined || project.category === category) &&
@@ -60,16 +64,16 @@ export function selectProjects(
 
 export function selectProjectCategories(
   sources: readonly ProjectSource[],
-  categories: Readonly<Record<string, Localized<string>>>,
-  locale: string,
+  categories: readonly string[],
+  texts: Texts,
   includeDrafts = false,
 ): readonly ProjectCategoryCount[] {
   const visible = visibleProjectSources(sources, includeDrafts);
 
-  return Object.entries(categories)
-    .map(([id, label]) => ({
+  return categories
+    .map((id) => ({
       id,
-      label: localize(label, locale),
+      label: texts.text(projectCategoryKey(id)),
       count: visible.filter((source) => source.category === id).length,
     }))
     .filter((category) => category.count > 0);

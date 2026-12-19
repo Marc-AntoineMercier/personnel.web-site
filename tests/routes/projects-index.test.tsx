@@ -9,7 +9,9 @@ import {
   PUBLISHED_CATEGORY,
   PUBLISHED_SKILL,
   mockProjectContent,
+  sameTexts,
   unmockProjectContent,
+  type FixtureTexts,
 } from '../helpers/project-fixtures';
 
 const search = vi.hoisted(() => ({
@@ -24,17 +26,17 @@ vi.mock('@solidjs/router', async (importOriginal) => ({
 
 vi.setConfig({ testTimeout: 15_000 });
 
-const both = (text: string) => ({ fr: text, en: text });
+const texts: Record<string, FixtureTexts> = {};
 
 function source(
   slug: string,
   title: string,
   category: string = PUBLISHED_CATEGORY,
 ): ProjectSource {
+  texts[slug] = sameTexts({ title, summary: `Résumé de ${title}` });
+
   return {
     slug,
-    title: both(title),
-    summary: both(`Résumé de ${title}`),
     category,
     skills: [PUBLISHED_SKILL],
     links: [],
@@ -44,7 +46,7 @@ function source(
 
 async function setup(sources: readonly ProjectSource[], locale = 'fr') {
   vi.resetModules();
-  mockProjectContent(sources);
+  mockProjectContent(sources, texts);
 
   const { renderApp } = await import('../helpers/render-app');
   const { default: Projects } = await import('@/routes/projects/index');

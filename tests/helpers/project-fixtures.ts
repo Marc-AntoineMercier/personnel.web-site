@@ -5,17 +5,35 @@ import { SKILLS } from '@/content/skills';
 import type { ProjectSource } from '@/services/projects/project.types';
 
 const CONTENT = '@/services/projects/project.content';
+const LOCALES = '@/contexts/i18n/i18n.locales';
 
-const [publishedCategory, draftCategory] = Object.keys(PROJECT_CATEGORIES) as [string, string];
+const [publishedCategory, draftCategory] = PROJECT_CATEGORIES as [string, string];
 const [publishedSkill, draftSkill] = Object.keys(SKILLS) as [string, string];
 
-const both = (text: string) => ({ fr: text, en: text });
+export type ProjectTexts = {
+  readonly title: string;
+  readonly summary: string;
+  readonly role?: string;
+  readonly details?: readonly string[];
+};
+
+export type FixtureTexts = Readonly<Record<'fr' | 'en', ProjectTexts>>;
+
+export const sameTexts = (texts: ProjectTexts): FixtureTexts => ({
+  fr: texts,
+  en: texts,
+});
+
+type Dictionary = Record<string, unknown>;
+
+const state: {
+  projects?: Record<string, FixtureTexts>;
+  profile: Record<string, Record<string, unknown>>;
+} = { profile: {} };
 
 function fixture(slug: string, category: string, skill: string, draft: boolean): ProjectSource {
   return {
     slug,
-    title: both(slug),
-    summary: both(slug),
     category,
     skills: [skill],
     links: [],
@@ -32,10 +50,73 @@ export const DRAFT_CATEGORY = draftCategory;
 export const PUBLISHED_PROJECT = fixture('fixture-published', publishedCategory, publishedSkill, false);
 export const DRAFT_PROJECT = fixture('fixture-draft', draftCategory, draftSkill, true);
 
-export function mockProjectContent(sources: readonly ProjectSource[]) {
+function installDictionary() {
+  vi.doMock(LOCALES, async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/contexts/i18n/i18n.locales')>();
+
+    const LOCALES_WITH_FIXTURES = Object.fromEntries(
+      Object.entries(actual.LOCALES).map(([code, dictionary]) => {
+        const content = dictionary.content as unknown as Dictionary;
+        const profile = content.profile as Dictionary;
+        const projects = state.projects
+          ? Object.fromEntries(
+              Object.entries(state.projects).map(([slug, texts]) => [
+                slug,
+                texts[code as 'fr' | 'en'] ?? { title: slug, summary: slug },
+              ]),
+            )
+          : content.projects;
+
+        return [
+          code,
+          {
+            ...dictionary,
+            content: {
+              ...content,
+              profile: { ...profile, ...state.profile[code] },
+              projects,
+            },
+          },
+        ];
+      }),
+    );
+
+    return { ...actual, LOCALES: LOCALES_WITH_FIXTURES };
+  });
+}
+
+export function mockProjectContent(
+  sources: readonly ProjectSource[],
+  texts: Readonly<Record<string, FixtureTexts>> = {},
+) {
+  state.projects = Object.fromEntries(
+    sources.map((source) => [
+      source.slug,
+      texts[source.slug] ?? sameTexts({ title: source.slug, summary: source.slug }),
+    ]),
+  );
+
   vi.doMock(CONTENT, () => ({ readProjectSources: () => sources }));
+  installDictionary();
+}
+
+export function mockProfileTexts(
+  texts: Readonly<Record<string, Readonly<Record<string, unknown>>>>,
+) {
+  state.profile = {};
+
+  for (const [field, perLocale] of Object.entries(texts)) {
+    for (const [code, value] of Object.entries(perLocale)) {
+      (state.profile[code] ??= {})[field] = value;
+    }
+  }
+
+  installDictionary();
 }
 
 export function unmockProjectContent() {
+  state.projects = undefined;
+  state.profile = {};
   vi.doUnmock(CONTENT);
+  vi.doUnmock(LOCALES);
 }

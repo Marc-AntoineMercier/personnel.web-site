@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { SKILLS } from '@/content/skills';
+import { LOCALES } from '@/contexts/i18n/i18n.locales';
 import { getSkillGroups, selectSkillGroups } from '@/services';
 
 import {
@@ -11,12 +12,14 @@ import {
   mockProjectContent,
   unmockProjectContent,
 } from '../helpers/project-fixtures';
+import { fakeTexts } from '../helpers/texts';
 
-const categories = {
-  languages: { fr: 'Langages', en: 'Languages' },
-  tools: { fr: 'Outils', en: 'Tools' },
-  empty: { fr: 'Vide', en: 'Empty' },
-};
+const categories = ['languages', 'tools', 'empty'];
+const texts = fakeTexts({
+  'content.skillCategories.languages': 'Languages',
+  'content.skillCategories.tools': 'Tools',
+  'content.skillCategories.empty': 'Empty',
+});
 const skills = {
   ts: { name: 'TypeScript', category: 'languages', level: 'core' },
   js: { name: 'JavaScript', category: 'languages', level: 'practiced' },
@@ -34,7 +37,7 @@ const loadFacade = async () => {
   vi.resetModules();
   return import('@/services/skills/skill');
 };
-const run = (locale = 'en') => selectSkillGroups({ skills, categories, projects, locale });
+const run = () => selectSkillGroups({ skills, categories, projects, texts });
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -62,19 +65,24 @@ test('a skill without project has a count of zero', () => {
   expect(rust).toMatchObject({ projectCount: 0, projects: [] });
 });
 
-test('localizes labels with fallback to French', () => {
-  expect(run('en')[0]?.label).toBe('Languages');
-  expect(run('es')[0]?.label).toBe('Langages');
+test('labels each group with the text of its category', () => {
+  expect(run().map((group) => group.label)).toEqual(['Languages', 'Tools']);
 });
 
 test('counts nothing when there is no project', () => {
-  const groups = selectSkillGroups({ skills, categories, projects: [], locale: 'fr' });
+  const groups = selectSkillGroups({ skills, categories, projects: [], texts });
   expect(groups.flatMap((group) => group.skills).every((skill) => skill.projectCount === 0)).toBe(true);
 });
 
 test('the facade returns groups whose counts match the visible projects', () => {
   const total = getSkillGroups('fr').flatMap((group) => group.skills);
   for (const skill of total) expect(skill.projectCount).toBe(skill.projects.length);
+});
+
+test.each(['fr', 'en'])('the facade labels the groups with the dictionary in %s', (locale) => {
+  const written = LOCALES[locale]?.content.skillCategories as Record<string, string>;
+
+  for (const group of getSkillGroups(locale)) expect(group.label).toBe(written[group.id]);
 });
 
 test('the facade never counts a draft project in production', async () => {
