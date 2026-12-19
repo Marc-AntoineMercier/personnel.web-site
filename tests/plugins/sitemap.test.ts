@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
 import {
+  EXCLUDED_ROUTES,
   collectEntries,
   collectPosts,
   collectRoutes,
@@ -43,6 +44,13 @@ afterEach(() => {
 
 describe('collectRoutes', () => {
   test('keeps static routes and skips dynamic ones', () => {
+    expect(collectRoutes(routesDir)).toEqual(['', 'blog']);
+  });
+
+  test('leaves out the routes reserved for development', () => {
+    write(join(routesDir, 'styleguide.tsx'));
+
+    expect(EXCLUDED_ROUTES).toContain('styleguide');
     expect(collectRoutes(routesDir)).toEqual(['', 'blog']);
   });
 });
