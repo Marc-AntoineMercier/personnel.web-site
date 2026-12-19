@@ -5,4 +5,7 @@ export * from './project.content';
 export * from './project.select';
 export * from './project.format';
 export * from './project.search';
+export * from './project.facets';
+export * from './project.suggest';
+export * from './project.context';
 export * from './project';
