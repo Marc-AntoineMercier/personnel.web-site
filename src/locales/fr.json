@@ -95,9 +95,25 @@
   },
   "skills": {
     "title": "Compétences",
-    "caption": "Par catégorie, avec mon niveau et les projets où je les ai utilisées.",
+    "caption": "Ce que j'utilise le plus, ce que j'apprends, et tout le reste par catégorie.",
     "legend": "Niveaux",
-    "seeProjects": "Voir les projets avec {{ name }}"
+    "seeProjects": "Voir les projets avec {{ name }}",
+    "core": {
+      "title": "Le socle",
+      "caption": "Ce que j'utilise le plus souvent."
+    },
+    "learning": {
+      "title": "En ce moment",
+      "caption": "Ce que j'apprends."
+    },
+    "toolbox": {
+      "title": "Toute la boîte à outils",
+      "caption": "Chaque outil mène aux projets où je l'ai utilisé."
+    },
+    "projects": {
+      "one": "1 projet",
+      "other": "{{ count }} projets"
+    }
   },
   "about": {
     "title": "À propos",

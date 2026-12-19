@@ -26,6 +26,12 @@ test('every skill has a name, a known category and a known level', () => {
   }
 });
 
+test('every skill that has an icon gives the address of an SVG logo', () => {
+  for (const skill of Object.values(SKILLS)) {
+    if (skill.icon !== undefined) expect(skill.icon).toMatch(/\.svg$|^data:image\/svg\+xml/);
+  }
+});
+
 test('an unknown skill category is rejected by the type', () => {
   expectTypeOf<{ category: 'nope' }>().not.toExtend<Pick<SkillDefinition, 'category'>>();
 });

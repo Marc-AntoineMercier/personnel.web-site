@@ -5,7 +5,7 @@ import {
   formatProjectPeriod,
   getProjectCategoryLabel,
 } from '@/services/projects';
-import { getSkillName } from '@/services/skills';
+import { getSkillIcon, getSkillName } from '@/services/skills';
 import type { Project } from '@/services/projects/project.types';
 import { Card } from './card';
 import { Chip } from './chip';
@@ -39,7 +39,7 @@ export function ProjectCard(props: ProjectCardProps) {
         <For each={props.project.skills}>
           {(skill) => (
             <li>
-              <Chip>{getSkillName(skill)}</Chip>
+              <Chip icon={getSkillIcon(skill)}>{getSkillName(skill)}</Chip>
             </li>
           )}
         </For>

@@ -7,6 +7,7 @@ export * from './download-link';
 export * from './callout';
 export * from './button';
 export * from './text-link';
+export * from './brand-icon';
 export * from './chip';
 export * from './card';
 export * from './project-card';

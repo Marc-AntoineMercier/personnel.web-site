@@ -17,6 +17,31 @@ function chip(variant?: ChipVariant) {
 }
 
 describe('Chip', () => {
+  test('shows the logo before the text, hidden from assistive technology', () => {
+    const { container } = render(() => (
+      <Chip icon="/logos/ts.svg">label</Chip>
+    ));
+    const element = container.firstElementChild as HTMLElement;
+    const logo = element.querySelector('img') as HTMLImageElement;
+
+    expect(element.firstElementChild).toBe(logo);
+    expect(logo).toHaveAttribute('src', '/logos/ts.svg');
+    expect(logo).toHaveAttribute('aria-hidden', 'true');
+    expect(element).toHaveTextContent('label');
+  });
+
+  test('shows no logo when it has no icon', () => {
+    expect(chip().querySelector('img')).toBeNull();
+  });
+
+  test('gives the logo more room above and below than the edge it sits against', () => {
+    const { container } = render(() => <Chip icon="/logos/ts.svg">label</Chip>);
+    const withLogo = container.firstElementChild as HTMLElement;
+
+    expect(withLogo).toHaveClass('py-1', 'pl-2', 'pr-3');
+    expect(chip()).toHaveClass('py-1', 'pl-3', 'pr-3');
+  });
+
   test('shows its text in a span', () => {
     const element = chip();
 
