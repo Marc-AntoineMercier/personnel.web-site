@@ -12,6 +12,8 @@ export type ButtonProps = ParentProps<{
   download?: string;
   type?: 'button' | 'submit';
   disabled?: boolean;
+  'aria-expanded'?: 'true' | 'false';
+  'aria-controls'?: string;
   class?: string;
   onClick?: (event: MouseEvent) => void;
 }>;
@@ -40,6 +42,8 @@ export function Button(props: ButtonProps) {
           ref={cursor({ behavior: 'frame' })}
           type={props.type ?? 'button'}
           disabled={props.disabled}
+          aria-expanded={props['aria-expanded']}
+          aria-controls={props['aria-controls']}
           class={classes()}
           onClick={props.onClick}
         >

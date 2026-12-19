@@ -52,7 +52,41 @@
     "period": "Period",
     "category": "Category",
     "skills": "Skills",
-    "links": "Links"
+    "links": "Links",
+    "search": {
+      "label": "Search projects",
+      "placeholder": "A word, or a filter like skill:solid",
+      "help": "Mix words and filters: category:web, skill:solid, level:core, is:featured, year:2024..2026. A dash excludes: -category:api.",
+      "filters": "Filters",
+      "clear": "Clear all",
+      "remove": "Remove filter {{ filter }}",
+      "active": "Active filters",
+      "suggestions": "Suggestions",
+      "count": {
+        "none": "No projects",
+        "one": "1 project",
+        "other": "{{ count }} projects"
+      },
+      "empty": "No project matches this search.",
+      "emptyHint": "Remove a filter or clear the search to see everything.",
+      "group": {
+        "category": "Category",
+        "skill": "Skill",
+        "level": "Level",
+        "status": "Status"
+      },
+      "status": {
+        "featured": "Featured",
+        "ongoing": "Ongoing"
+      },
+      "keys": {
+        "category": "project category",
+        "skill": "skill used",
+        "level": "level of a skill used",
+        "is": "featured or ongoing",
+        "year": "year or range, like 2024..2026"
+      }
+    }
   },
   "skills": {
     "title": "Skills",
