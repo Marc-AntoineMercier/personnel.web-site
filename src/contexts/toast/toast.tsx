@@ -5,6 +5,7 @@ import type {
   Toast,
   ToastConfig,
   ToastContextValue,
+  ToastMessage,
   ToastOptions,
 } from './toast.types';
 
@@ -56,7 +57,7 @@ export function createToasts(props: ToastConfig): ToastContextValue {
     });
   }
 
-  function show(message: string, options: ToastOptions = {}): number {
+  function show(message: ToastMessage, options: ToastOptions = {}): number {
     const id = nextId++;
     const item: Toast = {
       id,

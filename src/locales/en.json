@@ -20,5 +20,8 @@
   "home": {
     "title": "Hello",
     "greeting": "Welcome, {{ name }}!"
+  },
+  "toast": {
+    "close": "Close"
   }
 }
