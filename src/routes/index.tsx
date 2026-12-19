@@ -1,14 +1,27 @@
 import { Title } from '@solidjs/meta';
-import { Container } from '@/components';
+import { createMemo } from 'solid-js';
+import {
+  About,
+  Contact,
+  FeaturedProjects,
+  Hero,
+  SkillsOverview,
+} from '@/components';
 import { useI18n } from '@/contexts';
+import { getProfile } from '@/services/profile/profile';
 
 export default function Home() {
   const i18n = useI18n();
+  const profile = createMemo(() => getProfile(i18n.locale));
 
   return (
-    <Container class="py-16">
-      <Title>{i18n.t('home.title')}</Title>
-      <h1 class="font-heading text-display">{i18n.t('home.title')}</h1>
-    </Container>
+    <>
+      <Title>{profile().name}</Title>
+      <Hero />
+      <FeaturedProjects />
+      <SkillsOverview />
+      <About />
+      <Contact />
+    </>
   );
 }

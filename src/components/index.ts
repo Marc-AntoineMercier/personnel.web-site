@@ -16,5 +16,6 @@ export * from './section-heading';
 export * from './site-header';
 export * from './site-footer';
 export * from './site-layout';
+export * from './home';
 export * from './mdx-components';
 export * from './cursor';
