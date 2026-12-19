@@ -1,25 +1,30 @@
-import { render } from '@solidjs/testing-library';
 import { createMemo } from 'solid-js';
 import { describe, expect, test } from 'vitest';
 
 import { RouterLoading, RouterLoadingFallback } from '@/components';
+import { renderApp } from '../helpers/render-app';
 
 describe('<RouterLoadingFallback />', () => {
   test('renders the loading message as a status', () => {
-    const { getByRole } = render(() => <RouterLoadingFallback />);
+    const { getByRole } = renderApp(() => <RouterLoadingFallback />);
+    expect(getByRole('status')).toHaveTextContent('Chargement…');
+  });
+
+  test('follows the language of the site', () => {
+    const { getByRole } = renderApp(() => <RouterLoadingFallback />, 'en');
     expect(getByRole('status')).toHaveTextContent('Loading…');
   });
 });
 
 describe('<RouterLoading />', () => {
   test('renders its children', () => {
-    const { getByText, queryByText } = render(() => (
+    const { getByText, queryByText } = renderApp(() => (
       <RouterLoading>
         <p>content</p>
       </RouterLoading>
     ));
     expect(getByText('content')).toBeInTheDocument();
-    expect(queryByText('Loading…')).not.toBeInTheDocument();
+    expect(queryByText('Chargement…')).not.toBeInTheDocument();
   });
 
   test('shows the fallback while a child is loading, then the content', async () => {
@@ -31,17 +36,17 @@ describe('<RouterLoading />', () => {
       return <p>{value()}</p>;
     }
 
-    const { getByText, findByText, queryByText } = render(() => (
+    const { getByText, findByText, queryByText } = renderApp(() => (
       <RouterLoading>
         <AsyncChild />
       </RouterLoading>
     ));
 
-    expect(getByText('Loading…')).toBeInTheDocument();
+    expect(getByText('Chargement…')).toBeInTheDocument();
 
     resolve('loaded');
 
     expect(await findByText('loaded')).toBeInTheDocument();
-    expect(queryByText('Loading…')).not.toBeInTheDocument();
+    expect(queryByText('Chargement…')).not.toBeInTheDocument();
   });
 });

@@ -10,7 +10,10 @@ export function ThemeSelect() {
     <Select
       label={i18n.t('theme.label')}
       value={theme.theme}
-      options={theme.themes.map((item) => ({ value: item.id, label: item.name }))}
+      options={theme.themes.map((item) => ({
+        value: item.id,
+        label: i18n.t(`theme.names.${item.id}`),
+      }))}
       onChange={(id, box) =>
         theme.setTheme(id, {
           x: box.left + box.width / 2,

@@ -1,4 +1,5 @@
 import { Loading, type ParentProps } from 'solid-js';
+import { useI18n } from '@/contexts/i18n/i18n.context';
 
 export type RouterLoadingProps = ParentProps<{}>;
 
@@ -9,5 +10,7 @@ export function RouterLoading(props: RouterLoadingProps) {
 }
 
 export function RouterLoadingFallback() {
-  return <p role="status">Loading…</p>;
+  const i18n = useI18n();
+
+  return <p role="status">{i18n.t('site.loading')}</p>;
 }

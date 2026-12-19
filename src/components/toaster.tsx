@@ -1,4 +1,5 @@
 import { For, Show } from 'solid-js';
+import { useI18n } from '@/contexts/i18n/i18n.context';
 import { useToast } from '@/contexts/toast/toast.context';
 import type {
   Toast,
@@ -27,6 +28,7 @@ const positionClasses: Record<ToastPosition, string> = {
 export type ToastItemProps = { toast: Toast };
 
 export function ToastItem(props: ToastItemProps) {
+  const i18n = useI18n();
   const toast = useToast();
 
   return (
@@ -41,7 +43,7 @@ export function ToastItem(props: ToastItemProps) {
       <Show when={toast.config.dismissible}>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={i18n.t('toast.close')}
           class="-m-1 rounded p-1 text-lg leading-none opacity-60 hover:opacity-100"
           onClick={() => toast.dismiss(props.toast.id)}
         >

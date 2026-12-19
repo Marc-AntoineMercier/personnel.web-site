@@ -3,6 +3,7 @@ import { flush } from 'solid-js';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
+  I18nProvider,
   ToastProvider,
   useToast,
   type ToastConfig,
@@ -17,10 +18,14 @@ function setup(config: ToastConfig = {}) {
     return null;
   }
 
+  window.localStorage.setItem('locale', 'en');
+
   const view = render(() => (
-    <ToastProvider {...config}>
-      <Capture />
-    </ToastProvider>
+    <I18nProvider>
+      <ToastProvider {...config}>
+        <Capture />
+      </ToastProvider>
+    </I18nProvider>
   ));
 
   return { ctx, ...view };

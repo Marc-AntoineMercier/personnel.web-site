@@ -3,7 +3,14 @@
     "name": "Français"
   },
   "site": {
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "loading": "Chargement…"
+  },
+  "notFound": {
+    "title": "Page introuvable"
+  },
+  "toast": {
+    "close": "Fermer"
   },
   "nav": {
     "label": "Navigation principale",
@@ -31,7 +38,12 @@
     "untranslated": "Cet article n'est pas disponible dans votre langue."
   },
   "theme": {
-    "label": "Thème"
+    "label": "Thème",
+    "names": {
+      "light": "Papier",
+      "dark": "Encre",
+      "forest": "Forêt"
+    }
   },
   "language": {
     "label": "Langue"

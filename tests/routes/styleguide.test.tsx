@@ -105,9 +105,10 @@ describe('<Styleguide /> outside development', () => {
     const { default: Page, route: productionRoute } = await import(
       '@/routes/styleguide'
     );
-    const { getByText, queryByText } = render(() => <Page />);
+    const { renderApp } = await import('../helpers/render-app');
+    const { getByText, queryByText } = renderApp(() => <Page />, 'fr');
 
-    expect(getByText('Page Not Found')).toBeInTheDocument();
+    expect(getByText('Page introuvable')).toBeInTheDocument();
     expect(queryByText('Guide de style')).toBeNull();
     expect(productionRoute.preload).toBeTypeOf('function');
   });

@@ -3,7 +3,14 @@
     "name": "English"
   },
   "site": {
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "loading": "Loading…"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "toast": {
+    "close": "Close"
   },
   "nav": {
     "label": "Main navigation",
@@ -31,7 +38,12 @@
     "untranslated": "This post is not available in your language."
   },
   "theme": {
-    "label": "Theme"
+    "label": "Theme",
+    "names": {
+      "light": "Paper",
+      "dark": "Ink",
+      "forest": "Forest"
+    }
   },
   "language": {
     "label": "Language"
