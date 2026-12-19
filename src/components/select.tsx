@@ -1,5 +1,6 @@
 import { Select as KSelect } from '@kobalte/core/select';
-import { Check, ChevronDown } from '@lucide/solid';
+import Check from '@lucide/solid/icons/check';
+import ChevronDown from '@lucide/solid/icons/chevron-down';
 import { cursor } from '@/directives';
 
 export type SelectOption<V extends string = string> = {

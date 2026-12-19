@@ -1,4 +1,4 @@
-import { ArrowUp } from '@lucide/solid';
+import ArrowUp from '@lucide/solid/icons/arrow-up';
 import { createMemo, For } from 'solid-js';
 import { SITE } from '@/content/site';
 import { useI18n } from '@/contexts/i18n/i18n.context';
