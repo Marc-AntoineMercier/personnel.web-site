@@ -37,6 +37,16 @@ describe('TextLink', () => {
     expect(link.getAttribute('rel')).toContain('noreferrer');
   });
 
+  test('asks the browser to download the file under the given name', () => {
+    const { getByRole } = render(() => (
+      <TextLink href="/cv.pdf" download="cv.pdf">
+        CV
+      </TextLink>
+    ));
+
+    expect(getByRole('link')).toHaveAttribute('download', 'cv.pdf');
+  });
+
   test('keeps the class given by the caller', () => {
     const { getByRole } = render(() => (
       <TextLink href="/x" class="extra">

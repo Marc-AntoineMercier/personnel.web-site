@@ -4,6 +4,7 @@ import { cursor } from '@/directives';
 export type TextLinkProps = ParentProps<{
   href: string;
   external?: boolean;
+  download?: string;
   class?: string;
 }>;
 
@@ -12,6 +13,7 @@ export function TextLink(props: TextLinkProps) {
     <a
       ref={cursor({ behavior: 'underline' })}
       href={props.href}
+      download={props.download}
       target={props.external ? '_blank' : undefined}
       rel={props.external ? 'noopener noreferrer' : undefined}
       class={[

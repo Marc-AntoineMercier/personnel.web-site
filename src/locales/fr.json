@@ -15,7 +15,12 @@
   },
   "footer": {
     "copyright": "© {{ year }} {{ name }}",
-    "elsewhere": "Ailleurs"
+    "browse": "Parcourir",
+    "contact": "Me joindre",
+    "site": "Ce site",
+    "built": "Construit avec Solid, Tailwind CSS et Vite. Composé en Fraunces et Inter.",
+    "source": "Code source",
+    "top": "Haut de page"
   },
   "blog": {
     "title": "Blog",

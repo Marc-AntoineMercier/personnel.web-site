@@ -5,6 +5,7 @@ import { paths } from '@/router';
 import { getProfile } from '@/services/profile/profile';
 import { Container } from './container';
 import { LanguageSelect } from './language-select';
+import { useSiteLinks } from './site-links';
 import { ThemeSelect } from './theme-select';
 
 const LINK =
@@ -14,13 +15,7 @@ export function SiteHeader() {
   const i18n = useI18n();
   const profile = createMemo(() => getProfile(i18n.locale));
 
-  const links = createMemo(() => [
-    { href: `${paths()}#projects`, label: i18n.t('nav.projects') },
-    { href: `${paths()}#skills`, label: i18n.t('nav.skills') },
-    { href: `${paths()}#about`, label: i18n.t('nav.about') },
-    { href: paths.blog(), label: i18n.t('nav.blog') },
-    { href: `${paths()}#contact`, label: i18n.t('nav.contact') },
-  ]);
+  const links = useSiteLinks();
 
   return (
     <header class="border-b border-border">
