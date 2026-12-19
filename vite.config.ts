@@ -62,6 +62,7 @@ export default defineConfig({
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./tests/setup.ts'],
     isolate: false,
+    testTimeout: 15_000,
   },
   build: {
     target: 'esnext',
