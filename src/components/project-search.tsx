@@ -1,4 +1,6 @@
-import { Search, SlidersHorizontal, X } from '@lucide/solid';
+import Search from '@lucide/solid/icons/search';
+import SlidersHorizontal from '@lucide/solid/icons/sliders-horizontal';
+import X from '@lucide/solid/icons/x';
 import { createMemo, createSignal, For, Show } from 'solid-js';
 import { useI18n } from '@/contexts/i18n/i18n.context';
 import { cursor } from '@/directives';

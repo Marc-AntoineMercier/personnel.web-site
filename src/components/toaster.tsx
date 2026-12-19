@@ -6,7 +6,7 @@ import type {
   ToastPosition,
   ToastType,
 } from '@/contexts/toast/toast.types';
-import { X } from '@lucide/solid';
+import X from '@lucide/solid/icons/x';
 
 const typeClasses: Record<ToastType, string> = {
   info: 'border-border bg-surface before:bg-foreground',
