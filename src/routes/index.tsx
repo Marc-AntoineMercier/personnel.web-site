@@ -19,7 +19,7 @@ export default function Home() {
       </a>
       <h1 class="text-3xl font-bold">{i18n.t('home.title')}</h1>
       <p>{i18n.t('home.greeting', { name: 'Marc-Antoine' })}</p>
-      <p ref={cursor({ behavior: "underline" })}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni cum hic repellat perferendis, atque, obcaecati cupiditate quibusdam ipsa non minus ducimus commodi voluptatum asperiores maiores quia vitae placeat reiciendis? Nihil. Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <p ref={cursor({ behavior: 'text' })}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni cum hic repellat perferendis, atque, obcaecati cupiditate quibusdam ipsa non minus ducimus commodi voluptatum asperiores maiores quia vitae placeat reiciendis? Nihil. Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
     </main>
   );
 }

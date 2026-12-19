@@ -64,7 +64,7 @@ describe('<BlogPost />', () => {
     const { findByRole } = setup('hello-world');
     await findByRole('heading', { level: 1, name: 'Hello world' });
 
-    expect(await findByRole('combobox', { name: 'Language' })).toBeInTheDocument();
+    expect(await findByRole('button', { name: /Language/ })).toBeInTheDocument();
   });
 
   test('says so when the post is not found', async () => {

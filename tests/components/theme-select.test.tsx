@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@solidjs/testing-library';
+import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
 import { flush } from 'solid-js';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
@@ -37,28 +37,42 @@ afterEach(() => {
 });
 
 describe('ThemeSelect', () => {
-  test('is labelled and lists every theme', () => {
-    const { getByRole } = setup();
-    const select = getByRole('combobox', { name: 'Theme' });
+  afterEach(cleanup);
 
-    expect([...select.querySelectorAll('option')].map((o) => o.textContent)).toEqual([
+  function openSelect() {
+    fireEvent.keyDown(screen.getByRole('button', { name: /Theme/ }), {
+      key: 'Enter',
+    });
+    flush();
+  }
+
+  test('is labelled and lists every theme', () => {
+    setup();
+    openSelect();
+
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
       'Light',
       'Dark',
       'Forest',
     ]);
   });
 
-  test('selects the current theme', () => {
+  test('shows the current theme', () => {
     window.localStorage.setItem('theme', 'dark');
-    const { getByRole } = setup();
+    setup();
 
-    expect((getByRole('combobox') as HTMLSelectElement).value).toBe('dark');
+    expect(screen.getByRole('button', { name: /Theme/ })).toHaveTextContent(
+      'Dark',
+    );
   });
 
   test('choosing a theme applies it', () => {
-    const { ctx, getByRole } = setup();
+    const { ctx } = setup();
+    openSelect();
 
-    fireEvent.change(getByRole('combobox'), { target: { value: 'forest' } });
+    fireEvent.pointerUp(screen.getByRole('option', { name: 'Forest' }), {
+      pointerType: 'mouse',
+    });
     flush();
 
     expect(ctx.theme).toBe('forest');

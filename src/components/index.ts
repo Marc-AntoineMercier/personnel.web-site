@@ -1,5 +1,6 @@
 export * from './router.loading';
 export * from './toaster';
+export * from './select';
 export * from './language-select';
 export * from './theme-select';
 export * from './download-link';
