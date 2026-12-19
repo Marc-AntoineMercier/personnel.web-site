@@ -8,6 +8,8 @@ export type ThemeColors = {
   readonly border: string;
   readonly accent: string;
   readonly cursor: string;
+  readonly success: string;
+  readonly danger: string;
 };
 
 export type ThemeFonts = {
