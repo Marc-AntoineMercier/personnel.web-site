@@ -2,10 +2,24 @@
   "meta": {
     "name": "Français"
   },
+  "site": {
+    "skip": "Aller au contenu"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ name }}",
+    "elsewhere": "Ailleurs"
+  },
   "blog": {
     "title": "Blog",
     "empty": "Aucun article pour le moment.",
-    "home": "← Accueil",
     "back": "← Tous les articles",
     "notFound": "Article introuvable",
     "error": "Impossible d'afficher cet article.",
@@ -16,6 +30,52 @@
   },
   "language": {
     "label": "Langue"
+  },
+  "level": {
+    "core": "Maîtrisé",
+    "practiced": "Pratiqué",
+    "learning": "En apprentissage"
+  },
+  "hero": {
+    "contact": "Me contacter",
+    "cv": "Télécharger le CV"
+  },
+  "projects": {
+    "title": "Projets",
+    "caption": "Une sélection de ce que j'ai construit.",
+    "all": "Tous les projets",
+    "empty": "Aucun projet pour le moment.",
+    "back": "← Tous les projets",
+    "notFound": "Projet introuvable",
+    "ongoing": "en cours",
+    "role": "Rôle",
+    "period": "Période",
+    "category": "Catégorie",
+    "skills": "Compétences",
+    "links": "Liens"
+  },
+  "skills": {
+    "title": "Compétences",
+    "caption": "Par catégorie, avec mon niveau et les projets où je les ai utilisées.",
+    "legend": "Niveaux",
+    "seeProjects": "Voir les projets avec {{ name }}"
+  },
+  "about": {
+    "title": "À propos",
+    "stats": {
+      "projects": "Projets",
+      "years": "Années de pratique",
+      "learning": "Compétences en apprentissage"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "caption": "Le plus simple : m'écrire.",
+    "email": "Écrire un courriel",
+    "copy": "Copier l'adresse",
+    "copied": "Adresse copiée.",
+    "copyFailed": "Impossible de copier l'adresse.",
+    "elsewhere": "Ailleurs sur le web"
   },
   "home": {
     "title": "Bonjour",

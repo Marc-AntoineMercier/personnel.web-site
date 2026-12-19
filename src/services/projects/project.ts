@@ -1,4 +1,5 @@
 import { PROJECT_CATEGORIES } from '@/content/categories';
+import { localize } from '@/services/localized';
 
 import { readProjectSources } from './project.content';
 import {
@@ -9,6 +10,7 @@ import {
 import type {
   Project,
   ProjectCategoryCount,
+  ProjectCategoryId,
   ProjectFilter,
   ProjectSource,
 } from './project.types';
@@ -43,4 +45,10 @@ export function getProjectCategories(
 
 export function getVisibleProjectSources(): readonly ProjectSource[] {
   return visibleProjectSources(SOURCES, INCLUDE_DRAFTS);
+}
+
+export function getProjectCategoryLabel(id: string, locale: string): string {
+  return Object.hasOwn(PROJECT_CATEGORIES, id)
+    ? localize(PROJECT_CATEGORIES[id as ProjectCategoryId], locale)
+    : id;
 }

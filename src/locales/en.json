@@ -2,10 +2,24 @@
   "meta": {
     "name": "English"
   },
+  "site": {
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "projects": "Projects",
+    "skills": "Skills",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ name }}",
+    "elsewhere": "Elsewhere"
+  },
   "blog": {
     "title": "Blog",
     "empty": "No posts yet.",
-    "home": "← Home",
     "back": "← All posts",
     "notFound": "Post not found",
     "error": "This post could not be displayed.",
@@ -16,6 +30,52 @@
   },
   "language": {
     "label": "Language"
+  },
+  "level": {
+    "core": "Confident",
+    "practiced": "Practiced",
+    "learning": "Learning"
+  },
+  "hero": {
+    "contact": "Contact me",
+    "cv": "Download my CV"
+  },
+  "projects": {
+    "title": "Projects",
+    "caption": "A selection of what I've built.",
+    "all": "All projects",
+    "empty": "No projects yet.",
+    "back": "← All projects",
+    "notFound": "Project not found",
+    "ongoing": "ongoing",
+    "role": "Role",
+    "period": "Period",
+    "category": "Category",
+    "skills": "Skills",
+    "links": "Links"
+  },
+  "skills": {
+    "title": "Skills",
+    "caption": "By category, with my level and the projects that use them.",
+    "legend": "Levels",
+    "seeProjects": "See projects using {{ name }}"
+  },
+  "about": {
+    "title": "About",
+    "stats": {
+      "projects": "Projects",
+      "years": "Years of practice",
+      "learning": "Skills being learned"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "caption": "The simplest way: write to me.",
+    "email": "Send an email",
+    "copy": "Copy the address",
+    "copied": "Address copied.",
+    "copyFailed": "The address could not be copied.",
+    "elsewhere": "Elsewhere on the web"
   },
   "home": {
     "title": "Hello",

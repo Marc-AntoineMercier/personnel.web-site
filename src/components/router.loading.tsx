@@ -9,5 +9,5 @@ export function RouterLoading(props: RouterLoadingProps) {
 }
 
 export function RouterLoadingFallback() {
-  return <main>Loading…</main>;
+  return <p role="status">Loading…</p>;
 }

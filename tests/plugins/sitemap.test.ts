@@ -7,6 +7,7 @@ import {
   EXCLUDED_ROUTES,
   collectEntries,
   collectPosts,
+  collectProjects,
   collectRoutes,
   renderSitemap,
 } from '../../plugins/sitemap';
@@ -14,6 +15,7 @@ import {
 let root: string;
 let routesDir: string;
 let postsDir: string;
+let projectsDir: string;
 
 function write(file: string, content = '') {
   writeFileSync(file, content);
@@ -30,8 +32,10 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'sitemap-'));
   routesDir = join(root, 'routes');
   postsDir = join(root, 'posts');
+  projectsDir = join(root, 'projects');
   mkdirSync(join(routesDir, 'blog'), { recursive: true });
   mkdirSync(postsDir);
+  mkdirSync(projectsDir);
   write(join(routesDir, 'index.tsx'));
   write(join(routesDir, '[...404].tsx'));
   write(join(routesDir, 'blog', 'index.tsx'));
@@ -79,16 +83,54 @@ describe('collectPosts', () => {
   });
 });
 
+describe('collectProjects', () => {
+  test('lists the slug of each project file', () => {
+    write(join(projectsDir, 'beta.project.tsx'), 'export default {};');
+    write(join(projectsDir, 'alpha.project.tsx'), 'export default {};');
+
+    expect(collectProjects(projectsDir)).toEqual(['alpha', 'beta']);
+  });
+
+  test('ignores drafts and files that are not projects', () => {
+    write(join(projectsDir, 'secret.project.tsx'), 'export default { draft: true };');
+    write(join(projectsDir, 'notes.txt'));
+
+    expect(collectProjects(projectsDir)).toEqual([]);
+  });
+
+  test('keeps a project that only mentions the word draft', () => {
+    write(join(projectsDir, 'kept.project.tsx'), "export default { summary: 'a draft idea' };");
+
+    expect(collectProjects(projectsDir)).toEqual(['kept']);
+  });
+});
+
 describe('collectEntries', () => {
   test('lists routes then posts, the blog dated by its latest post', () => {
     post('a.fr.mdx', '2026-01-02');
     post('b.fr.mdx', '2026-02-03');
 
-    expect(collectEntries({ routesDir, postsDir })).toEqual([
+    expect(collectEntries({ routesDir, postsDir, projectsDir })).toEqual([
       { path: '' },
       { path: 'blog', lastmod: '2026-02-03' },
       { path: 'blog/a', lastmod: '2026-01-02' },
       { path: 'blog/b', lastmod: '2026-02-03' },
+    ]);
+  });
+});
+
+describe('collectEntries with projects', () => {
+  test('lists the projects page then each project after the blog posts', () => {
+    mkdirSync(join(routesDir, 'projects'));
+    write(join(routesDir, 'projects', 'index.tsx'));
+    write(join(routesDir, 'projects', '[slug].tsx'));
+    write(join(projectsDir, 'alpha.project.tsx'), 'export default {};');
+
+    expect(collectEntries({ routesDir, postsDir, projectsDir })).toEqual([
+      { path: '' },
+      { path: 'blog' },
+      { path: 'projects' },
+      { path: 'projects/alpha' },
     ]);
   });
 });

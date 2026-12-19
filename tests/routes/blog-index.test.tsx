@@ -28,13 +28,6 @@ describe('<BlogIndex />', () => {
     expect(getByRole('heading', { level: 1 })).toHaveTextContent('Blog');
   });
 
-  test('links back to the home page', () => {
-    window.localStorage.setItem('locale', 'en');
-    const { getByRole } = setup();
-
-    expect(getByRole('link', { name: /Home/ })).toHaveAttribute('href', '/');
-  });
-
   test('follows the language of the site', () => {
     window.localStorage.setItem('locale', 'en');
     const { getByRole } = setup();

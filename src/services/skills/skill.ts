@@ -3,7 +3,7 @@ import { SKILLS } from '@/content/skills';
 import { getVisibleProjectSources } from '@/services/projects/project';
 
 import { selectSkillGroups } from './skill.select';
-import type { SkillGroup } from './skill.types';
+import type { SkillGroup, SkillId } from './skill.types';
 
 export function getSkillGroups(locale: string): readonly SkillGroup[] {
   return selectSkillGroups({
@@ -12,4 +12,8 @@ export function getSkillGroups(locale: string): readonly SkillGroup[] {
     projects: getVisibleProjectSources(),
     locale,
   });
+}
+
+export function getSkillName(id: string): string {
+  return Object.hasOwn(SKILLS, id) ? SKILLS[id as SkillId].name : id;
 }

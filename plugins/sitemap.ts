@@ -10,6 +10,7 @@ export type SitemapEntry = {
 export type SitemapSources = {
   readonly routesDir: string;
   readonly postsDir: string;
+  readonly projectsDir: string;
 };
 
 export type SitemapOptions = SitemapSources & {
@@ -18,6 +19,8 @@ export type SitemapOptions = SitemapSources & {
 
 export const EXCLUDED_ROUTES: readonly string[] = ['styleguide'];
 
+const PROJECT_FILE = /^(.+)\.project\.tsx$/;
+const DRAFT_PROJECT = /\bdraft:\s*true\b/;
 const POST_FILE = /^(.+)\.([a-z]{2,3}(?:-[a-z0-9]+)*)\.mdx$/i;
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
 
@@ -72,6 +75,19 @@ export function collectPosts(postsDir: string): Map<string, string | undefined> 
   return new Map([...posts].map(([slug, days]) => [slug, latest(days)]));
 }
 
+export function collectProjects(projectsDir: string): string[] {
+  return readdirSync(projectsDir)
+    .flatMap((name) => {
+      const slug = PROJECT_FILE.exec(name)?.[1];
+      if (slug === undefined) return [];
+
+      return DRAFT_PROJECT.test(readFileSync(join(projectsDir, name), 'utf8'))
+        ? []
+        : [slug];
+    })
+    .sort();
+}
+
 export function collectEntries(sources: SitemapSources): SitemapEntry[] {
   const posts = collectPosts(sources.postsDir);
   const lastPost = latest([...posts.values()].filter((day): day is string => day !== undefined));
@@ -88,7 +104,11 @@ export function collectEntries(sources: SitemapSources): SitemapEntry[] {
       ...(lastmod ? { lastmod } : {}),
     }));
 
-  return [...routes, ...articles];
+  const projects = collectProjects(sources.projectsDir).map((slug) => ({
+    path: `projects/${slug}`,
+  }));
+
+  return [...routes, ...articles, ...projects];
 }
 
 function escapeXml(value: string): string {

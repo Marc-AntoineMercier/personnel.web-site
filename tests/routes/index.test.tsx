@@ -1,25 +1,32 @@
-import { render } from '@solidjs/testing-library';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
-import { I18nProvider, ThemeProvider } from '@/contexts';
+import { PROFILE } from '@/content/profile';
 import Home from '@/routes/index';
 
+import { renderApp } from '../helpers/render-app';
+
 describe('<Home />', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
+  test('has one level one heading, the name of the person', () => {
+    const { getAllByRole } = renderApp(() => <Home />, 'en');
+    const headings = getAllByRole('heading', { level: 1 });
+
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(PROFILE.name);
   });
 
-  test('renders the heading in the stored language', () => {
-    window.localStorage.setItem('locale', 'en');
+  test('has the four sections the navigation points at', () => {
+    const { container } = renderApp(() => <Home />);
 
-    const { getByRole } = render(() => (
-      <ThemeProvider>
-        <I18nProvider>
-          <Home />
-        </I18nProvider>
-      </ThemeProvider>
-    ));
+    for (const id of ['projects', 'skills', 'about', 'contact']) {
+      expect(container.querySelector(`section#${id}`)).not.toBeNull();
+    }
+  });
 
-    expect(getByRole('heading', { level: 1 })).toHaveTextContent('Hello');
+  test('names each section by its heading', () => {
+    const { getAllByRole } = renderApp(() => <Home />, 'en');
+
+    expect(
+      getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(['Projects', 'Skills', 'About', 'Contact']);
   });
 });
