@@ -27,3 +27,23 @@ export function contrastRatio(first: string, second: string) {
 
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+function toHex(value: number) {
+  return Math.round(value).toString(16).padStart(2, '0');
+}
+
+export function mixColors(base: string, over: string, share: number) {
+  luminance(base);
+  luminance(over);
+
+  const from = Number.parseInt(base.slice(1), 16);
+  const to = Number.parseInt(over.slice(1), 16);
+  const parts = [16, 8, 0].map((shift) => {
+    const a = (from >> shift) & 255;
+    const b = (to >> shift) & 255;
+
+    return toHex(a + (b - a) * share);
+  });
+
+  return `#${parts.join('')}`;
+}

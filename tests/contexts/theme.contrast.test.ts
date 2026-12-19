@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { THEMES } from '@/contexts';
-import { contrastRatio } from '../helpers/contrast';
+import { contrastRatio, mixColors } from '../helpers/contrast';
 
 const PAIRS = [
   ['foreground', 'background', 7],
@@ -35,6 +35,21 @@ describe('contrastRatio', () => {
   });
 });
 
+describe('mixColors', () => {
+  test('returns the base color for a share of 0 and the other one for a share of 1', () => {
+    expect(mixColors('#000000', '#ffffff', 0)).toBe('#000000');
+    expect(mixColors('#000000', '#ffffff', 1)).toBe('#ffffff');
+  });
+
+  test('mixes the channels halfway', () => {
+    expect(mixColors('#000000', '#ffffff', 0.5)).toBe('#808080');
+  });
+
+  test('refuses a value that is not a #rrggbb color', () => {
+    expect(() => mixColors('red', '#ffffff', 0.5)).toThrow('#rrggbb');
+  });
+});
+
 describe('theme contrast', () => {
   const cases = Object.entries(THEMES).flatMap(([id, theme]) =>
     PAIRS.map(([foreground, background, minimum]) => ({
@@ -50,6 +65,28 @@ describe('theme contrast', () => {
     '$id: $foreground on $background reaches $minimum:1',
     ({ ratio, minimum }) => {
       expect(ratio).toBeGreaterThanOrEqual(minimum);
+    },
+  );
+});
+
+describe('toast tint contrast', () => {
+  const TINT_SHARE = 0.14;
+
+  const cases = Object.entries(THEMES).flatMap(([id, theme]) =>
+    (['success', 'danger'] as const).map((type) => ({
+      id,
+      type,
+      ratio: contrastRatio(
+        theme.colors.foreground,
+        mixColors(theme.colors.surface, theme.colors[type], TINT_SHARE),
+      ),
+    })),
+  );
+
+  test.each(cases)(
+    '$id: text on a $type toast reaches 7:1',
+    ({ ratio }) => {
+      expect(ratio).toBeGreaterThanOrEqual(7);
     },
   );
 });

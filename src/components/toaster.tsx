@@ -8,9 +8,11 @@ import type {
 import { X } from '@lucide/solid';
 
 const typeClasses: Record<ToastType, string> = {
-  info: 'before:bg-foreground',
-  success: 'before:bg-success',
-  error: 'before:bg-danger',
+  info: 'border-border bg-surface before:bg-foreground',
+  success:
+    'border-success/40 bg-[color-mix(in_srgb,var(--color-success)_14%,var(--color-surface))] before:bg-success',
+  error:
+    'border-danger/40 bg-[color-mix(in_srgb,var(--color-danger)_14%,var(--color-surface))] before:bg-danger',
 };
 
 const positionClasses: Record<ToastPosition, string> = {
@@ -31,7 +33,7 @@ export function ToastItem(props: ToastItemProps) {
     <div
       role={props.toast.type === 'error' ? 'alert' : 'status'}
       class={[
-        "pointer-events-auto relative flex items-start gap-3 rounded-sm border border-border bg-surface p-3 pl-5 text-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:content-['']",
+        "pointer-events-auto relative flex items-start gap-3 rounded-sm border p-3 pl-5 text-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:content-['']",
         typeClasses[props.toast.type],
       ]}
     >
