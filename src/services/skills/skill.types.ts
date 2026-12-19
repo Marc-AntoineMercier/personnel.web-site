@@ -9,9 +9,7 @@ export type SkillCategoryId = keyof typeof SKILL_CATEGORIES;
 
 export type SkillId = keyof typeof SKILLS;
 
-export type SkillIcon = {
-  readonly path: string;
-};
+export type SkillIcon = string;
 
 export type SkillDefinition = {
   readonly name: string;

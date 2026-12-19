@@ -23,20 +23,20 @@ const TOOLS = {
     name: 'TypeScript',
     category: 'languages',
     level: 'core',
-    icon: { path: 'M1 1h2' },
+    icon: '/logos/typescript.svg',
   },
   solid: {
     name: 'Solid',
     category: 'frontend',
     level: 'core',
-    icon: { path: 'M2 2h2' },
+    icon: '/logos/solid.svg',
   },
   vite: { name: 'Vite', category: 'tools', level: 'practiced' },
   rust: {
     name: 'Rust',
     category: 'languages',
     level: 'learning',
-    icon: { path: 'M3 3h2' },
+    icon: '/logos/rust.svg',
   },
 };
 
@@ -203,12 +203,15 @@ describe('<SkillsOverview />', () => {
   test('draws the logo of a skill in its tile and in the toolbox, hidden from assistive technology', async () => {
     const { render } = await load({ sources: [], skills: TOOLS });
     const { container } = render('SkillsOverview');
-    const drawings = [...container.querySelectorAll('path[d="M1 1h2"]')];
+    const logos = [
+      ...container.querySelectorAll('img[src="/logos/typescript.svg"]'),
+    ];
 
-    expect(drawings).toHaveLength(2);
+    expect(logos).toHaveLength(2);
 
-    for (const drawing of drawings) {
-      expect(drawing.closest('svg')).toHaveAttribute('aria-hidden', 'true');
+    for (const logo of logos) {
+      expect(logo).toHaveAttribute('alt', '');
+      expect(logo).toHaveAttribute('aria-hidden', 'true');
     }
   });
 

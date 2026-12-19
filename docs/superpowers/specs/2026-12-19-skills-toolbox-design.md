@@ -7,13 +7,13 @@ La section Compétences est une liste de pastilles par catégorie. Marc-Antoine 
 ## Objectifs
 
 - Trois temps dans la section : **le socle** (ce qu'il utilise le plus), **en ce moment** (ce qu'il apprend), puis **toute la boîte à outils** par catégorie.
-- Chaque outil porte son logo (monochrome, couleur du texte) et son niveau, lisible à l'œil (pastille pleine, contour, pointillé) et au lecteur d'écran.
+- Chaque outil porte son vrai logo (en couleur de marque) et son niveau, lisible à l'œil (pastille pleine, contour, pointillé) et au lecteur d'écran.
 - Les logos sont aussi dans les pastilles des cartes de projet et des fiches, pour que le même outil se reconnaisse partout.
 - Ajouter un outil reste une ligne dans `src/content/skills.tsx` : nom, catégorie, niveau, logo.
 
 ## Hors périmètre
 
-Page dédiée aux compétences, recherche dans la boîte à outils, animations d'apparition, logos en couleur de marque, descriptions par outil.
+Page dédiée aux compétences, recherche dans la boîte à outils, animations d'apparition, descriptions par outil, logos qui changent selon le thème.
 
 ## Contraintes
 
@@ -25,9 +25,11 @@ Page dédiée aux compétences, recherche dans la boîte à outils, animations d
 
 **Icônes**
 
-1. **`simple-icons` : un logo par technologie, importé par son nom.** Choisie : licence CC0, plus de 3 000 logos, `sideEffects: false` donc seuls les logos importés partent dans le build ; la définition d'un outil reçoit directement le logo (`icon: siTypescript`), sans table intermédiaire.
-2. Copier les tracés SVG à la main dans le dépôt : aucune dépendance, mais chaque nouvel outil demande de chercher et coller un tracé.
+1. **Un fichier `.svg` par logo dans `src/content/logos/`, importé par `skills.tsx` et affiché avec une balise `<img>`.** Choisie : ce sont les vrais logos en couleur (jeu « SVG Logos », CC0, les marques restent à leurs propriétaires) ; un outil de plus, c'est un fichier déposé et une ligne (`icon: vitest`) ; seuls les logos importés partent dans le build, et ceux de moins de 4 Ko sont intégrés à la page, sans requête en plus. Une image est isolée : pas de HTML injecté, pas de collision entre les identifiants de dégradés quand un logo apparaît plusieurs fois.
+2. `simple-icons` : essayé en premier. Chaque logo y est un seul tracé monochrome : Vitest devient une simple coche, GitHub Actions est illisible à 16 px, Vite perd sa forme. Abandonné (la dépendance est retirée).
 3. Une police d'icônes ou un service d'icônes en ligne : charge tout ou dépend du réseau, pour un site statique.
+
+Contrepartie de la couleur : un logo noir (GitHub, par exemple) disparaît en thème sombre ; pour ceux-là, déposer la variante claire ou une version en couleur. Les six logos actuels ont été vus en Papier et en Encre.
 
 `@lucide/solid` reste pour les icônes d'interface (il ne contient pas de logos de marques).
 

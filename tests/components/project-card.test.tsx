@@ -33,10 +33,10 @@ describe('<ProjectCard />', () => {
 
   test('shows the logo of a skill that has one', () => {
     const { getByRole } = renderApp(() => <ProjectCard project={PROJECT} />);
-    const path = getByRole('link', { name: /Alpha/ }).querySelector('svg path');
+    const logo = getByRole('link', { name: /Alpha/ }).querySelector('img');
 
     expect(skill.icon).toBeDefined();
-    expect(path).toHaveAttribute('d', skill.icon?.path);
+    expect(logo).toHaveAttribute('src', skill.icon);
   });
 
   test('shows the summary, the category and the skills', () => {

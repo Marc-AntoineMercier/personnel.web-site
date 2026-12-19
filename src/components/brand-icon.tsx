@@ -9,19 +9,21 @@ export type BrandIconProps = {
 };
 
 const SIZE_CLASSES: Record<BrandIconSize, string> = {
-  sm: 'size-4',
+  sm: 'size-5',
   lg: 'size-8',
 };
 
 export function BrandIcon(props: BrandIconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <img
+      src={props.icon}
+      alt=""
       aria-hidden="true"
-      class={['shrink-0', SIZE_CLASSES[props.size ?? 'sm'], props.class]}
-    >
-      <path d={props.icon.path} />
-    </svg>
+      class={[
+        'shrink-0 object-contain',
+        SIZE_CLASSES[props.size ?? 'sm'],
+        props.class,
+      ]}
+    />
   );
 }

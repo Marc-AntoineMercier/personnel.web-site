@@ -25,7 +25,7 @@ export function SkillChip(props: SkillChipProps) {
         href={paths.projects({ q: `skill:${props.skill.id}` })}
         title={i18n.t('skills.seeProjects', { name: props.skill.name })}
         ref={cursor({ behavior: 'frame' })}
-        class="rounded-full"
+        class="inline-flex rounded-full"
       >
         {chip()}
       </a>

@@ -26,9 +26,9 @@ test('every skill has a name, a known category and a known level', () => {
   }
 });
 
-test('every skill that has an icon gives the path of a drawing', () => {
+test('every skill that has an icon gives the address of an SVG logo', () => {
   for (const skill of Object.values(SKILLS)) {
-    if (skill.icon !== undefined) expect(skill.icon.path).toMatch(/^M/i);
+    if (skill.icon !== undefined) expect(skill.icon).toMatch(/\.svg$|^data:image\/svg\+xml/);
   }
 });
 

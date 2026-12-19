@@ -3,31 +3,32 @@ import { describe, expect, test } from 'vitest';
 
 import { BrandIcon } from '@/components';
 
-const ICON = { path: 'M1 1h2v2z' };
+const ICON = '/logos/example.svg';
 
 function icon(size?: 'sm' | 'lg') {
   const { container } = render(() => <BrandIcon icon={ICON} size={size} />);
 
-  return container.querySelector('svg') as SVGSVGElement;
+  return container.querySelector('img') as HTMLImageElement;
 }
 
 describe('BrandIcon', () => {
-  test('draws the path of the icon in the colour of the text', () => {
-    const svg = icon();
-
-    expect(svg.querySelector('path')).toHaveAttribute('d', ICON.path);
-    expect(svg).toHaveAttribute('viewBox', '0 0 24 24');
-    expect(svg).toHaveAttribute('fill', 'currentColor');
+  test('shows the image at the given address', () => {
+    expect(icon()).toHaveAttribute('src', ICON);
   });
 
   test('is hidden from assistive technology', () => {
+    expect(icon()).toHaveAttribute('alt', '');
     expect(icon()).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('fits a logo of any proportion inside its square', () => {
+    expect(icon()).toHaveClass('object-contain', 'shrink-0');
+  });
+
   test('is small by default and large on demand', () => {
-    expect(icon()).toHaveClass('size-4', 'shrink-0');
-    expect(icon('sm')).toHaveClass('size-4');
-    expect(icon('lg')).toHaveClass('size-8', 'shrink-0');
-    expect(icon('lg')).not.toHaveClass('size-4');
+    expect(icon()).toHaveClass('size-5');
+    expect(icon('sm')).toHaveClass('size-5');
+    expect(icon('lg')).toHaveClass('size-8');
+    expect(icon('lg')).not.toHaveClass('size-5');
   });
 });

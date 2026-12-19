@@ -78,7 +78,7 @@ test('counts nothing when there is no project', () => {
 });
 
 test('an entry carries the icon of its skill, and none when the skill has none', () => {
-  const icon = { path: 'M0 0h1' };
+  const icon = '/logos/ts.svg';
   const entries = selectSkillGroups({
     skills: { ...skills, ts: { ...skills.ts, icon } },
     categories,
@@ -134,7 +134,8 @@ test('the highlights are empty when no skill is core or learning', () => {
 });
 
 test('the facade gives the icon of a skill, and nothing for an unknown id', () => {
-  expect(getSkillIcon('typescript')?.path).toMatch(/^M/);
+  expect(getSkillIcon('typescript')).toEqual(SKILLS.typescript.icon);
+  expect(getSkillIcon('typescript')).toBeTruthy();
   expect(getSkillIcon('nope')).toBeUndefined();
 });
 

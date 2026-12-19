@@ -45,7 +45,6 @@
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^6.0.0",
     "shiki": "^4.6.1",
-    "simple-icons": "^16.41.0",
     "solid-js": "^2.0.0"
   }
 }

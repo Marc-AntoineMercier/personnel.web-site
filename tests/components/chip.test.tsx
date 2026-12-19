@@ -19,19 +19,19 @@ function chip(variant?: ChipVariant) {
 describe('Chip', () => {
   test('shows the logo before the text, hidden from assistive technology', () => {
     const { container } = render(() => (
-      <Chip icon={{ path: 'M0 0h1' }}>label</Chip>
+      <Chip icon="/logos/ts.svg">label</Chip>
     ));
     const element = container.firstElementChild as HTMLElement;
-    const svg = element.querySelector('svg') as SVGSVGElement;
+    const logo = element.querySelector('img') as HTMLImageElement;
 
-    expect(element.firstElementChild).toBe(svg);
-    expect(svg).toHaveAttribute('aria-hidden', 'true');
-    expect(svg.querySelector('path')).toHaveAttribute('d', 'M0 0h1');
+    expect(element.firstElementChild).toBe(logo);
+    expect(logo).toHaveAttribute('src', '/logos/ts.svg');
+    expect(logo).toHaveAttribute('aria-hidden', 'true');
     expect(element).toHaveTextContent('label');
   });
 
   test('shows no logo when it has no icon', () => {
-    expect(chip().querySelector('svg')).toBeNull();
+    expect(chip().querySelector('img')).toBeNull();
   });
 
   test('shows its text in a span', () => {

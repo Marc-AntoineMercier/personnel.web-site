@@ -72,7 +72,7 @@ export default function ProjectPage() {
                         <a
                           href={paths.projects({ q: `skill:${skill}` })}
                           ref={cursor({ behavior: 'frame' })}
-                          class="rounded-full"
+                          class="inline-flex rounded-full"
                         >
                           <Chip icon={getSkillIcon(skill)}>{getSkillName(skill)}</Chip>
                         </a>
