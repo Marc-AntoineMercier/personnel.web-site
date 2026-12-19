@@ -7,6 +7,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { defineConfig } from 'vitest/config';
 import solid from '@solidjs/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
+import { sitemap } from './plugins/sitemap.ts';
 
 export default defineConfig({
   // "/" locally; the CI sets BASE_PATH=/<repo>/ for the GitHub Pages project site.
@@ -42,6 +43,11 @@ export default defineConfig({
       diagnostics: true,
     }),
     fileRoutes({ types: true }),
+    sitemap({
+      site: process.env.SITE_URL,
+      routesDir: fileURLToPath(new URL('./src/routes', import.meta.url)),
+      postsDir: fileURLToPath(new URL('./src/content/blog', import.meta.url)),
+    }),
   ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
