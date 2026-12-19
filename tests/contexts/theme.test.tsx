@@ -61,7 +61,7 @@ describe('ThemeProvider', () => {
 
     expect(ctx.themes.map((item) => item.id)).toEqual(Object.keys(THEMES));
     expect(THEME_LIST).toBe(ctx.themes);
-    expect(ctx.themes[1]).toEqual({ id: 'dark', name: 'Dark', scheme: 'dark' });
+    expect(ctx.themes[1]).toEqual({ id: 'dark', name: 'Encre', scheme: 'dark' });
   });
 
   test('starts on the light theme by default', () => {

@@ -16,6 +16,8 @@ export type SitemapOptions = SitemapSources & {
   readonly site: string | undefined;
 };
 
+export const EXCLUDED_ROUTES: readonly string[] = ['styleguide'];
+
 const POST_FILE = /^(.+)\.([a-z]{2,3}(?:-[a-z0-9]+)*)\.mdx$/i;
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
 
@@ -47,6 +49,7 @@ export function collectRoutes(routesDir: string): string[] {
     .map((file) => relative(routesDir, file).split(sep).join('/'))
     .filter((file) => file.endsWith('.tsx') && !file.includes('['))
     .map((file) => file.replace(/\.tsx$/, '').replace(/(^|\/)index$/, ''))
+    .filter((path) => !EXCLUDED_ROUTES.includes(path))
     .sort();
 }
 

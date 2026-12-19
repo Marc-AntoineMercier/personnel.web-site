@@ -59,6 +59,28 @@ describe('<Toaster />', () => {
     expect(getByRole('alert')).toHaveTextContent('Something broke');
   });
 
+  test('gives each type its own rule on a flat surface, without any shadow', () => {
+    const { ctx, getByText } = setup();
+
+    ctx.info('Info');
+    ctx.success('Success');
+    ctx.error('Error');
+    flush();
+
+    const info = getByText('Info').parentElement!;
+    const success = getByText('Success').parentElement!;
+    const error = getByText('Error').parentElement!;
+
+    expect(info).toHaveClass('before:bg-foreground');
+    expect(success).toHaveClass('before:bg-success');
+    expect(error).toHaveClass('before:bg-danger');
+
+    for (const toast of [info, success, error]) {
+      expect(toast).toHaveClass('bg-surface', 'border-border', 'text-foreground');
+      expect(toast.className).not.toMatch(/shadow/);
+    }
+  });
+
   test('stacks several toasts', () => {
     const { ctx, getAllByRole } = setup();
 

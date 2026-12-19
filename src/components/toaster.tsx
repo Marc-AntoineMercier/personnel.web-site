@@ -8,9 +8,9 @@ import type {
 import { X } from '@lucide/solid';
 
 const typeClasses: Record<ToastType, string> = {
-  info: 'border-sky-300 bg-sky-50 text-sky-900',
-  success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-  error: 'border-red-300 bg-red-50 text-red-900',
+  info: 'before:bg-foreground',
+  success: 'before:bg-success',
+  error: 'before:bg-danger',
 };
 
 const positionClasses: Record<ToastPosition, string> = {
@@ -31,7 +31,7 @@ export function ToastItem(props: ToastItemProps) {
     <div
       role={props.toast.type === 'error' ? 'alert' : 'status'}
       class={[
-        'pointer-events-auto flex items-start gap-3 rounded-lg border p-3 shadow-lg',
+        "pointer-events-auto relative flex items-start gap-3 rounded-sm border border-border bg-surface p-3 pl-5 text-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:content-['']",
         typeClasses[props.toast.type],
       ]}
     >
