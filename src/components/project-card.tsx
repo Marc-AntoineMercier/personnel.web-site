@@ -18,7 +18,7 @@ export function ProjectCard(props: ProjectCardProps) {
   const i18n = useI18n();
 
   return (
-    <Card href={paths.projects(props.project.slug)()} class="h-full">
+    <Card href={paths.projects(props.project.slug)()} class="h-full w-full">
       <div class="flex items-baseline justify-between gap-4 text-small text-muted">
         <span>
           {getProjectCategoryLabel(props.project.category, i18n.locale)}
