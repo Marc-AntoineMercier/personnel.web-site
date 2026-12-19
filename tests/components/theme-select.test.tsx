@@ -51,9 +51,24 @@ describe('ThemeSelect', () => {
     openSelect();
 
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Paper',
+      'Ink',
+      'Forest',
+    ]);
+  });
+
+  test('names the themes in the language of the site', () => {
+    window.localStorage.setItem('locale', 'fr');
+    setup();
+    fireEvent.keyDown(screen.getByRole('button', { name: /Thème/ }), {
+      key: 'Enter',
+    });
+    flush();
+
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
       'Papier',
       'Encre',
-      'Forest',
+      'Forêt',
     ]);
   });
 
@@ -62,7 +77,7 @@ describe('ThemeSelect', () => {
     setup();
 
     expect(screen.getByRole('button', { name: /Theme/ })).toHaveTextContent(
-      'Encre',
+      'Ink',
     );
   });
 
