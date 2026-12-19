@@ -46,7 +46,7 @@ function Guide() {
   const toast = useToast();
 
   return (
-    <main class="py-16">
+    <div class="py-16">
       <Title>Guide de style</Title>
       <Container class="flex flex-col gap-20">
         <header>
@@ -167,7 +167,7 @@ function Guide() {
           </Callout>
         </section>
       </Container>
-    </main>
+    </div>
   );
 }
 

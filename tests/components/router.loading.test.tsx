@@ -5,9 +5,9 @@ import { describe, expect, test } from 'vitest';
 import { RouterLoading, RouterLoadingFallback } from '@/components';
 
 describe('<RouterLoadingFallback />', () => {
-  test('renders the loading message in a main landmark', () => {
+  test('renders the loading message as a status', () => {
     const { getByRole } = render(() => <RouterLoadingFallback />);
-    expect(getByRole('main')).toHaveTextContent('Loading…');
+    expect(getByRole('status')).toHaveTextContent('Loading…');
   });
 });
 

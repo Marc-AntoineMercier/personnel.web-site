@@ -12,5 +12,8 @@ export * from './card';
 export * from './container';
 export * from './kicker';
 export * from './section-heading';
+export * from './site-header';
+export * from './site-footer';
+export * from './site-layout';
 export * from './mdx-components';
 export * from './cursor';

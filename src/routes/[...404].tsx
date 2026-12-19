@@ -8,9 +8,9 @@ export const route = {
 
 export default function NotFound() {
   return (
-    <main class="p-8">
+    <div class="p-8">
       <Title>Not Found</Title>
       <h1 class="text-3xl font-bold">Page Not Found</h1>
-    </main>
+    </div>
   );
 }
