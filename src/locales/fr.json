@@ -2,6 +2,17 @@
   "meta": {
     "name": "Français"
   },
+  "blog": {
+    "title": "Blog",
+    "empty": "Aucun article pour le moment.",
+    "back": "← Tous les articles",
+    "notFound": "Article introuvable",
+    "error": "Impossible d'afficher cet article.",
+    "untranslated": "Cet article n'est pas disponible dans votre langue."
+  },
+  "theme": {
+    "label": "Thème"
+  },
   "language": {
     "label": "Langue"
   },
