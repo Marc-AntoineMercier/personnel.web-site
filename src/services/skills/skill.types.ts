@@ -14,3 +14,23 @@ export type SkillDefinition = {
   readonly category: SkillCategoryId;
   readonly level: SkillLevel;
 };
+
+export type SkillRecord = {
+  readonly name: string;
+  readonly category: string;
+  readonly level: SkillLevel;
+};
+
+export type SkillEntry = {
+  readonly id: string;
+  readonly name: string;
+  readonly level: SkillLevel;
+  readonly projectCount: number;
+  readonly projects: readonly string[];
+};
+
+export type SkillGroup = {
+  readonly id: string;
+  readonly label: string;
+  readonly skills: readonly SkillEntry[];
+};
