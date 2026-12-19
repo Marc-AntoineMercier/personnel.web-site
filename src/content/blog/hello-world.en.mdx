@@ -1,0 +1,33 @@
+---
+title: Hello world
+date: 2026-12-18
+description: First post of the blog, written in MDX.
+tags: [blog, mdx]
+---
+
+# Hello world
+
+This is a **sample post**. Replace it with your first real article.
+
+- the text is Markdown;
+- the code is highlighted to match the theme;
+- you can embed components.
+
+```ts
+export function greet(name: string) {
+  return `Hello, ${name}!`;
+}
+```
+
+
+<Callout title="Components in a post">
+
+This block is a Solid component, available without an import because it is registered in `POST_COMPONENTS`.
+
+</Callout>
+
+A component can also be imported straight into the post. This language picker is interactive:
+
+import { LanguageSelect as Select } from '@/components/language-select';
+
+<Select />

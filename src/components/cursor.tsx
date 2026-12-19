@@ -83,7 +83,7 @@ function CursorShape() {
       ref={root}
       aria-hidden="true"
       class={[
-        'pointer-events-none fixed top-0 left-0 z-[9999] transition-[opacity,scale] duration-200 ease-out',
+        'pointer-events-none fixed top-0 left-0 z-[9999] transition-[opacity,scale] duration-200 ease-out [view-transition-name:cursor]',
         cursor.definition.class,
         cursor.visible ? 'opacity-100' : 'opacity-0',
         cursor.pressed ? 'scale-90' : 'scale-100',

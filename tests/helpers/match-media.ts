@@ -2,6 +2,7 @@ import { vi } from 'vitest';
 
 const FINE = '(pointer: fine)';
 const REDUCED = '(prefers-reduced-motion: reduce)';
+const DARK = '(prefers-color-scheme: dark)';
 
 class FakeMediaQueryList extends EventTarget {
   constructor(
@@ -16,10 +17,11 @@ class FakeMediaQueryList extends EventTarget {
   }
 }
 
-export function mockMatchMedia(initial: { fine?: boolean; reduced?: boolean } = {}) {
+export function mockMatchMedia(initial: { fine?: boolean; reduced?: boolean; dark?: boolean } = {}) {
   const state: Record<string, boolean> = {
     [FINE]: initial.fine ?? true,
     [REDUCED]: initial.reduced ?? false,
+    [DARK]: initial.dark ?? false,
   };
   const lists = new Map<string, FakeMediaQueryList>();
 
@@ -40,6 +42,10 @@ export function mockMatchMedia(initial: { fine?: boolean; reduced?: boolean } = 
     setFinePointer(value: boolean) {
       state[FINE] = value;
       lists.get(FINE)?.dispatchEvent(new Event('change'));
+    },
+    setDarkScheme(value: boolean) {
+      state[DARK] = value;
+      lists.get(DARK)?.dispatchEvent(new Event('change'));
     },
     setReducedMotion(value: boolean) {
       state[REDUCED] = value;

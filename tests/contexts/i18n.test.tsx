@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@solidjs/testing-library';
+import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
 import { flatten } from '@solid-primitives/i18n';
 import { flush } from 'solid-js';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -179,6 +179,8 @@ describe('I18nProvider', () => {
 });
 
 describe('<LanguageSelect />', () => {
+  afterEach(cleanup);
+
   function renderSelect() {
     function Title() {
       return <p data-testid="title">{useI18n().t('home.title')}</p>;
@@ -192,11 +194,16 @@ describe('<LanguageSelect />', () => {
     ));
   }
 
-  test('lists every language with its own name', () => {
-    const { getByRole, getAllByRole } = renderSelect();
+  function openSelect(name: RegExp) {
+    fireEvent.keyDown(screen.getByRole('button', { name }), { key: 'Enter' });
+    flush();
+  }
 
-    expect(getByRole('combobox', { name: 'Langue' })).toBeInTheDocument();
-    expect(getAllByRole('option').map((o) => o.textContent)).toEqual([
+  test('is labelled and lists every language with its own name', () => {
+    renderSelect();
+    openSelect(/Langue/);
+
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
       'English',
       'Français',
     ]);
@@ -205,19 +212,26 @@ describe('<LanguageSelect />', () => {
   test('selects the current language', () => {
     window.localStorage.setItem('locale', 'en');
 
-    const { getByRole } = renderSelect();
+    renderSelect();
 
-    expect(getByRole('combobox')).toHaveValue('en');
+    expect(screen.getByRole('button', { name: /Language/ })).toHaveTextContent(
+      'English',
+    );
   });
 
   test('changing the selection translates the page', () => {
-    const { getByRole, getByTestId } = renderSelect();
+    const { getByTestId } = renderSelect();
+    openSelect(/Langue/);
 
-    fireEvent.change(getByRole('combobox'), { target: { value: 'en' } });
+    fireEvent.pointerUp(screen.getByRole('option', { name: 'English' }), {
+      pointerType: 'mouse',
+    });
     flush();
 
     expect(getByTestId('title')).toHaveTextContent('Hello');
-    expect(getByRole('combobox', { name: 'Language' })).toHaveValue('en');
+    expect(screen.getByRole('button', { name: /Language/ })).toHaveTextContent(
+      'English',
+    );
     expect(window.localStorage.getItem('locale')).toBe('en');
   });
 });
