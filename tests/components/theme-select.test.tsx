@@ -51,8 +51,8 @@ describe('ThemeSelect', () => {
     openSelect();
 
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
-      'Light',
-      'Dark',
+      'Papier',
+      'Encre',
       'Forest',
     ]);
   });
@@ -62,7 +62,7 @@ describe('ThemeSelect', () => {
     setup();
 
     expect(screen.getByRole('button', { name: /Theme/ })).toHaveTextContent(
-      'Dark',
+      'Encre',
     );
   });
 
