@@ -115,7 +115,7 @@ function Guide() {
           <p class="max-w-prose">
             Un paragraphe avec <TextLink href="/blog">un lien interne</TextLink>{' '}
             et <TextLink href="https://github.com" external>un lien externe</TextLink>
-            , soulignés d'un trait terracotta.
+            , soulignés d'un trait de la couleur d'accent.
           </p>
         </section>
 
