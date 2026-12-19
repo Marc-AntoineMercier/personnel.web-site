@@ -1,0 +1,15 @@
+import { SKILL_CATEGORIES } from '@/content/categories';
+import { SKILLS } from '@/content/skills';
+import { getVisibleProjectSources } from '@/services/projects/project';
+
+import { selectSkillGroups } from './skill.select';
+import type { SkillGroup } from './skill.types';
+
+export function getSkillGroups(locale: string): readonly SkillGroup[] {
+  return selectSkillGroups({
+    skills: SKILLS,
+    categories: SKILL_CATEGORIES,
+    projects: getVisibleProjectSources(),
+    locale,
+  });
+}
