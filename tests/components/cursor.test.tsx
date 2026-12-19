@@ -2,7 +2,6 @@ import { fireEvent, render } from '@solidjs/testing-library';
 import { flush } from 'solid-js';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { Cursor } from '@/components';
 import { CursorProvider, type CursorConfig } from '@/contexts';
 import { cursor } from '@/directives';
 import { mockMatchMedia, restoreMatchMedia } from '../helpers/match-media';
@@ -18,7 +17,6 @@ function runFrames() {
 function setup(config: CursorConfig = {}) {
   const view = render(() => (
     <CursorProvider smoothing={1} {...config}>
-      <Cursor />
       <a href="#a" ref={cursor({ behavior: 'frame' })}>
         frame
       </a>
@@ -67,6 +65,12 @@ describe('<Cursor />', () => {
     mockMatchMedia({ fine: false });
 
     expect(setup().shape()).toBeNull();
+  });
+
+  test('renders a single cursor element', () => {
+    const { container } = setup();
+
+    expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(1);
   });
 
   test('renders a hidden decorative element', () => {

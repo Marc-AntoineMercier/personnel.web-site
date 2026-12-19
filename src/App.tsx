@@ -1,5 +1,5 @@
 import { Router } from '@/router';
-import { Cursor, RouterLoading } from '@/components';
+import { RouterLoading } from '@/components';
 import {
   CursorProvider,
   I18nProvider,
@@ -14,7 +14,6 @@ export default function App() {
       <I18nProvider>
         <CursorProvider>
           <ToastProvider>
-            <Cursor />
             <Router>{RouterLoading}</Router>
           </ToastProvider>
         </CursorProvider>
