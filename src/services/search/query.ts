@@ -15,7 +15,7 @@ export type ParsedQuery = {
   readonly filters: readonly QueryFilter[];
 };
 
-export type ToggleMode = 'add' | 'merge' | 'replace';
+export type ToggleMode = 'merge' | 'replace';
 
 type Qualifier = {
   readonly key: string;
@@ -29,15 +29,29 @@ function unquote(text: string): string {
   return text.replace(/^"/, '').replace(/"$/, '');
 }
 
-function quoteIfNeeded(value: string): string {
+export function quoteIfNeeded(value: string): string {
   return WHITESPACE.test(value) ? `"${value}"` : value;
 }
 
 function splitValues(value: string): readonly string[] {
-  return unquote(value)
-    .split(',')
-    .map((item) => item.trim())
-    .filter((item) => item !== '');
+  const items: string[] = [];
+  let current = '';
+  let quoted = false;
+
+  for (const char of value) {
+    if (char === '"') {
+      quoted = !quoted;
+    } else if (char === ',' && !quoted) {
+      items.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+
+  items.push(current);
+
+  return items.map((item) => item.trim()).filter((item) => item !== '');
 }
 
 function readQualifier(text: string): Qualifier | undefined {
@@ -144,6 +158,39 @@ export function removeToken(input: string, token: QueryToken): string {
   );
 }
 
+function rewriteToken(
+  tokens: readonly QueryToken[],
+  target: QueryToken,
+  prefix: string,
+  values: readonly string[],
+): string {
+  const next =
+    values.length === 0
+      ? []
+      : [`${prefix}${values.map(quoteIfNeeded).join(',')}`];
+
+  return join(
+    tokens.flatMap((token) => (token.start === target.start ? next : [token.text])),
+  );
+}
+
+export function removeValue(
+  input: string,
+  token: QueryToken,
+  value: string,
+): string {
+  const qualifier = readQualifier(token.text);
+
+  if (qualifier === undefined) return input;
+
+  return rewriteToken(
+    tokenize(input),
+    token,
+    `${qualifier.negated ? '-' : ''}${qualifier.key}:`,
+    splitValues(qualifier.value).filter((item) => !sameValue(item, value)),
+  );
+}
+
 export function toggleFilter(
   input: string,
   key: string,
@@ -156,34 +203,30 @@ export function toggleFilter(
   const created = `${key}:${quoteIfNeeded(value)}`;
 
   if (mode === 'merge') {
+    const holder = matching.find((token) =>
+      token.values.some((item) => sameValue(item, value)),
+    );
+
+    if (holder !== undefined) {
+      return rewriteToken(
+        tokens,
+        holder,
+        `${key}:`,
+        holder.values.filter((item) => !sameValue(item, value)),
+      );
+    }
+
     const first = matching[0];
 
-    if (first === undefined) return join([...texts, created]);
-
-    const present = first.values.some((item) => sameValue(item, value));
-    const values = present
-      ? first.values.filter((item) => !sameValue(item, value))
-      : [...first.values, value];
-    const next =
-      values.length === 0
-        ? []
-        : [`${key}:${values.map(quoteIfNeeded).join(',')}`];
-
-    return join(
-      tokens.flatMap((token) => (token.start === first.start ? next : [token.text])),
-    );
+    return first === undefined
+      ? join([...texts, created])
+      : rewriteToken(tokens, first, `${key}:`, [...first.values, value]);
   }
 
   const exact = matching.find(
     (token) =>
       token.values.length === 1 && sameValue(token.values[0] as string, value),
   );
-
-  if (mode === 'add') {
-    return exact === undefined
-      ? join([...texts, created])
-      : removeToken(input, exact);
-  }
 
   const kept = tokens
     .filter((token) => !matching.some((item) => item.start === token.start))

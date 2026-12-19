@@ -19,9 +19,9 @@ export type ProjectFilterPanelProps = {
 
 const GROUPS = [
   { key: 'category', facet: 'categories', mode: 'merge', label: 'category' },
-  { key: 'skill', facet: 'skills', mode: 'add', label: 'skill' },
+  { key: 'skill', facet: 'skills', mode: 'merge', label: 'skill' },
   { key: 'level', facet: 'levels', mode: 'merge', label: 'level' },
-  { key: 'is', facet: 'statuses', mode: 'add', label: 'status' },
+  { key: 'is', facet: 'statuses', mode: 'merge', label: 'status' },
 ] as const;
 
 const TOGGLE =

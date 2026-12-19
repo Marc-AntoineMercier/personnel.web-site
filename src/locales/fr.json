@@ -56,7 +56,7 @@
     "search": {
       "label": "Rechercher un projet",
       "placeholder": "Un mot, ou un filtre comme skill:solid",
-      "help": "Combinez des mots et des filtres : category:web, skill:solid, level:core, is:featured, year:2024..2026. Un tiret exclut : -category:api.",
+      "help": "Combinez des mots et des filtres : category:web, skill:solid, level:core, is:featured, year:2024..2026. Une virgule liste plusieurs valeurs : avec skill:solid,vite le projet doit avoir les deux, avec category:web,api une seule suffit. Un tiret exclut : -category:api.",
       "filters": "Filtres",
       "clear": "Tout effacer",
       "remove": "Retirer le filtre {{ filter }}",

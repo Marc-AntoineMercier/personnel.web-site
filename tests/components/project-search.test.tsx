@@ -225,17 +225,50 @@ describe('<ProjectSearch /> suggestions', () => {
     expect(getByRole('option', { name: /TypeScript/ })).toBeInTheDocument();
   });
 
-  test('completes a value with a trailing space so the next word can start', () => {
+  test('completes a value without adding a space, so the list can go on', () => {
     const { input, changes, queryByRole } = renderSearch();
 
     type(input, 'skill:so');
     press(input, 'ArrowDown');
     press(input, 'Enter');
 
-    expect(input).toHaveValue('skill:solid ');
-    expect(changes.at(-1)).toBe('skill:solid ');
-    expect(input.selectionStart).toBe('skill:solid '.length);
+    expect(input).toHaveValue('skill:solid');
+    expect(changes.at(-1)).toBe('skill:solid');
+    expect(input.selectionStart).toBe('skill:solid'.length);
     expect(queryByRole('listbox')).toBeNull();
+  });
+
+  test('offers the values that are left once a comma follows the first one', () => {
+    const { input, getAllByRole } = renderSearch();
+
+    type(input, 'skill:solid,');
+
+    expect(getAllByRole('option').map((option) => option.textContent)).toEqual([
+      'TypeScript2',
+      'Vite1',
+      'Vitest1',
+    ]);
+
+    press(input, 'ArrowDown');
+    press(input, 'ArrowDown');
+    press(input, 'Enter');
+
+    expect(input).toHaveValue('skill:solid,vite');
+  });
+
+  test('builds a list of skills with the keyboard, then goes on with a word', () => {
+    const { input, getByRole } = renderSearch();
+
+    type(input, 'skill:so');
+    press(input, 'ArrowDown');
+    press(input, 'Tab');
+    type(input, `${input.value},ty`);
+    press(input, 'ArrowDown');
+    press(input, 'Tab');
+    type(input, `${input.value} site`);
+
+    expect(input).toHaveValue('skill:solid,typescript site');
+    expect(getByRole('status')).toHaveTextContent('1 projet');
   });
 
   test('inserts a suggestion on Tab only when one is highlighted', () => {
@@ -247,7 +280,7 @@ describe('<ProjectSearch /> suggestions', () => {
 
     press(input, 'ArrowDown');
     press(input, 'Tab');
-    expect(input).toHaveValue('skill:solid ');
+    expect(input).toHaveValue('skill:solid');
   });
 
   test('replaces only the token under the caret', () => {
@@ -262,7 +295,7 @@ describe('<ProjectSearch /> suggestions', () => {
     press(input, 'Enter');
 
     expect(input).toHaveValue('a skill:solid b');
-    expect(input.selectionStart).toBe('a skill:solid '.length);
+    expect(input.selectionStart).toBe('a skill:solid'.length);
   });
 
   test('inserts a suggestion on click', () => {
@@ -271,7 +304,7 @@ describe('<ProjectSearch /> suggestions', () => {
     type(input, 'category:');
     click(getByRole('option', { name: /Web/ }));
 
-    expect(input).toHaveValue('category:web ');
+    expect(input).toHaveValue('category:web');
   });
 
   test('closes on Escape and comes back when typing goes on', () => {
@@ -372,7 +405,7 @@ describe('<ProjectSearch /> the filters panel', () => {
     expect(solid).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('asks for every skill chosen, and for any category chosen', () => {
+  test('writes the skills chosen as one list, and the categories chosen as another', () => {
     const { input, getByRole } = renderSearch();
 
     click(getByRole('button', { name: 'Filtres' }));
@@ -381,7 +414,19 @@ describe('<ProjectSearch /> the filters panel', () => {
     click(getByRole('button', { name: /^Web/ }));
     click(getByRole('button', { name: /^API/ }));
 
-    expect(input).toHaveValue('skill:solid skill:typescript category:web,api');
+    expect(input).toHaveValue('skill:solid,typescript category:web,api');
+    expect(getByRole('status')).toHaveTextContent('1 projet');
+  });
+
+  test('takes a skill out of the list and keeps the others', () => {
+    const { input, getByRole } = renderSearch('skill:solid,typescript');
+
+    click(getByRole('button', { name: 'Filtres' }));
+    click(getByRole('button', { name: /^Solid/ }));
+
+    expect(input).toHaveValue('skill:typescript');
+    expect(getByRole('button', { name: /^Solid/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(getByRole('button', { name: /^TypeScript/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('shows as pressed what the field already says', () => {
@@ -393,6 +438,19 @@ describe('<ProjectSearch /> the filters panel', () => {
     expect(getByRole('button', { name: /^API/ })).toHaveAttribute('aria-pressed', 'true');
     expect(getByRole('button', { name: /^Vite\s/ })).toHaveAttribute('aria-pressed', 'true');
     expect(getByRole('button', { name: /^Solid/ })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('also reads skills written as repeated qualifiers', () => {
+    const { input, getByRole } = renderSearch('skill:solid skill:typescript');
+
+    click(getByRole('button', { name: 'Filtres' }));
+
+    expect(getByRole('button', { name: /^Solid/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(getByRole('button', { name: /^TypeScript/ })).toHaveAttribute('aria-pressed', 'true');
+
+    click(getByRole('button', { name: /^TypeScript/ }));
+
+    expect(input).toHaveValue('skill:solid');
   });
 
   test('filters on the level of a skill and on the status', () => {
@@ -430,6 +488,72 @@ describe('<ProjectSearch /> the active filters', () => {
     expect(getByRole('list', { name: 'Filtres actifs' })).not.toHaveTextContent(
       'skill:typescript',
     );
+  });
+
+  test('shows each skill of a list as its own chip and removes them one by one', () => {
+    const { input, getByRole, queryByRole } = renderSearch('skill:solid,typescript rapide');
+
+    const list = getByRole('list', { name: 'Filtres actifs' });
+
+    expect(list).toHaveTextContent('skill:solid');
+    expect(list).toHaveTextContent('skill:typescript');
+    expect(queryByRole('button', { name: 'Retirer le filtre skill:solid,typescript' })).toBeNull();
+
+    click(getByRole('button', { name: 'Retirer le filtre skill:solid' }));
+
+    expect(input).toHaveValue('skill:typescript rapide');
+
+    click(getByRole('button', { name: 'Retirer le filtre skill:typescript' }));
+
+    expect(input).toHaveValue('rapide');
+  });
+
+  test('shows a list of alternatives as a single chip', () => {
+    const { input, getByRole, queryByRole } = renderSearch('category:web,api');
+
+    expect(queryByRole('button', { name: 'Retirer le filtre category:web' })).toBeNull();
+
+    click(getByRole('button', { name: 'Retirer le filtre category:web,api' }));
+
+    expect(input).toHaveValue('');
+  });
+
+  test('shows the alternatives of every qualifier as one chip, and the statuses one by one', () => {
+    const { getByRole, queryByRole } = renderSearch(
+      'level:core,learning year:2024,2026 is:featured,ongoing',
+    );
+
+    expect(
+      getByRole('button', { name: 'Retirer le filtre level:core,learning' }),
+    ).toBeInTheDocument();
+    expect(
+      getByRole('button', { name: 'Retirer le filtre year:2024,2026' }),
+    ).toBeInTheDocument();
+    expect(
+      getByRole('button', { name: 'Retirer le filtre is:featured' }),
+    ).toBeInTheDocument();
+    expect(
+      getByRole('button', { name: 'Retirer le filtre is:ongoing' }),
+    ).toBeInTheDocument();
+    expect(
+      queryByRole('button', { name: 'Retirer le filtre is:featured,ongoing' }),
+    ).toBeNull();
+  });
+
+  test('shows each value of an excluded list as its own chip', () => {
+    const { input, getByRole } = renderSearch('-category:web,api');
+
+    click(getByRole('button', { name: 'Retirer le filtre -category:web' }));
+
+    expect(input).toHaveValue('-category:api');
+  });
+
+  test('shows a quoted value of a list with its quotes', () => {
+    const { getByRole } = renderSearch('skill:solid,"tailwind css"');
+
+    expect(
+      getByRole('button', { name: 'Retirer le filtre skill:"tailwind css"' }),
+    ).toBeInTheDocument();
   });
 
   test('shows a quoted qualifier whole', () => {

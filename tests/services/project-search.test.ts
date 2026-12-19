@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { searchProjects } from '@/services/projects/project.search';
+import { isConjunctive, searchProjects } from '@/services/projects/project.search';
 
 import { CONTEXT, NOW, PROJECTS, project } from '../helpers/search-fixtures';
 
@@ -40,6 +40,20 @@ describe('searchProjects with free words', () => {
   });
 });
 
+describe('isConjunctive', () => {
+  test('is true when every value of the list must hold', () => {
+    expect(isConjunctive({ key: 'skill', values: ['a', 'b'], negated: false })).toBe(true);
+    expect(isConjunctive({ key: 'is', values: ['a', 'b'], negated: false })).toBe(true);
+    expect(isConjunctive({ key: 'category', values: ['a', 'b'], negated: true })).toBe(true);
+  });
+
+  test('is false when one value of the list is enough', () => {
+    expect(isConjunctive({ key: 'category', values: ['a', 'b'], negated: false })).toBe(false);
+    expect(isConjunctive({ key: 'level', values: ['a', 'b'], negated: false })).toBe(false);
+    expect(isConjunctive({ key: 'year', values: ['a', 'b'], negated: false })).toBe(false);
+  });
+});
+
 describe('searchProjects with qualifiers', () => {
   test('category: matches the id or the label, whatever the case', () => {
     expect(slugs('category:web')).toEqual(['alpha']);
@@ -58,10 +72,13 @@ describe('searchProjects with qualifiers', () => {
     expect(slugs('skill:tailwind-css')).toEqual(['gamma']);
   });
 
-  test('skill: wants every repeated qualifier, and accepts a list as an "or"', () => {
+  test('skill: wants every skill, whether repeated or written as a list', () => {
     expect(slugs('skill:solid skill:ts')).toEqual(['alpha']);
+    expect(slugs('skill:solid,ts')).toEqual(['alpha']);
+    expect(slugs('skill:Solid,"TypeScript"')).toEqual(['alpha']);
     expect(slugs('skill:solid skill:tailwind')).toEqual([]);
-    expect(slugs('skill:solid,tailwind')).toEqual(['alpha', 'gamma']);
+    expect(slugs('skill:solid,tailwind')).toEqual([]);
+    expect(slugs('skill:ts,nope')).toEqual([]);
   });
 
   test('level: finds the projects that use a skill of that level', () => {
@@ -76,6 +93,7 @@ describe('searchProjects with qualifiers', () => {
     expect(slugs('is:ongoing')).toEqual(['alpha']);
     expect(slugs('is:featured is:ongoing')).toEqual(['alpha']);
     expect(slugs('is:featured,ongoing')).toEqual(['alpha']);
+    expect(slugs('is:featured,nope')).toEqual([]);
     expect(slugs('is:nope')).toEqual([]);
   });
 
@@ -83,6 +101,12 @@ describe('searchProjects with qualifiers', () => {
     expect(slugs('year:2024')).toEqual(['beta']);
     expect(slugs('year:2025')).toEqual(['gamma']);
     expect(slugs('year:2026')).toEqual(['alpha']);
+  });
+
+  test('year: accepts a list as an "or", ranges included', () => {
+    expect(slugs('year:2024,2026')).toEqual(['alpha', 'beta']);
+    expect(slugs('year:2024..2025,2026')).toEqual(['alpha', 'beta', 'gamma']);
+    expect(slugs('year:2024,abc')).toEqual(['beta']);
   });
 
   test('year: accepts a range, even written backwards', () => {
@@ -104,6 +128,8 @@ describe('searchProjects with qualifiers', () => {
     expect(slugs('-category:web')).toEqual(['beta', 'gamma']);
     expect(slugs('-skill:ts')).toEqual(['gamma']);
     expect(slugs('-skill:solid,tailwind')).toEqual(['beta']);
+    expect(slugs('-skill:ts,tailwind')).toEqual([]);
+    expect(slugs('-category:web,api')).toEqual(['gamma']);
   });
 
   test('ignores a qualifier that has no value yet', () => {

@@ -3,7 +3,9 @@ import { describe, expect, test } from 'vitest';
 import {
   hasFilter,
   parseQuery,
+  quoteIfNeeded,
   removeToken,
+  removeValue,
   tokenize,
   toggleFilter,
 } from '@/services/search';
@@ -75,6 +77,12 @@ describe('parseQuery', () => {
     ]);
   });
 
+  test('reads each item of a list on its own, quoted or not', () => {
+    expect(
+      parseQuery('skill:"tailwind css",vite,"a,b"', KEYS).filters[0]?.values,
+    ).toEqual(['tailwind css', 'vite', 'a,b']);
+  });
+
   test('reads a quoted expression as one free word without its quotes', () => {
     expect(parseQuery('"hello world"', KEYS).terms).toEqual(['hello world']);
   });
@@ -106,25 +114,33 @@ describe('hasFilter', () => {
   });
 });
 
-describe('toggleFilter in add mode', () => {
-  test('adds the qualifier, then removes it', () => {
-    const added = toggleFilter('solid', 'skill', 'vite', 'add');
+describe('toggleFilter with a list of values', () => {
+  test('puts the values of one qualifier in a single comma list, then takes them out', () => {
+    const query = toggleFilter('api skill:a', 'skill', 'b', 'merge');
 
-    expect(added).toBe('solid skill:vite');
-    expect(toggleFilter(added, 'skill', 'vite', 'add')).toBe('solid');
+    expect(query).toBe('api skill:a,b');
+    expect(toggleFilter(query, 'skill', 'b', 'merge')).toBe('api skill:a');
+    expect(toggleFilter('api skill:a', 'skill', 'a', 'merge')).toBe('api');
   });
 
-  test('stacks several values as separate qualifiers', () => {
-    const query = toggleFilter('skill:a', 'skill', 'b', 'add');
-
-    expect(query).toBe('skill:a skill:b');
-    expect(toggleFilter(query, 'skill', 'b', 'add')).toBe('skill:a');
-  });
-
-  test('quotes a value that has a space', () => {
-    expect(toggleFilter('', 'skill', 'tailwind css', 'add')).toBe(
+  test('quotes a value that has a space, inside a list too', () => {
+    expect(toggleFilter('', 'skill', 'tailwind css', 'merge')).toBe(
       'skill:"tailwind css"',
     );
+    expect(toggleFilter('skill:a', 'skill', 'tailwind css', 'merge')).toBe(
+      'skill:a,"tailwind css"',
+    );
+    expect(toggleFilter('skill:a,"tailwind css"', 'skill', 'a', 'merge')).toBe(
+      'skill:"tailwind css"',
+    );
+  });
+
+  test('takes a value out of the qualifier that holds it, even when it is not the first', () => {
+    expect(toggleFilter('skill:a skill:b', 'skill', 'b', 'merge')).toBe('skill:a');
+  });
+
+  test('leaves a negated qualifier alone', () => {
+    expect(toggleFilter('-skill:a', 'skill', 'a', 'merge')).toBe('-skill:a skill:a');
   });
 });
 
@@ -172,5 +188,41 @@ describe('removeToken', () => {
     const tokens = tokenize('a skill:b c');
 
     expect(removeToken('a skill:b c', tokens[1]!)).toBe('a c');
+  });
+});
+
+describe('removeValue', () => {
+  test('takes one value out of a list and keeps the others', () => {
+    const query = 'a skill:b,c d';
+
+    expect(removeValue(query, tokenize(query)[1]!, 'b')).toBe('a skill:c d');
+    expect(removeValue(query, tokenize(query)[1]!, 'C')).toBe('a skill:b d');
+  });
+
+  test('drops the qualifier with its last value and keeps a minus', () => {
+    const single = 'a skill:b d';
+    const negated = 'a -skill:b,c d';
+
+    expect(removeValue(single, tokenize(single)[1]!, 'b')).toBe('a d');
+    expect(removeValue(negated, tokenize(negated)[1]!, 'b')).toBe('a -skill:c d');
+  });
+
+  test('keeps the quotes of a value that has a space', () => {
+    const query = 'skill:a,"tailwind css"';
+
+    expect(removeValue(query, tokenize(query)[0]!, 'a')).toBe(
+      'skill:"tailwind css"',
+    );
+  });
+
+  test('changes nothing for a token that is not a qualifier', () => {
+    expect(removeValue('a b', tokenize('a b')[0]!, 'a')).toBe('a b');
+  });
+});
+
+describe('quoteIfNeeded', () => {
+  test('quotes only a value that has a space', () => {
+    expect(quoteIfNeeded('solid')).toBe('solid');
+    expect(quoteIfNeeded('tailwind css')).toBe('"tailwind css"');
   });
 });

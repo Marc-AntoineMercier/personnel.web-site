@@ -110,6 +110,12 @@ const MATCHERS: Readonly<Record<string, Matcher>> = {
   },
 };
 
+const EVERY_VALUE_KEYS: readonly string[] = ['skill', 'is'];
+
+export function isConjunctive(filter: QueryFilter): boolean {
+  return filter.negated || EVERY_VALUE_KEYS.includes(filter.key);
+}
+
 function satisfies(
   project: Project,
   filter: QueryFilter,
@@ -117,11 +123,16 @@ function satisfies(
   now: Date,
 ): boolean {
   const matcher = MATCHERS[filter.key];
-  const found =
-    matcher !== undefined &&
-    filter.values.some((value) => matcher(project, value, context, now));
 
-  return filter.negated ? !found : found;
+  if (matcher === undefined) return filter.negated;
+
+  const found = (value: string) => matcher(project, value, context, now);
+
+  if (filter.negated) return !filter.values.some(found);
+
+  return isConjunctive(filter)
+    ? filter.values.every(found)
+    : filter.values.some(found);
 }
 
 export function searchProjects(

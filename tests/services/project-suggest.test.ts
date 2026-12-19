@@ -83,6 +83,14 @@ describe('suggestTokens for a value', () => {
     expect(tokens('category:web,')).toEqual(['category:web,api', 'category:web,mobile']);
   });
 
+  test('goes on with the values that are left after a comma, for every qualifier', () => {
+    expect(tokens('skill:ts,')).toEqual(['skill:ts,solid', 'skill:ts,tailwind']);
+    expect(tokens('-skill:ts,')).toEqual(['-skill:ts,solid', '-skill:ts,tailwind']);
+    expect(tokens('level:core,')).toEqual(['level:core,practiced', 'level:core,learning']);
+    expect(tokens('is:featured,')).toEqual(['is:featured,ongoing']);
+    expect(tokens('year:2026,')).toEqual(['year:2026,2025', 'year:2026,2024']);
+  });
+
   test('suggests nothing once the token is complete', () => {
     expect(tokens('skill:solid')).toEqual([]);
   });

@@ -56,7 +56,7 @@
     "search": {
       "label": "Search projects",
       "placeholder": "A word, or a filter like skill:solid",
-      "help": "Mix words and filters: category:web, skill:solid, level:core, is:featured, year:2024..2026. A dash excludes: -category:api.",
+      "help": "Mix words and filters: category:web, skill:solid, level:core, is:featured, year:2024..2026. A comma lists several values: with skill:solid,vite a project needs both, with category:web,api one is enough. A dash excludes: -category:api.",
       "filters": "Filters",
       "clear": "Clear all",
       "remove": "Remove filter {{ filter }}",

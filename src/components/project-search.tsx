@@ -4,6 +4,7 @@ import { useI18n } from '@/contexts/i18n/i18n.context';
 import { cursor } from '@/directives';
 import {
   getSearchContext,
+  isConjunctive,
   projectFacets,
   SEARCH_KEYS,
   searchProjects,
@@ -13,9 +14,12 @@ import {
 } from '@/services/projects';
 import {
   parseQuery,
+  quoteIfNeeded,
   removeToken,
+  removeValue,
   toggleFilter,
   tokenize,
+  type QueryToken,
   type ToggleMode,
 } from '@/services/search';
 import { Button } from './button';
@@ -26,6 +30,12 @@ export type ProjectSearchProps = {
   readonly projects: readonly Project[];
   readonly query: string;
   onQueryChange(query: string): void;
+};
+
+type Chip = {
+  readonly label: string;
+  readonly token: QueryToken;
+  readonly value?: string;
 };
 
 const SUGGESTIONS_ID = 'project-search-suggestions';
@@ -81,9 +91,23 @@ export function ProjectSearch(props: ProjectSearchProps) {
     suggestTokens(props.query, caret(), facets()),
   );
   const chips = createMemo(() =>
-    tokenize(props.query).filter(
-      (token) => parseQuery(token.text, SEARCH_KEYS).filters.length > 0,
-    ),
+    tokenize(props.query).flatMap((token): readonly Chip[] => {
+      const filter = parseQuery(token.text, SEARCH_KEYS).filters[0];
+
+      if (filter === undefined) return [];
+
+      if (filter.values.length < 2 || !isConjunctive(filter)) {
+        return [{ label: token.text, token }];
+      }
+
+      const prefix = `${filter.negated ? '-' : ''}${filter.key}:`;
+
+      return filter.values.map((value) => ({
+        label: prefix + quoteIfNeeded(value),
+        token,
+        value,
+      }));
+    }),
   );
 
   const items = () => suggestions().items;
@@ -108,12 +132,8 @@ export function ProjectSearch(props: ProjectSearchProps) {
     const { start, end } = suggestions();
     const before = props.query.slice(0, start);
     const after = props.query.slice(end);
-    const isValue = suggestion.value !== undefined;
-    const spaced = isValue && !/^\s/.test(after);
-    const inserted = suggestion.token + (spaced ? ' ' : '');
-    const next = before + inserted + after;
-    const position =
-      before.length + inserted.length + (isValue && !spaced ? 1 : 0);
+    const next = before + suggestion.token + after;
+    const position = before.length + suggestion.token.length;
 
     input.value = next;
     input.setSelectionRange(position, position);
@@ -179,6 +199,14 @@ export function ProjectSearch(props: ProjectSearchProps) {
 
   function toggle(key: string, value: string, mode: ToggleMode) {
     props.onQueryChange(toggleFilter(props.query, key, value, mode));
+  }
+
+  function removeChip(chip: Chip) {
+    props.onQueryChange(
+      chip.value === undefined
+        ? removeToken(props.query, chip.token)
+        : removeValue(props.query, chip.token, chip.value),
+    );
   }
 
   function clear() {
@@ -288,19 +316,17 @@ export function ProjectSearch(props: ProjectSearchProps) {
               class="flex flex-wrap gap-2"
             >
               <For each={chips()}>
-                {(token) => (
+                {(chip) => (
                   <li class="inline-flex items-center rounded-full border border-foreground bg-surface pl-3 text-small">
-                    <span>{token.text}</span>
+                    <span>{chip.label}</span>
                     <button
                       type="button"
                       ref={cursor({ behavior: 'frame' })}
                       aria-label={i18n.t('projects.search.remove', {
-                        filter: token.text,
+                        filter: chip.label,
                       })}
                       class="rounded-full p-1.5 transition-colors hover:text-accent motion-reduce:transition-none"
-                      onClick={() =>
-                        props.onQueryChange(removeToken(props.query, token))
-                      }
+                      onClick={() => removeChip(chip)}
                     >
                       <X class="size-4" aria-hidden="true" />
                     </button>
