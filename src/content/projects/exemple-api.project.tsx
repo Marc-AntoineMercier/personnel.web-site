@@ -6,12 +6,12 @@ export default defineProject({
     en: 'Example: API',
   },
   summary: {
-    fr: 'Projet de démonstration sans rôle ni texte détaillé.',
-    en: 'Demo project without a role or detailed text.',
+    fr: 'Texte de présentation à écrire.',
+    en: 'Presentation text to write.',
   },
   category: 'api',
-  skills: ['typescript', 'vitest'],
+  skills: ['typescript', 'vitest', 'github-actions'],
   links: [],
   period: { from: '2026-01', to: '2026-03' },
-  draft: true,
+  featured: true,
 });

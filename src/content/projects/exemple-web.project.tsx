@@ -6,11 +6,11 @@ export default defineProject({
     en: 'Example: web application',
   },
   summary: {
-    fr: 'Projet de démonstration qui montre le format d’un fichier projet.',
-    en: 'Demo project that shows the format of a project file.',
+    fr: 'Texte de présentation à écrire.',
+    en: 'Presentation text to write.',
   },
   category: 'web',
-  skills: ['typescript', 'solid', 'tailwind'],
+  skills: ['typescript', 'solid', 'tailwind', 'vite'],
   links: [
     {
       label: { fr: 'Code source', en: 'Source code' },
@@ -19,13 +19,22 @@ export default defineProject({
   ],
   period: { from: '2026-12' },
   role: {
-    fr: 'Rôle de démonstration',
-    en: 'Demo role',
+    fr: 'Rôle à écrire',
+    en: 'Role to write',
   },
   featured: true,
-  draft: true,
   Details: {
-    fr: () => <p>Texte détaillé de démonstration, en français.</p>,
-    en: () => <p>Demo detailed text, in English.</p>,
+    fr: () => (
+      <>
+        <p>Description détaillée à écrire.</p>
+        <p>Ce texte peut contenir plusieurs paragraphes.</p>
+      </>
+    ),
+    en: () => (
+      <>
+        <p>Detailed description to write.</p>
+        <p>This text can contain several paragraphs.</p>
+      </>
+    ),
   },
 });

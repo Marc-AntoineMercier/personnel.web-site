@@ -34,9 +34,10 @@ test('the real project files are valid', () => {
   expect(() => readProjectSources()).not.toThrow();
 });
 
-test('demo projects are drafts', () => {
+test('every example project names a title and a summary in each locale', () => {
   for (const source of readProjectSources()) {
-    if (source.slug.startsWith('exemple-')) expect(source.draft).toBe(true);
+    expect(missingLocales(source.title)).toEqual([]);
+    expect(missingLocales(source.summary)).toEqual([]);
   }
 });
 
