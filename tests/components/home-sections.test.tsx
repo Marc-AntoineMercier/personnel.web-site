@@ -1,11 +1,10 @@
+import { within } from '@solidjs/testing-library';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import { SKILLS } from '@/content/skills';
 import type { ProjectSource } from '@/services/projects/project.types';
 
 import {
   PUBLISHED_PROJECT,
-  PUBLISHED_SKILL,
   mockProjectContent,
   unmockProjectContent,
 } from '../helpers/project-fixtures';
@@ -15,8 +14,33 @@ vi.setConfig({ testTimeout: 15_000 });
 type Options = {
   sources?: readonly ProjectSource[];
   profile?: Record<string, unknown>;
+  skills?: Record<string, unknown>;
   locale?: string;
 };
+
+const TOOLS = {
+  typescript: {
+    name: 'TypeScript',
+    category: 'languages',
+    level: 'core',
+    icon: { path: 'M1 1h2' },
+  },
+  solid: {
+    name: 'Solid',
+    category: 'frontend',
+    level: 'core',
+    icon: { path: 'M2 2h2' },
+  },
+  vite: { name: 'Vite', category: 'tools', level: 'practiced' },
+  rust: {
+    name: 'Rust',
+    category: 'languages',
+    level: 'learning',
+    icon: { path: 'M3 3h2' },
+  },
+};
+
+const PRACTICED_ONLY = { vite: TOOLS.vite };
 
 function project(slug: string, featured?: boolean): ProjectSource {
   return {
@@ -27,9 +51,19 @@ function project(slug: string, featured?: boolean): ProjectSource {
   };
 }
 
-async function load({ sources = [], profile = {}, locale = 'fr' }: Options = {}) {
+async function load({
+  sources = [],
+  profile = {},
+  skills,
+  locale = 'fr',
+}: Options = {}) {
   vi.resetModules();
   mockProjectContent(sources);
+
+  if (skills !== undefined) {
+    vi.doMock('@/content/skills', () => ({ SKILLS: skills }));
+  }
+
   vi.doMock('@/content/profile', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/content/profile')>();
 
@@ -51,8 +85,10 @@ async function load({ sources = [], profile = {}, locale = 'fr' }: Options = {})
 }
 
 afterEach(() => {
+  document.body.replaceChildren();
   vi.useRealTimers();
   vi.doUnmock('@/content/profile');
+  vi.doUnmock('@/content/skills');
   unmockProjectContent();
   vi.resetModules();
 });
@@ -112,7 +148,7 @@ describe('<FeaturedProjects />', () => {
 
 describe('<SkillsOverview />', () => {
   test('explains the three levels', async () => {
-    const { render } = await load({ sources: [] });
+    const { render } = await load({ sources: [], skills: TOOLS });
     const { getByRole } = render('SkillsOverview');
     const legend = getByRole('list', { name: 'Niveaux' });
 
@@ -121,29 +157,117 @@ describe('<SkillsOverview />', () => {
     expect(legend).toHaveTextContent('En apprentissage');
   });
 
-  test('links a skill used by a project to the search for that skill', async () => {
-    const { render } = await load({ sources: [project('a')] });
-    const { getByRole } = render('SkillsOverview');
-    const name = SKILLS[PUBLISHED_SKILL as keyof typeof SKILLS].name;
+  test('links a skill used by a project to the search for that skill, in its tile and in the toolbox', async () => {
+    const { render } = await load({ sources: [project('a')], skills: TOOLS });
+    const { getAllByRole } = render('SkillsOverview');
+    const links = getAllByRole('link', { name: /TypeScript/ });
 
-    const link = getByRole('link', { name: name });
+    expect(links).toHaveLength(2);
 
-    expect(link.getAttribute('href')).toMatch(/\/projects\?q=skill(:|%3A)/);
-    expect(link.getAttribute('href')).toContain(PUBLISHED_SKILL);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toMatch(/\/projects\?q=skill(:|%3A)typescript$/);
+    }
   });
 
   test('does not link a skill that no project uses', async () => {
-    const { render } = await load({ sources: [] });
+    const { render } = await load({ sources: [], skills: TOOLS });
     const { queryAllByRole } = render('SkillsOverview');
 
     expect(queryAllByRole('link')).toHaveLength(0);
   });
 
-  test('groups the skills under the title of their category', async () => {
-    const { render } = await load({ sources: [] });
-    const { getAllByRole } = render('SkillsOverview');
+  test('shows the core skills as tiles with their category and their project count', async () => {
+    const { render } = await load({ sources: [project('a')], skills: TOOLS });
+    const { getByRole } = render('SkillsOverview');
+    const tiles = within(getByRole('list', { name: 'Le socle' })).getAllByRole('listitem');
 
-    expect(getAllByRole('heading', { level: 3 }).length).toBeGreaterThan(0);
+    expect(tiles).toHaveLength(2);
+    expect(tiles[0]).toHaveTextContent('TypeScript');
+    expect(tiles[0]).toHaveTextContent('Langages');
+    expect(tiles[0]).toHaveTextContent('1 projet');
+    expect(tiles[1]).toHaveTextContent('Solid');
+    expect(tiles[1]).toHaveTextContent('Interfaces');
+    expect(tiles[1]).not.toHaveTextContent('projet');
+  });
+
+  test('counts the projects of a core skill in the plural', async () => {
+    const { render } = await load({
+      sources: [project('a'), project('b')],
+      skills: TOOLS,
+    });
+    const { getByRole } = render('SkillsOverview');
+
+    expect(getByRole('list', { name: 'Le socle' })).toHaveTextContent('2 projets');
+  });
+
+  test('draws the logo of a skill in its tile and in the toolbox, hidden from assistive technology', async () => {
+    const { render } = await load({ sources: [], skills: TOOLS });
+    const { container } = render('SkillsOverview');
+    const drawings = [...container.querySelectorAll('path[d="M1 1h2"]')];
+
+    expect(drawings).toHaveLength(2);
+
+    for (const drawing of drawings) {
+      expect(drawing.closest('svg')).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+
+  test('leaves out the core block when no skill is core', async () => {
+    const { render } = await load({ sources: [], skills: PRACTICED_ONLY });
+    const { queryByRole } = render('SkillsOverview');
+
+    expect(queryByRole('list', { name: 'Le socle' })).toBeNull();
+    expect(queryByRole('heading', { name: 'Le socle' })).toBeNull();
+  });
+
+  test('shows what is being learned in its own block', async () => {
+    const { render } = await load({ sources: [], skills: TOOLS });
+    const { getByRole } = render('SkillsOverview');
+
+    expect(getByRole('heading', { level: 3, name: 'En ce moment' })).toBeInTheDocument();
+    expect(getByRole('list', { name: 'En ce moment' })).toHaveTextContent('Rust');
+  });
+
+  test('leaves out the learning block when nothing is being learned', async () => {
+    const { render } = await load({ sources: [], skills: PRACTICED_ONLY });
+    const { queryByRole } = render('SkillsOverview');
+
+    expect(queryByRole('heading', { name: 'En ce moment' })).toBeNull();
+  });
+
+  test('lists every skill in the toolbox under the title of its category', async () => {
+    const { render } = await load({ sources: [], skills: TOOLS });
+    const { getByRole, getAllByRole } = render('SkillsOverview');
+
+    expect(
+      getByRole('heading', { level: 3, name: 'Toute la boîte à outils' }),
+    ).toBeInTheDocument();
+    expect(getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent)).toEqual([
+      'Langages',
+      'Interfaces',
+      'Outils',
+    ]);
+    expect(getByRole('list', { name: 'Langages' })).toHaveTextContent('TypeScript');
+    expect(getByRole('list', { name: 'Langages' })).toHaveTextContent('Rust');
+  });
+
+  test('says the level of each tool to assistive technology as well', async () => {
+    const { render } = await load({ sources: [project('a')], skills: TOOLS });
+    const { getByRole } = render('SkillsOverview');
+
+    expect(getByRole('link', { name: 'TypeScript, Maîtrisé' })).toBeInTheDocument();
+    expect(getByRole('list', { name: 'Outils' })).toHaveTextContent('Vite, Pratiqué');
+    expect(getByRole('list', { name: 'Langages' })).toHaveTextContent('Rust, En apprentissage');
+  });
+
+  test('speaks English when the language is English', async () => {
+    const { render } = await load({ sources: [project('a')], skills: TOOLS, locale: 'en' });
+    const { getByRole } = render('SkillsOverview');
+
+    expect(getByRole('list', { name: 'The core' })).toHaveTextContent('1 project');
+    expect(getByRole('heading', { name: 'Learning now' })).toBeInTheDocument();
+    expect(getByRole('heading', { name: 'The full toolbox' })).toBeInTheDocument();
+    expect(getByRole('link', { name: 'TypeScript, Confident' })).toBeInTheDocument();
   });
 });
 

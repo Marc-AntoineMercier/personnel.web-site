@@ -90,9 +90,25 @@
   },
   "skills": {
     "title": "Skills",
-    "caption": "By category, with my level and the projects that use them.",
+    "caption": "What I use most, what I'm learning, and everything else by category.",
     "legend": "Levels",
-    "seeProjects": "See projects using {{ name }}"
+    "seeProjects": "See projects using {{ name }}",
+    "core": {
+      "title": "The core",
+      "caption": "What I use most often."
+    },
+    "learning": {
+      "title": "Learning now",
+      "caption": "What I'm learning."
+    },
+    "toolbox": {
+      "title": "The full toolbox",
+      "caption": "Each tool leads to the projects where I used it."
+    },
+    "projects": {
+      "one": "1 project",
+      "other": "{{ count }} projects"
+    }
   },
   "about": {
     "title": "About",

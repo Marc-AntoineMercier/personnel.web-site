@@ -1,7 +1,12 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { SKILLS } from '@/content/skills';
-import { getSkillGroups, selectSkillGroups } from '@/services';
+import {
+  getSkillGroups,
+  getSkillIcon,
+  selectSkillGroups,
+  selectSkillHighlights,
+} from '@/services';
 
 import {
   DRAFT_PROJECT,
@@ -70,6 +75,67 @@ test('localizes labels with fallback to French', () => {
 test('counts nothing when there is no project', () => {
   const groups = selectSkillGroups({ skills, categories, projects: [], locale: 'fr' });
   expect(groups.flatMap((group) => group.skills).every((skill) => skill.projectCount === 0)).toBe(true);
+});
+
+test('an entry carries the icon of its skill, and none when the skill has none', () => {
+  const icon = { path: 'M0 0h1' };
+  const entries = selectSkillGroups({
+    skills: { ...skills, ts: { ...skills.ts, icon } },
+    categories,
+    projects,
+    locale: 'en',
+  }).flatMap((group) => group.skills);
+
+  expect(entries.find((skill) => skill.id === 'ts')?.icon).toEqual(icon);
+  expect(entries.find((skill) => skill.id === 'js')).not.toHaveProperty('icon');
+});
+
+test('the highlights gather the core and the learning skills with the label of their category', () => {
+  const highlights = selectSkillHighlights(run('en'));
+
+  expect(highlights.core.map((skill) => [skill.id, skill.category])).toEqual([
+    ['ts', 'Languages'],
+  ]);
+  expect(highlights.learning.map((skill) => [skill.id, skill.category])).toEqual([
+    ['rust', 'Languages'],
+  ]);
+});
+
+test('the highlights put the most used skill first across the categories, then the names', () => {
+  const groups = selectSkillGroups({
+    skills: {
+      ...skills,
+      vite: { name: 'Vite', category: 'tools', level: 'core' },
+      zeta: { name: 'Zeta', category: 'tools', level: 'core' },
+      alpha: { name: 'Alpha', category: 'tools', level: 'core' },
+    },
+    categories,
+    projects,
+    locale: 'en',
+  });
+
+  expect(selectSkillHighlights(groups).core.map((skill) => skill.id)).toEqual([
+    'ts',
+    'vite',
+    'alpha',
+    'zeta',
+  ]);
+});
+
+test('the highlights are empty when no skill is core or learning', () => {
+  const groups = selectSkillGroups({
+    skills: { go: skills.go, vite: skills.vite },
+    categories,
+    projects,
+    locale: 'en',
+  });
+
+  expect(selectSkillHighlights(groups)).toEqual({ core: [], learning: [] });
+});
+
+test('the facade gives the icon of a skill, and nothing for an unknown id', () => {
+  expect(getSkillIcon('typescript')?.path).toMatch(/^M/);
+  expect(getSkillIcon('nope')).toBeUndefined();
 });
 
 test('the facade returns groups whose counts match the visible projects', () => {
