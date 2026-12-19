@@ -3,45 +3,30 @@ import { flush } from 'solid-js';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
-  I18nProvider,
   ToastProvider,
   useToast,
-  useI18n,
-  type I18nContextValue,
   type ToastConfig,
   type ToastContextValue,
 } from '@/contexts';
 
 function setup(config: ToastConfig = {}) {
   let ctx!: ToastContextValue;
-  let i18n!: I18nContextValue;
 
   function Capture() {
     ctx = useToast();
-    i18n = useI18n();
     return null;
   }
 
   const view = render(() => (
-    <I18nProvider>
-      <ToastProvider {...config}>
-        <Capture />
-      </ToastProvider>
-    </I18nProvider>
+    <ToastProvider {...config}>
+      <Capture />
+    </ToastProvider>
   ));
 
-  return {
-    ctx,
-    get i18n() {
-      return i18n;
-    },
-    ...view,
-  };
+  return { ctx, ...view };
 }
 
 beforeEach(() => {
-  window.localStorage.clear();
-  window.localStorage.setItem('locale', 'en');
   vi.useFakeTimers();
 });
 
@@ -72,43 +57,6 @@ describe('<Toaster />', () => {
     flush();
 
     expect(getByRole('alert')).toHaveTextContent('Something broke');
-  });
-
-  test('translates a message given as a translation key', () => {
-    const { ctx, getByRole } = setup();
-
-    ctx.info({ key: 'home.greeting', args: { name: 'Marc' } });
-    flush();
-
-    expect(getByRole('status')).toHaveTextContent('Welcome, Marc!');
-  });
-
-  test('a translated toast follows the language change', () => {
-    const setupResult = setup();
-    const { ctx, getByRole } = setupResult;
-
-    ctx.info({ key: 'home.title' }, { duration: 0 });
-    flush();
-    expect(getByRole('status')).toHaveTextContent('Hello');
-
-    setupResult.i18n.setLocale('fr');
-    flush();
-
-    expect(getByRole('status')).toHaveTextContent('Bonjour');
-  });
-
-  test('the close button label is translated', () => {
-    const setupResult = setup();
-    const { ctx, getByRole } = setupResult;
-
-    ctx.info('Hi', { duration: 0 });
-    flush();
-    expect(getByRole('button', { name: 'Close' })).toBeInTheDocument();
-
-    setupResult.i18n.setLocale('fr');
-    flush();
-
-    expect(getByRole('button', { name: 'Fermer' })).toBeInTheDocument();
   });
 
   test('stacks several toasts', () => {

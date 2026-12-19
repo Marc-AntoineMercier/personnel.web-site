@@ -20,8 +20,5 @@
   "home": {
     "title": "Bonjour",
     "greeting": "Bienvenue, {{ name }} !"
-  },
-  "toast": {
-    "close": "Fermer"
   }
 }

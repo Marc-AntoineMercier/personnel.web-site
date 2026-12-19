@@ -6,13 +6,12 @@ import type {
   ToastType,
 } from '@/contexts/toast/toast.types';
 import { X } from '@lucide/solid';
-import { useI18n } from '@/contexts/i18n/i18n.context';
 
 const typeClasses: Record<ToastType, string> = {
   info: 'border-sky-300 bg-sky-50 text-sky-900',
   success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
   error: 'border-red-300 bg-red-50 text-red-900',
-} as const;
+};
 
 const positionClasses: Record<ToastPosition, string> = {
   'top-left': 'top-4 left-4',
@@ -21,20 +20,12 @@ const positionClasses: Record<ToastPosition, string> = {
   'bottom-left': 'bottom-4 left-4',
   'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2',
   'bottom-right': 'bottom-4 right-4',
-} as const;
+};
 
 export type ToastItemProps = { toast: Toast };
 
 export function ToastItem(props: ToastItemProps) {
   const toast = useToast();
-  const i18n = useI18n();
-
-  const text = () => {
-    const message = props.toast.message;
-    return typeof message === 'string'
-      ? message
-      : i18n.t(message.key, message.args);
-  };
 
   return (
     <div
@@ -44,11 +35,11 @@ export function ToastItem(props: ToastItemProps) {
         typeClasses[props.toast.type],
       ]}
     >
-      <p class="flex-1 text-sm">{text()}</p>
+      <p class="flex-1 text-sm">{props.toast.message}</p>
       <Show when={toast.config.dismissible}>
         <button
           type="button"
-          aria-label={i18n.t('toast.close')}
+          aria-label="Close"
           class="-m-1 rounded p-1 text-lg leading-none opacity-60 hover:opacity-100"
           onClick={() => toast.dismiss(props.toast.id)}
         >

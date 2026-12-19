@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
   DEFAULT_TOAST_CONFIG,
-  I18nProvider,
   ToastProvider,
   useToast,
   type ToastConfig,
@@ -20,19 +19,15 @@ function setup(config: ToastConfig = {}) {
   }
 
   const view = render(() => (
-    <I18nProvider>
-      <ToastProvider {...config}>
-        <Capture />
-      </ToastProvider>
-    </I18nProvider>
+    <ToastProvider {...config}>
+      <Capture />
+    </ToastProvider>
   ));
 
   return { ctx, ...view };
 }
 
 beforeEach(() => {
-  window.localStorage.clear();
-  window.localStorage.setItem('locale', 'en');
   vi.useFakeTimers();
 });
 
