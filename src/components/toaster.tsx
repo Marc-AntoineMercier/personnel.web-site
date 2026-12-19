@@ -1,4 +1,5 @@
 import { For, Show } from 'solid-js';
+import { useI18n } from '@/contexts/i18n/i18n.context';
 import { useToast } from '@/contexts/toast/toast.context';
 import type {
   Toast,
@@ -8,9 +9,11 @@ import type {
 import { X } from '@lucide/solid';
 
 const typeClasses: Record<ToastType, string> = {
-  info: 'border-sky-300 bg-sky-50 text-sky-900',
-  success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-  error: 'border-red-300 bg-red-50 text-red-900',
+  info: 'border-border bg-surface before:bg-foreground',
+  success:
+    'border-success/40 bg-[color-mix(in_srgb,var(--color-success)_14%,var(--color-surface))] before:bg-success',
+  error:
+    'border-danger/40 bg-[color-mix(in_srgb,var(--color-danger)_14%,var(--color-surface))] before:bg-danger',
 };
 
 const positionClasses: Record<ToastPosition, string> = {
@@ -25,13 +28,14 @@ const positionClasses: Record<ToastPosition, string> = {
 export type ToastItemProps = { toast: Toast };
 
 export function ToastItem(props: ToastItemProps) {
+  const i18n = useI18n();
   const toast = useToast();
 
   return (
     <div
       role={props.toast.type === 'error' ? 'alert' : 'status'}
       class={[
-        'pointer-events-auto flex items-start gap-3 rounded-lg border p-3 shadow-lg',
+        "pointer-events-auto relative flex items-start gap-3 rounded-sm border p-3 pl-5 text-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:content-['']",
         typeClasses[props.toast.type],
       ]}
     >
@@ -39,7 +43,7 @@ export function ToastItem(props: ToastItemProps) {
       <Show when={toast.config.dismissible}>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={i18n.t('toast.close')}
           class="-m-1 rounded p-1 text-lg leading-none opacity-60 hover:opacity-100"
           onClick={() => toast.dismiss(props.toast.id)}
         >

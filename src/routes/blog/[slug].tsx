@@ -2,7 +2,7 @@ import { Title } from '@solidjs/meta';
 import { useParams } from '@solidjs/router';
 import { dynamic } from '@solidjs/web';
 import { createMemo, Errored, For, Show } from 'solid-js';
-import { mdxComponents } from '@/components';
+import { Container, mdxComponents } from '@/components';
 import { useI18n } from '@/contexts';
 import { cursor } from '@/directives';
 import { paths } from '@/router';
@@ -15,11 +15,11 @@ export default function BlogPost() {
   const Content = dynamic(() => post()?.load());
 
   return (
-    <main class="mx-auto max-w-3xl p-8">
+    <Container class="py-16">
       <a
         href={paths.blog}
         ref={cursor({ behavior: 'underline' })}
-        class="text-sm text-muted"
+        class="text-small text-muted hover:text-foreground"
       >
         {i18n.t('blog.back')}
       </a>
@@ -28,23 +28,25 @@ export default function BlogPost() {
         fallback={
           <>
             <Title>{i18n.t('blog.notFound')}</Title>
-            <h1 class="mt-8 text-3xl font-bold">{i18n.t('blog.notFound')}</h1>
+            <h1 class="mt-8 font-heading text-title">
+              {i18n.t('blog.notFound')}
+            </h1>
           </>
         }
       >
         {(current) => (
-          <article class="mt-8">
+          <article class="mt-10 max-w-3xl">
             <Title>{current().title}</Title>
-            <time class="text-sm text-muted" datetime={current().date}>
+            <time class="text-small text-muted" datetime={current().date}>
               {formatPostDate(current().date, i18n.locale)}
             </time>
             <Show when={!current().translated}>
-              <p class="mt-2 text-sm text-muted">
+              <p class="mt-2 text-small text-muted">
                 {i18n.t('blog.untranslated')}
               </p>
             </Show>
             <Show when={current().tags.length > 0}>
-              <ul class="mt-2 flex flex-wrap gap-2 text-sm text-accent">
+              <ul class="mt-2 flex flex-wrap gap-2 text-small text-accent">
                 <For each={current().tags}>{(tag) => <li>#{tag}</li>}</For>
               </ul>
             </Show>
@@ -58,6 +60,6 @@ export default function BlogPost() {
           </article>
         )}
       </Show>
-    </main>
+    </Container>
   );
 }

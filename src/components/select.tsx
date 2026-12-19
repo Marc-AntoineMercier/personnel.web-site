@@ -63,7 +63,7 @@ export function Select<V extends string>(props: SelectProps<V>) {
         </KSelect.Icon>
       </KSelect.Trigger>
       <KSelect.Portal>
-        <KSelect.Content class="z-50 min-w-(--kb-popper-anchor-width) rounded border border-border bg-surface p-1 shadow-lg">
+        <KSelect.Content class="z-50 min-w-(--kb-popper-anchor-width) rounded border border-border bg-surface p-1">
           <KSelect.Listbox class="outline-none" />
         </KSelect.Content>
       </KSelect.Portal>

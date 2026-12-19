@@ -11,6 +11,8 @@ export const forestTheme = defineTheme({
     border: '#2c5a41',
     accent: '#4ade80',
     cursor: '#86efac',
+    success: '#86efac',
+    danger: '#fca5a5',
   },
   fonts: {
     sans: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',

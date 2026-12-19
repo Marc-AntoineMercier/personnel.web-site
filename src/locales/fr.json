@@ -2,23 +2,209 @@
   "meta": {
     "name": "Français"
   },
+  "site": {
+    "skip": "Aller au contenu",
+    "loading": "Chargement…"
+  },
+  "notFound": {
+    "title": "Page introuvable"
+  },
+  "toast": {
+    "close": "Fermer"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ name }}",
+    "browse": "Parcourir",
+    "contact": "Me joindre",
+    "site": "Ce site",
+    "built": "Construit avec Solid, Tailwind CSS et Vite. Composé en Fraunces et Inter.",
+    "source": "Code source",
+    "top": "Haut de page"
+  },
   "blog": {
     "title": "Blog",
     "empty": "Aucun article pour le moment.",
-    "home": "← Accueil",
     "back": "← Tous les articles",
     "notFound": "Article introuvable",
     "error": "Impossible d'afficher cet article.",
     "untranslated": "Cet article n'est pas disponible dans votre langue."
   },
   "theme": {
-    "label": "Thème"
+    "label": "Thème",
+    "names": {
+      "light": "Papier",
+      "dark": "Encre",
+      "forest": "Forêt"
+    }
   },
   "language": {
     "label": "Langue"
   },
+  "level": {
+    "core": "Maîtrisé",
+    "practiced": "Pratiqué",
+    "learning": "En apprentissage"
+  },
+  "hero": {
+    "contact": "Me contacter",
+    "cv": "Télécharger le CV"
+  },
+  "projects": {
+    "title": "Projets",
+    "caption": "Une sélection de ce que j'ai construit.",
+    "all": "Tous les projets",
+    "empty": "Aucun projet pour le moment.",
+    "back": "← Tous les projets",
+    "notFound": "Projet introuvable",
+    "ongoing": "en cours",
+    "role": "Rôle",
+    "period": "Période",
+    "category": "Catégorie",
+    "skills": "Compétences",
+    "links": "Liens",
+    "search": {
+      "label": "Rechercher un projet",
+      "placeholder": "Un mot, ou un filtre comme skill:solid",
+      "help": "Combinez des mots et des filtres : category:web, skill:solid, level:core, is:featured, year:2024..2026. Une virgule liste plusieurs valeurs : avec skill:solid,vite le projet doit avoir les deux, avec category:web,api une seule suffit. Un tiret exclut : -category:api.",
+      "filters": "Filtres",
+      "clear": "Tout effacer",
+      "remove": "Retirer le filtre {{ filter }}",
+      "active": "Filtres actifs",
+      "suggestions": "Suggestions",
+      "count": {
+        "none": "Aucun projet",
+        "one": "1 projet",
+        "other": "{{ count }} projets"
+      },
+      "empty": "Aucun projet ne correspond à cette recherche.",
+      "emptyHint": "Retirez un filtre ou effacez la recherche pour tout revoir.",
+      "group": {
+        "category": "Catégorie",
+        "skill": "Compétence",
+        "level": "Niveau",
+        "status": "Statut"
+      },
+      "status": {
+        "featured": "À la une",
+        "ongoing": "En cours"
+      },
+      "keys": {
+        "category": "catégorie du projet",
+        "skill": "compétence utilisée",
+        "level": "niveau d'une compétence utilisée",
+        "is": "à la une ou en cours",
+        "year": "année ou plage, comme 2024..2026"
+      }
+    }
+  },
+  "skills": {
+    "title": "Compétences",
+    "caption": "Ce que j'utilise le plus, ce que j'apprends, et tout le reste par catégorie.",
+    "legend": "Niveaux",
+    "seeProjects": "Voir les projets avec {{ name }}",
+    "core": {
+      "title": "Le socle",
+      "caption": "Ce que j'utilise le plus souvent."
+    },
+    "learning": {
+      "title": "En ce moment",
+      "caption": "Ce que j'apprends."
+    },
+    "toolbox": {
+      "title": "Toute la boîte à outils",
+      "caption": "Chaque outil mène aux projets où je l'ai utilisé."
+    },
+    "projects": {
+      "one": "1 projet",
+      "other": "{{ count }} projets"
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "stats": {
+      "projects": "Projets",
+      "years": "Années de pratique",
+      "learning": "Compétences en apprentissage"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "caption": "Le plus simple : m'écrire.",
+    "email": "Écrire un courriel",
+    "copy": "Copier l'adresse",
+    "copied": "Adresse copiée.",
+    "copyFailed": "Impossible de copier l'adresse.",
+    "elsewhere": "Ailleurs sur le web"
+  },
   "home": {
     "title": "Bonjour",
     "greeting": "Bienvenue, {{ name }} !"
+  },
+  "content": {
+    "profile": {
+      "roles": [
+        "Développeur"
+      ],
+      "headline": "À écrire.",
+      "bio": [
+        "À écrire."
+      ],
+      "availability": "À définir"
+    },
+    "links": {
+      "github": "GitHub",
+      "source": "Code source"
+    },
+    "projectCategories": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "api": "API",
+      "desktop": "Bureau",
+      "games": "Jeux",
+      "iot": "IoT"
+    },
+    "skillCategories": {
+      "languages": "Langages",
+      "frontend": "Interfaces",
+      "backend": "Serveur",
+      "mobile": "Mobile",
+      "databases": "Bases de données",
+      "devops": "Livraison et infra",
+      "testing": "Tests et docs",
+      "tools": "Outils",
+      "games": "Jeux et 3D",
+      "hardware": "Matériel et IoT"
+    },
+    "projects": {
+      "exemple-web": {
+        "title": "Exemple : application web",
+        "summary": "Texte de présentation à écrire.",
+        "role": "Rôle à écrire",
+        "details": [
+          "Description détaillée à écrire.",
+          "Ce texte peut contenir plusieurs paragraphes."
+        ]
+      },
+      "exemple-api": {
+        "title": "Exemple : API",
+        "summary": "Texte de présentation à écrire."
+      },
+      "exemple-mobile": {
+        "title": "Exemple : application mobile",
+        "summary": "Texte de présentation à écrire."
+      },
+      "exemple-jeu": {
+        "title": "Exemple : jeu",
+        "summary": "Texte de présentation à écrire."
+      }
+    }
   }
 }

@@ -27,8 +27,10 @@ describe('themeCss', () => {
       expect(css).toContain(`html[data-theme="${id}"]{color-scheme:${theme.scheme};`);
     }
 
-    expect(css).toContain('--theme-background:#ffffff');
-    expect(css).toContain('--theme-cursor:#a5b4fc');
+    expect(css).toContain('--theme-background:#f5efe4');
+    expect(css).toContain('--theme-cursor:#e0764f');
+    expect(css).toContain('--theme-success:#3d6b3a');
+    expect(css).toContain('--theme-danger:#e5737f');
   });
 
   test('turns camelCase color names into kebab-case variables', () => {
@@ -40,7 +42,7 @@ describe('themeCss', () => {
     });
 
     expect(themeCss({ custom })).toBe(
-      `html[data-theme="custom"]{color-scheme:light;--theme-background:#ffffff;--theme-surface:#f4f4f5;--theme-foreground:#111111;--theme-muted:#71717a;--theme-border:#d4d4d8;--theme-accent:#6366f1;--theme-cursor:#6366f1;--theme-font-sans:A;--theme-font-heading:B;--theme-font-mono:C}
+      `html[data-theme="custom"]{color-scheme:light;--theme-background:#f5efe4;--theme-surface:#ece4d3;--theme-foreground:#111111;--theme-muted:#685e4f;--theme-border:#d6cbb6;--theme-accent:#b0401d;--theme-cursor:#b0401d;--theme-success:#3d6b3a;--theme-danger:#9b2335;--theme-font-sans:A;--theme-font-heading:B;--theme-font-mono:C}
 html[data-theme="custom"] .shiki,html[data-theme="custom"] .shiki span{color:var(--shiki-light)}`,
     );
   });

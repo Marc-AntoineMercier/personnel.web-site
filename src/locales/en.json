@@ -2,23 +2,209 @@
   "meta": {
     "name": "English"
   },
+  "site": {
+    "skip": "Skip to content",
+    "loading": "Loading…"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "toast": {
+    "close": "Close"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "projects": "Projects",
+    "skills": "Skills",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ name }}",
+    "browse": "Browse",
+    "contact": "Reach me",
+    "site": "This site",
+    "built": "Built with Solid, Tailwind CSS and Vite. Set in Fraunces and Inter.",
+    "source": "Source code",
+    "top": "Back to top"
+  },
   "blog": {
     "title": "Blog",
     "empty": "No posts yet.",
-    "home": "← Home",
     "back": "← All posts",
     "notFound": "Post not found",
     "error": "This post could not be displayed.",
     "untranslated": "This post is not available in your language."
   },
   "theme": {
-    "label": "Theme"
+    "label": "Theme",
+    "names": {
+      "light": "Paper",
+      "dark": "Ink",
+      "forest": "Forest"
+    }
   },
   "language": {
     "label": "Language"
   },
+  "level": {
+    "core": "Confident",
+    "practiced": "Practiced",
+    "learning": "Learning"
+  },
+  "hero": {
+    "contact": "Contact me",
+    "cv": "Download my CV"
+  },
+  "projects": {
+    "title": "Projects",
+    "caption": "A selection of what I've built.",
+    "all": "All projects",
+    "empty": "No projects yet.",
+    "back": "← All projects",
+    "notFound": "Project not found",
+    "ongoing": "ongoing",
+    "role": "Role",
+    "period": "Period",
+    "category": "Category",
+    "skills": "Skills",
+    "links": "Links",
+    "search": {
+      "label": "Search projects",
+      "placeholder": "A word, or a filter like skill:solid",
+      "help": "Mix words and filters: category:web, skill:solid, level:core, is:featured, year:2024..2026. A comma lists several values: with skill:solid,vite a project needs both, with category:web,api one is enough. A dash excludes: -category:api.",
+      "filters": "Filters",
+      "clear": "Clear all",
+      "remove": "Remove filter {{ filter }}",
+      "active": "Active filters",
+      "suggestions": "Suggestions",
+      "count": {
+        "none": "No projects",
+        "one": "1 project",
+        "other": "{{ count }} projects"
+      },
+      "empty": "No project matches this search.",
+      "emptyHint": "Remove a filter or clear the search to see everything.",
+      "group": {
+        "category": "Category",
+        "skill": "Skill",
+        "level": "Level",
+        "status": "Status"
+      },
+      "status": {
+        "featured": "Featured",
+        "ongoing": "Ongoing"
+      },
+      "keys": {
+        "category": "project category",
+        "skill": "skill used",
+        "level": "level of a skill used",
+        "is": "featured or ongoing",
+        "year": "year or range, like 2024..2026"
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "caption": "What I use most, what I'm learning, and everything else by category.",
+    "legend": "Levels",
+    "seeProjects": "See projects using {{ name }}",
+    "core": {
+      "title": "The core",
+      "caption": "What I use most often."
+    },
+    "learning": {
+      "title": "Learning now",
+      "caption": "What I'm learning."
+    },
+    "toolbox": {
+      "title": "The full toolbox",
+      "caption": "Each tool leads to the projects where I used it."
+    },
+    "projects": {
+      "one": "1 project",
+      "other": "{{ count }} projects"
+    }
+  },
+  "about": {
+    "title": "About",
+    "stats": {
+      "projects": "Projects",
+      "years": "Years of practice",
+      "learning": "Skills being learned"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "caption": "The simplest way: write to me.",
+    "email": "Send an email",
+    "copy": "Copy the address",
+    "copied": "Address copied.",
+    "copyFailed": "The address could not be copied.",
+    "elsewhere": "Elsewhere on the web"
+  },
   "home": {
     "title": "Hello",
     "greeting": "Welcome, {{ name }}!"
+  },
+  "content": {
+    "profile": {
+      "roles": [
+        "Developer"
+      ],
+      "headline": "To write.",
+      "bio": [
+        "To write."
+      ],
+      "availability": "To define"
+    },
+    "links": {
+      "github": "GitHub",
+      "source": "Source code"
+    },
+    "projectCategories": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "api": "API",
+      "desktop": "Desktop",
+      "games": "Games",
+      "iot": "IoT"
+    },
+    "skillCategories": {
+      "languages": "Languages",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "databases": "Databases",
+      "devops": "Cloud & DevOps",
+      "testing": "Testing & docs",
+      "tools": "Tools",
+      "games": "Games & 3D",
+      "hardware": "Hardware & IoT"
+    },
+    "projects": {
+      "exemple-web": {
+        "title": "Example: web application",
+        "summary": "Presentation text to write.",
+        "role": "Role to write",
+        "details": [
+          "Detailed description to write.",
+          "This text can contain several paragraphs."
+        ]
+      },
+      "exemple-api": {
+        "title": "Example: API",
+        "summary": "Presentation text to write."
+      },
+      "exemple-mobile": {
+        "title": "Example: mobile application",
+        "summary": "Presentation text to write."
+      },
+      "exemple-jeu": {
+        "title": "Example: game",
+        "summary": "Presentation text to write."
+      }
+    }
   }
 }
