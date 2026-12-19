@@ -19,8 +19,6 @@ vi.mock('@solidjs/router', async (importOriginal) => ({
   useParams: () => params,
 }));
 
-vi.setConfig({ testTimeout: 15_000 });
-
 const FULL: ProjectSource = {
   slug: 'alpha',
   category: PUBLISHED_CATEGORY,

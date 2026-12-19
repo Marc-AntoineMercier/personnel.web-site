@@ -25,8 +25,6 @@ vi.mock('@solidjs/router', async (importOriginal) => ({
   useSearchParams: () => [search.params, search.set],
 }));
 
-vi.setConfig({ testTimeout: 15_000 });
-
 const texts: Record<string, FixtureTexts> = {};
 
 function source(

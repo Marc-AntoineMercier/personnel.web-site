@@ -11,8 +11,6 @@ import {
 } from '../helpers/project-fixtures';
 import { WARM_UP_TIMEOUT, warmUp } from '../helpers/warm-up';
 
-vi.setConfig({ testTimeout: 15_000 });
-
 type Options = {
   sources?: readonly ProjectSource[];
   profile?: Record<string, unknown>;
