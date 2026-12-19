@@ -52,7 +52,41 @@
     "period": "Période",
     "category": "Catégorie",
     "skills": "Compétences",
-    "links": "Liens"
+    "links": "Liens",
+    "search": {
+      "label": "Rechercher un projet",
+      "placeholder": "Un mot, ou un filtre comme skill:solid",
+      "help": "Combinez des mots et des filtres : category:web, skill:solid, level:core, is:featured, year:2024..2026. Une virgule liste plusieurs valeurs : avec skill:solid,vite le projet doit avoir les deux, avec category:web,api une seule suffit. Un tiret exclut : -category:api.",
+      "filters": "Filtres",
+      "clear": "Tout effacer",
+      "remove": "Retirer le filtre {{ filter }}",
+      "active": "Filtres actifs",
+      "suggestions": "Suggestions",
+      "count": {
+        "none": "Aucun projet",
+        "one": "1 projet",
+        "other": "{{ count }} projets"
+      },
+      "empty": "Aucun projet ne correspond à cette recherche.",
+      "emptyHint": "Retirez un filtre ou effacez la recherche pour tout revoir.",
+      "group": {
+        "category": "Catégorie",
+        "skill": "Compétence",
+        "level": "Niveau",
+        "status": "Statut"
+      },
+      "status": {
+        "featured": "À la une",
+        "ongoing": "En cours"
+      },
+      "keys": {
+        "category": "catégorie du projet",
+        "skill": "compétence utilisée",
+        "level": "niveau d'une compétence utilisée",
+        "is": "à la une ou en cours",
+        "year": "année ou plage, comme 2024..2026"
+      }
+    }
   },
   "skills": {
     "title": "Compétences",

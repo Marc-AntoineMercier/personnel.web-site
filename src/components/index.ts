@@ -10,6 +10,7 @@ export * from './text-link';
 export * from './chip';
 export * from './card';
 export * from './project-card';
+export * from './project-search';
 export * from './container';
 export * from './kicker';
 export * from './section-heading';
