@@ -1,6 +1,19 @@
 import { describe, expect, test } from 'vitest';
 
-import { parseProject, readProjectSources, type ProjectRegistry } from '@/services';
+import {
+  getProject,
+  getProjectCategories,
+  getProjects,
+  getVisibleProjectSources,
+  parseProject,
+  readProjectSources,
+  selectProjectCategories,
+  selectProjects,
+  visibleProjectSources,
+  type Localized,
+  type ProjectRegistry,
+  type ProjectSource,
+} from '@/services';
 
 const registry: ProjectRegistry = { skills: ['ts', 'react'], categories: ['web', 'iot'] };
 const both = (text: string) => ({ fr: text, en: text });
@@ -99,5 +112,110 @@ describe('readProjectSources', () => {
     expect(() =>
       readProjectSources({ [file('bad.project.tsx')]: {} as never }, registry),
     ).toThrow(/bad\.project\.tsx/);
+  });
+});
+
+function source(overrides: Partial<ProjectSource> & Pick<ProjectSource, 'slug'>): ProjectSource {
+  return {
+    title: both(overrides.slug), summary: both(''), category: 'web', skills: [], links: [],
+    period: { from: '2026-01' }, ...overrides,
+  };
+}
+const categories = { web: { fr: 'Web', en: 'Web' }, iot: { fr: 'Objets connectés', en: 'IoT' } };
+
+describe('visibleProjectSources', () => {
+  const sources = [source({ slug: 'a' }), source({ slug: 'b', draft: true })];
+
+  test('drops drafts unless asked', () => {
+    expect(visibleProjectSources(sources, false).map((s) => s.slug)).toEqual(['a']);
+    expect(visibleProjectSources(sources, true).map((s) => s.slug)).toEqual(['a', 'b']);
+  });
+});
+
+describe('selectProjects', () => {
+  const sources = [
+    source({ slug: 'old', period: { from: '2024-01', to: '2024-06' } }),
+    source({ slug: 'new', period: { from: '2026-06' }, skills: ['ts'], category: 'iot' }),
+    source({ slug: 'star', period: { from: '2023-01' }, featured: true }),
+    source({ slug: 'wip', draft: true, period: { from: '2026-09' } }),
+  ];
+
+  test('orders featured first, then newest period, then slug', () => {
+    expect(selectProjects(sources, 'fr').map((p) => p.slug)).toEqual(['star', 'new', 'old']);
+  });
+
+  test('breaks a tie on the period with the slug', () => {
+    const tied = [source({ slug: 'b' }), source({ slug: 'a' })];
+    expect(selectProjects(tied, 'fr').map((p) => p.slug)).toEqual(['a', 'b']);
+  });
+
+  test('hides drafts unless asked', () => {
+    expect(selectProjects(sources, 'fr').map((p) => p.slug)).not.toContain('wip');
+    expect(selectProjects(sources, 'fr', { includeDrafts: true }).map((p) => p.slug)).toContain('wip');
+  });
+
+  test('exposes featured and draft as booleans', () => {
+    const [plain] = selectProjects([source({ slug: 'plain' })], 'fr');
+    expect([plain?.featured, plain?.draft]).toEqual([false, false]);
+  });
+
+  test('filters by category, skill and featured', () => {
+    expect(selectProjects(sources, 'fr', { category: 'iot' }).map((p) => p.slug)).toEqual(['new']);
+    expect(selectProjects(sources, 'fr', { skill: 'ts' }).map((p) => p.slug)).toEqual(['new']);
+    expect(selectProjects(sources, 'fr', { featured: true }).map((p) => p.slug)).toEqual(['star']);
+    expect(selectProjects(sources, 'fr', { category: 'unknown' })).toEqual([]);
+  });
+
+  test('flags an unfinished period as ongoing', () => {
+    const projects = selectProjects(sources, 'fr');
+    expect(projects.find((p) => p.slug === 'new')?.ongoing).toBe(true);
+    expect(projects.find((p) => p.slug === 'old')?.ongoing).toBe(false);
+  });
+
+  test('localizes text, links, role and details, with fallback', () => {
+    const rich = source({
+      slug: 'rich', title: { fr: 'Titre', en: 'Title' }, role: { fr: 'Solo', en: 'Solo (en)' },
+      links: [{ label: { fr: 'Code', en: 'Source' }, href: 'https://x.dev' }],
+      Details: { fr: () => null, en: () => null },
+    });
+    const [en] = selectProjects([rich], 'en');
+    const [es] = selectProjects([rich], 'es');
+    expect([en?.title, en?.role, en?.links[0]?.label]).toEqual(['Title', 'Solo (en)', 'Source']);
+    expect(es?.title).toBe('Titre');
+    expect(typeof en?.Details).toBe('function');
+  });
+
+  test('falls back to French when a locale is absent at runtime', () => {
+    const broken = source({ slug: 'broken', title: { fr: 'Seul' } as unknown as Localized<string> });
+    expect(selectProjects([broken], 'en')[0]?.title).toBe('Seul');
+  });
+
+  test('returns nothing for no sources', () => {
+    expect(selectProjects([], 'fr')).toEqual([]);
+  });
+});
+
+describe('selectProjectCategories', () => {
+  const sources = [source({ slug: 'a' }), source({ slug: 'b' }), source({ slug: 'c', category: 'iot', draft: true })];
+
+  test('counts used categories in registry order and localizes labels', () => {
+    expect(selectProjectCategories(sources, categories, 'en')).toEqual([{ id: 'web', label: 'Web', count: 2 }]);
+    expect(selectProjectCategories(sources, categories, 'en', true)).toEqual([
+      { id: 'web', label: 'Web', count: 2 }, { id: 'iot', label: 'IoT', count: 1 },
+    ]);
+  });
+});
+
+describe('project facade', () => {
+  test('returns well-formed projects and nothing for an unknown slug or category', () => {
+    for (const project of getProjects('fr')) expect(project.title).not.toBe('');
+    expect(getProject('does-not-exist', 'fr')).toBeUndefined();
+    expect(getProjects('fr', { category: 'unknown' })).toEqual([]);
+    expect(getProjectCategories('fr').every((category) => category.count > 0)).toBe(true);
+  });
+
+  test('exposes the visible sources the selectors read from', () => {
+    const slugs = getVisibleProjectSources().map((s) => s.slug);
+    expect(getProjects('fr').map((p) => p.slug).sort()).toEqual([...slugs].sort());
   });
 });
