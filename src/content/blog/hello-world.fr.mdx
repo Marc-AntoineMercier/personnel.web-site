@@ -1,0 +1,32 @@
+---
+title: Bonjour le monde
+date: 2026-12-18
+description: Premier article du blog, écrit en MDX.
+tags: [blog, mdx]
+---
+
+# Bonjour le monde
+
+Ceci est un **article d'exemple**. Remplace-le par ton premier vrai article.
+
+- le texte est du Markdown ;
+- le code est coloré selon le thème ;
+- on peut y mettre des composants.
+
+```ts
+export function greet(name: string) {
+  return `Bonjour, ${name} !`;
+}
+```
+
+<Callout title="Composants dans un article">
+
+Ce bloc est un composant Solid, utilisable sans import car il est enregistré dans `POST_COMPONENTS`.
+
+</Callout>
+
+Un composant peut aussi être importé directement dans l'article. Ce sélecteur de langue est interactif :
+
+import { LanguageSelect as Select } from '@/components/language-select';
+
+<Select />

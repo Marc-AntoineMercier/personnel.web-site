@@ -54,7 +54,7 @@ build:
 	$(NPM) run build
 
 build-pages:
-	node -e "process.env.BASE_PATH='/personnel.web-site/'; require('child_process').execSync('npm run build', {stdio:'inherit'})"
+	node -e "process.env.BASE_PATH='/personnel.web-site/'; process.env.SITE_URL='https://marc-antoinemercier.github.io'; require('child_process').execSync('npm run build', {stdio:'inherit'})"
 
 preview: build
 	$(NPM) run serve
