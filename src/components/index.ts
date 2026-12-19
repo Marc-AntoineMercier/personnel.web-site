@@ -5,5 +5,8 @@ export * from './language-select';
 export * from './theme-select';
 export * from './download-link';
 export * from './callout';
+export * from './container';
+export * from './kicker';
+export * from './section-heading';
 export * from './mdx-components';
 export * from './cursor';
