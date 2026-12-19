@@ -1,4 +1,5 @@
-import { localize, type Localized } from '@/services/localized';
+import type { Texts } from '@/contexts/i18n/i18n.translate';
+import { skillCategoryKey } from '@/services/texts';
 
 import {
   SKILL_LEVELS,
@@ -11,12 +12,12 @@ import {
 
 type SkillGroupsInput = {
   readonly skills: Readonly<Record<string, SkillRecord>>;
-  readonly categories: Readonly<Record<string, Localized<string>>>;
+  readonly categories: readonly string[];
   readonly projects: readonly {
     readonly slug: string;
     readonly skills: readonly string[];
   }[];
-  readonly locale: string;
+  readonly texts: Texts;
 };
 
 function groupProjectsBySkill(
@@ -83,14 +84,14 @@ export function selectSkillGroups({
   skills,
   categories,
   projects,
-  locale,
+  texts,
 }: SkillGroupsInput): readonly SkillGroup[] {
   const slugsBySkill = groupProjectsBySkill(projects);
 
-  return Object.entries(categories)
-    .map(([id, label]) => ({
+  return categories
+    .map((id) => ({
       id,
-      label: localize(label, locale),
+      label: texts.text(skillCategoryKey(id)),
       skills: Object.entries(skills)
         .filter(([, skill]) => skill.category === id)
         .map(([skillId, skill]) => toSkillEntry(skillId, skill, slugsBySkill))

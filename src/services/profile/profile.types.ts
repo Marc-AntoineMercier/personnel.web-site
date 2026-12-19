@@ -1,19 +1,14 @@
-import type { Localized } from '@/services/localized';
+import type { LinkKind } from '@/services/texts';
 
 export type ProfileChannel = {
-  readonly label: Localized<string>;
+  readonly kind: LinkKind;
   readonly href: string;
 };
 
 export type ProfileDefinition = {
   readonly name: string;
-  readonly roles: Localized<readonly string[]>;
-  readonly headline: Localized<string>;
-  readonly bio: Localized<readonly string[]>;
-  readonly quote?: Localized<string>;
   readonly availability: {
     readonly open: boolean;
-    readonly label: Localized<string>;
   };
   readonly careerStart: string;
   readonly contact: {

@@ -3,25 +3,44 @@ import { expect, expectTypeOf, test } from 'vitest';
 import { PROJECT_CATEGORIES, SKILL_CATEGORIES } from '@/content/categories';
 import { PROFILE } from '@/content/profile';
 import { SKILLS } from '@/content/skills';
+import { LOCALES } from '@/contexts/i18n/i18n.locales';
+import { textsFor } from '@/contexts/i18n/i18n.translate';
 import {
-  missingLocales,
+  LINK_KINDS,
+  profileKey,
   readProjectSources,
   SKILL_LEVELS,
   type ProjectDefinition,
   type SkillDefinition,
 } from '@/services';
 
+const LOCALE_CODES = Object.keys(LOCALES);
+
 test.each([
-  ['project', PROJECT_CATEGORIES],
-  ['skill', SKILL_CATEGORIES],
-])('%s categories have every locale', (_, registry) => {
-  for (const label of Object.values(registry)) expect(missingLocales(label)).toEqual([]);
+  ['projectCategories', PROJECT_CATEGORIES],
+  ['skillCategories', SKILL_CATEGORIES],
+] as const)('every locale labels every %s and nothing else', (name, ids) => {
+  for (const code of LOCALE_CODES) {
+    const labels = LOCALES[code]!.content[name] as Record<string, string>;
+
+    expect(Object.keys(labels).sort()).toEqual([...ids].sort());
+    for (const label of Object.values(labels)) expect(label.trim()).not.toBe('');
+  }
+});
+
+test('every locale names every kind of link', () => {
+  for (const code of LOCALE_CODES) {
+    const labels = LOCALES[code]!.content.links as Record<string, string>;
+
+    expect(Object.keys(labels).sort()).toEqual([...LINK_KINDS].sort());
+    for (const label of Object.values(labels)) expect(label.trim()).not.toBe('');
+  }
 });
 
 test('every skill has a name, a known category and a known level', () => {
   for (const skill of Object.values(SKILLS)) {
     expect(skill.name).not.toBe('');
-    expect(Object.keys(SKILL_CATEGORIES)).toContain(skill.category);
+    expect(SKILL_CATEGORIES).toContain(skill.category);
     expect(SKILL_LEVELS).toContain(skill.level);
   }
 });
@@ -36,32 +55,44 @@ test('an unknown skill category is rejected by the type', () => {
   expectTypeOf<{ category: 'nope' }>().not.toExtend<Pick<SkillDefinition, 'category'>>();
 });
 
-test('the real project files are valid', () => {
+test('the real project files are valid and have their texts in every locale', () => {
   expect(() => readProjectSources()).not.toThrow();
 });
 
-test('every example project names a title and a summary in each locale', () => {
-  for (const source of readProjectSources()) {
-    expect(missingLocales(source.title)).toEqual([]);
-    expect(missingLocales(source.summary)).toEqual([]);
+test('no locale has texts for a project that does not exist', () => {
+  const slugs = readProjectSources()
+    .map((source) => source.slug)
+    .sort();
+
+  for (const code of LOCALE_CODES) {
+    expect(Object.keys(LOCALES[code]!.content.projects).sort()).toEqual(slugs);
   }
 });
 
-test('a project with an unknown skill or category is rejected by the type', () => {
+test('a project with an unknown skill, category or kind of link is rejected by the type', () => {
   expectTypeOf<{ skills: ['nope'] }>().not.toExtend<Pick<ProjectDefinition, 'skills'>>();
   expectTypeOf<{ category: 'nope' }>().not.toExtend<Pick<ProjectDefinition, 'category'>>();
+  expectTypeOf<{ links: [{ kind: 'nope'; href: string }] }>().not.toExtend<
+    Pick<ProjectDefinition, 'links'>
+  >();
 });
 
-test('the profile is complete in every locale and well formed', () => {
-  const { roles, headline, bio, quote, availability, contact, careerStart } = PROFILE;
-  for (const value of [roles, headline, bio, availability.label, ...(quote ? [quote] : []), ...contact.channels.map((c) => c.label)]) {
-    expect(missingLocales(value)).toEqual([]);
+test('the profile is written in every locale and well formed', () => {
+  for (const code of LOCALE_CODES) {
+    const texts = textsFor(code, code);
+
+    expect(texts.list(profileKey('roles')).length).toBeGreaterThan(0);
+    expect(texts.list(profileKey('bio')).length).toBeGreaterThan(0);
+
+    for (const field of ['headline', 'availability'] as const) {
+      expect(texts.find(profileKey(field))?.trim()).toBeTruthy();
+    }
   }
-  expect(roles.fr.length).toBeGreaterThan(0);
-  expect(roles.en.length).toBeGreaterThan(0);
-  expect(bio.fr.length).toBeGreaterThan(0);
-  expect(bio.en.length).toBeGreaterThan(0);
-  expect(careerStart).toMatch(/^\d{4}$/);
-  expect(contact.email).toContain('@');
-  for (const channel of contact.channels) expect(channel.href).toMatch(/^(https:\/\/|mailto:)/);
+
+  expect(PROFILE.careerStart).toMatch(/^\d{4}$/);
+  expect(PROFILE.contact.email).toContain('@');
+  for (const channel of PROFILE.contact.channels) {
+    expect(LINK_KINDS).toContain(channel.kind);
+    expect(channel.href).toMatch(/^(https:\/\/|mailto:)/);
+  }
 });

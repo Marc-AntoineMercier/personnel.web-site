@@ -1,40 +1,31 @@
-import type { Component } from 'solid-js';
-
-import type { PROJECT_CATEGORIES } from '@/content/categories';
-import type { Localized } from '@/services/localized';
+import type { ProjectCategoryId } from '@/content/categories';
 import type { SkillId } from '@/services/skills';
+import type { LinkKind } from '@/services/texts';
 
-export type ProjectLink = {
-  readonly label: Localized<string>;
-  readonly href: string;
-};
+export type { ProjectCategoryId };
 
 export type ProjectPeriod = {
   readonly from: string;
   readonly to?: string;
 };
 
-export type ProjectDetails = Component;
-
 export type ProjectShape<
   Category extends string = string,
   Skill extends string = string,
+  Kind extends string = string,
 > = {
-  readonly title: Localized<string>;
-  readonly summary: Localized<string>;
   readonly category: Category;
   readonly skills: readonly Skill[];
-  readonly links: readonly ProjectLink[];
+  readonly links: readonly {
+    readonly kind: Kind;
+    readonly href: string;
+  }[];
   readonly period: ProjectPeriod;
-  readonly role?: Localized<string>;
   readonly featured?: boolean;
   readonly draft?: boolean;
-  readonly Details?: Localized<ProjectDetails>;
 };
 
-export type ProjectCategoryId = keyof typeof PROJECT_CATEGORIES;
-
-export type ProjectDefinition = ProjectShape<ProjectCategoryId, SkillId>;
+export type ProjectDefinition = ProjectShape<ProjectCategoryId, SkillId, LinkKind>;
 
 export type ProjectSource = ProjectShape & {
   readonly slug: string;
@@ -65,7 +56,7 @@ export type Project = {
   readonly role?: string;
   readonly featured: boolean;
   readonly draft: boolean;
-  readonly Details?: ProjectDetails;
+  readonly details?: readonly string[];
 };
 
 export type ProjectCategoryCount = {

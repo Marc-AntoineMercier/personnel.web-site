@@ -1,6 +1,5 @@
 import { Title } from '@solidjs/meta';
 import { useParams } from '@solidjs/router';
-import { dynamic } from '@solidjs/web';
 import { createMemo, For, Show } from 'solid-js';
 import { Chip, Container, TextLink } from '@/components';
 import { useI18n } from '@/contexts';
@@ -17,7 +16,6 @@ export default function ProjectPage() {
   const i18n = useI18n();
   const params = useParams();
   const project = createMemo(() => getProject(params.slug ?? '', i18n.locale));
-  const Details = dynamic(() => project()?.Details);
 
   return (
     <Container class="py-16">
@@ -98,10 +96,12 @@ export default function ProjectPage() {
                 </dd>
               </Show>
             </dl>
-            <Show when={current().Details}>
-              <div class="prose mt-10 max-w-none">
-                <Details />
-              </div>
+            <Show when={current().details}>
+              {(details) => (
+                <div class="prose mt-10 max-w-none">
+                  <For each={details()}>{(paragraph) => <p>{paragraph}</p>}</For>
+                </div>
+              )}
             </Show>
           </article>
         )}

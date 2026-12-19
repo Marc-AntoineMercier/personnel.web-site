@@ -147,5 +147,64 @@
   "home": {
     "title": "Hello",
     "greeting": "Welcome, {{ name }}!"
+  },
+  "content": {
+    "profile": {
+      "roles": [
+        "Developer"
+      ],
+      "headline": "To write.",
+      "bio": [
+        "To write."
+      ],
+      "availability": "To define"
+    },
+    "links": {
+      "github": "GitHub",
+      "source": "Source code"
+    },
+    "projectCategories": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "api": "API",
+      "desktop": "Desktop",
+      "games": "Games",
+      "iot": "IoT"
+    },
+    "skillCategories": {
+      "languages": "Languages",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "databases": "Databases",
+      "devops": "Cloud & DevOps",
+      "testing": "Testing & docs",
+      "tools": "Tools",
+      "games": "Games & 3D",
+      "hardware": "Hardware & IoT"
+    },
+    "projects": {
+      "exemple-web": {
+        "title": "Example: web application",
+        "summary": "Presentation text to write.",
+        "role": "Role to write",
+        "details": [
+          "Detailed description to write.",
+          "This text can contain several paragraphs."
+        ]
+      },
+      "exemple-api": {
+        "title": "Example: API",
+        "summary": "Presentation text to write."
+      },
+      "exemple-mobile": {
+        "title": "Example: mobile application",
+        "summary": "Presentation text to write."
+      },
+      "exemple-jeu": {
+        "title": "Example: game",
+        "summary": "Presentation text to write."
+      }
+    }
   }
 }

@@ -6,7 +6,9 @@ import {
   PUBLISHED_CATEGORY,
   PUBLISHED_SKILL,
   mockProjectContent,
+  sameTexts,
   unmockProjectContent,
+  type FixtureTexts,
 } from '../helpers/project-fixtures';
 
 const params = vi.hoisted(() => ({ slug: 'alpha' }));
@@ -18,37 +20,44 @@ vi.mock('@solidjs/router', async (importOriginal) => ({
 
 vi.setConfig({ testTimeout: 15_000 });
 
-const both = (text: string) => ({ fr: text, en: text });
-
 const FULL: ProjectSource = {
   slug: 'alpha',
-  title: { fr: 'Alpha', en: 'Alpha EN' },
-  summary: both('Le résumé.'),
   category: PUBLISHED_CATEGORY,
   skills: [PUBLISHED_SKILL],
-  links: [{ label: both('Code source'), href: 'https://example.com/alpha' }],
+  links: [{ kind: 'source', href: 'https://example.com/alpha' }],
   period: { from: '2026-01', to: '2026-03' },
-  role: both('Rôle test'),
-  Details: {
-    fr: () => <p>Détail en français</p>,
-    en: () => <p>Detail in English</p>,
-  },
 };
 
 const BARE: ProjectSource = {
   slug: 'bare',
-  title: both('Bare'),
-  summary: both('Sans rôle.'),
   category: PUBLISHED_CATEGORY,
   skills: [PUBLISHED_SKILL],
   links: [],
   period: { from: '2026-01' },
 };
 
+const TEXTS: Record<string, FixtureTexts> = {
+  alpha: {
+    fr: {
+      title: 'Alpha',
+      summary: 'Le résumé.',
+      role: 'Rôle test',
+      details: ['Détail en français', 'Second paragraphe'],
+    },
+    en: {
+      title: 'Alpha EN',
+      summary: 'The summary.',
+      role: 'Test role',
+      details: ['Detail in English', 'Second paragraph'],
+    },
+  },
+  bare: sameTexts({ title: 'Bare', summary: 'Sans rôle.' }),
+};
+
 async function setup(slug: string, locale = 'fr') {
   params.slug = slug;
   vi.resetModules();
-  mockProjectContent([FULL, BARE]);
+  mockProjectContent([FULL, BARE], TEXTS);
 
   const { renderApp } = await import('../helpers/render-app');
   const { default: ProjectPage } = await import('@/routes/projects/[slug]');
@@ -80,6 +89,7 @@ describe('<ProjectPage />', () => {
     expect(await findByRole('heading', { level: 1, name: 'Alpha' })).toBeInTheDocument();
     expect(getByText('Le résumé.')).toBeInTheDocument();
     expect(getByText('Détail en français')).toBeInTheDocument();
+    expect(getByText('Second paragraphe').tagName).toBe('P');
   });
 
   test('shows the role, the period and the category', async () => {
@@ -123,6 +133,7 @@ describe('<ProjectPage />', () => {
 
     expect(await findByRole('heading', { level: 1, name: 'Alpha EN' })).toBeInTheDocument();
     expect(getByText('Detail in English')).toBeInTheDocument();
+    expect(getByText('The summary.')).toBeInTheDocument();
   });
 
   test('says the project is not found for an unknown slug, and links back', async () => {

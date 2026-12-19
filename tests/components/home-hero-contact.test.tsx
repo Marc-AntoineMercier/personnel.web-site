@@ -4,6 +4,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { Contact, Hero } from '@/components';
 import { PROFILE } from '@/content/profile';
+import { getProfile } from '@/services';
 
 import { renderApp } from '../helpers/render-app';
 
@@ -21,9 +22,11 @@ describe('<Hero />', () => {
   test('shows the role, the headline and the availability in the language of the site', () => {
     const { container } = renderApp(() => <Hero />, 'en');
 
-    expect(container).toHaveTextContent(PROFILE.roles.en.join(', '));
-    expect(container).toHaveTextContent(PROFILE.headline.en);
-    expect(container).toHaveTextContent(PROFILE.availability.label.en);
+    const profile = getProfile('en');
+
+    expect(container).toHaveTextContent(profile.roles.join(', '));
+    expect(container).toHaveTextContent(profile.headline);
+    expect(container).toHaveTextContent(profile.availability.label);
   });
 
   test('leads to the contact section and offers the CV in the language of the site', () => {
@@ -65,9 +68,9 @@ describe('<Contact />', () => {
 
   test('lists the other channels as external links', () => {
     const { getByRole } = renderApp(() => <Contact />);
-    const channel = PROFILE.contact.channels[0]!;
+    const channel = getProfile('fr').contact.channels[0]!;
 
-    expect(getByRole('link', { name: channel.label.fr })).toHaveAttribute(
+    expect(getByRole('link', { name: channel.label })).toHaveAttribute(
       'target',
       '_blank',
     );

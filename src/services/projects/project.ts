@@ -1,5 +1,6 @@
 import { PROJECT_CATEGORIES } from '@/content/categories';
-import { localize } from '@/services/localized';
+import { textsFor } from '@/contexts/i18n/i18n.translate';
+import { projectCategoryKey } from '@/services/texts';
 
 import { readProjectSources } from './project.content';
 import {
@@ -10,7 +11,6 @@ import {
 import type {
   Project,
   ProjectCategoryCount,
-  ProjectCategoryId,
   ProjectFilter,
   ProjectSource,
 } from './project.types';
@@ -22,7 +22,7 @@ export function getProjects(
   locale: string,
   filter: ProjectFilter = {},
 ): readonly Project[] {
-  return selectProjects(SOURCES, locale, {
+  return selectProjects(SOURCES, textsFor(locale), {
     ...filter,
     includeDrafts: INCLUDE_DRAFTS,
   });
@@ -38,7 +38,7 @@ export function getProjectCategories(
   return selectProjectCategories(
     SOURCES,
     PROJECT_CATEGORIES,
-    locale,
+    textsFor(locale),
     INCLUDE_DRAFTS,
   );
 }
@@ -48,7 +48,7 @@ export function getVisibleProjectSources(): readonly ProjectSource[] {
 }
 
 export function getProjectCategoryLabel(id: string, locale: string): string {
-  return Object.hasOwn(PROJECT_CATEGORIES, id)
-    ? localize(PROJECT_CATEGORIES[id as ProjectCategoryId], locale)
+  return PROJECT_CATEGORIES.some((category) => category === id)
+    ? textsFor(locale).text(projectCategoryKey(id))
     : id;
 }

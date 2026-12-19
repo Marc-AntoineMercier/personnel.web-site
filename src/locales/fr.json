@@ -147,5 +147,64 @@
   "home": {
     "title": "Bonjour",
     "greeting": "Bienvenue, {{ name }} !"
+  },
+  "content": {
+    "profile": {
+      "roles": [
+        "Développeur"
+      ],
+      "headline": "À écrire.",
+      "bio": [
+        "À écrire."
+      ],
+      "availability": "À définir"
+    },
+    "links": {
+      "github": "GitHub",
+      "source": "Code source"
+    },
+    "projectCategories": {
+      "web": "Web",
+      "mobile": "Mobile",
+      "api": "API",
+      "desktop": "Bureau",
+      "games": "Jeux",
+      "iot": "IoT"
+    },
+    "skillCategories": {
+      "languages": "Langages",
+      "frontend": "Interfaces",
+      "backend": "Serveur",
+      "mobile": "Mobile",
+      "databases": "Bases de données",
+      "devops": "Livraison et infra",
+      "testing": "Tests et docs",
+      "tools": "Outils",
+      "games": "Jeux et 3D",
+      "hardware": "Matériel et IoT"
+    },
+    "projects": {
+      "exemple-web": {
+        "title": "Exemple : application web",
+        "summary": "Texte de présentation à écrire.",
+        "role": "Rôle à écrire",
+        "details": [
+          "Description détaillée à écrire.",
+          "Ce texte peut contenir plusieurs paragraphes."
+        ]
+      },
+      "exemple-api": {
+        "title": "Exemple : API",
+        "summary": "Texte de présentation à écrire."
+      },
+      "exemple-mobile": {
+        "title": "Exemple : application mobile",
+        "summary": "Texte de présentation à écrire."
+      },
+      "exemple-jeu": {
+        "title": "Exemple : jeu",
+        "summary": "Texte de présentation à écrire."
+      }
+    }
   }
 }
