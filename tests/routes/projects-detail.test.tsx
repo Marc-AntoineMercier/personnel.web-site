@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { ProjectSource } from '@/services/projects/project.types';
 
@@ -10,6 +10,7 @@ import {
   unmockProjectContent,
   type FixtureTexts,
 } from '../helpers/project-fixtures';
+import { WARM_UP_TIMEOUT, warmUp } from '../helpers/warm-up';
 
 const params = vi.hoisted(() => ({ slug: 'alpha' }));
 
@@ -72,6 +73,11 @@ async function setup(slug: string, locale = 'fr') {
     locale,
   );
 }
+
+beforeAll(
+  () => warmUp(() => import('../helpers/render-app'), () => import('@/routes/projects/[slug]')),
+  WARM_UP_TIMEOUT,
+);
 
 beforeEach(() => {
   vi.resetModules();
