@@ -1,6 +1,7 @@
 import { expect, expectTypeOf, test } from 'vitest';
 
 import { PROJECT_CATEGORIES, SKILL_CATEGORIES } from '@/content/categories';
+import { PROFILE } from '@/content/profile';
 import { SKILLS } from '@/content/skills';
 import {
   missingLocales,
@@ -42,4 +43,18 @@ test('demo projects are drafts', () => {
 test('a project with an unknown skill or category is rejected by the type', () => {
   expectTypeOf<{ skills: ['nope'] }>().not.toExtend<Pick<ProjectDefinition, 'skills'>>();
   expectTypeOf<{ category: 'nope' }>().not.toExtend<Pick<ProjectDefinition, 'category'>>();
+});
+
+test('the profile is complete in every locale and well formed', () => {
+  const { roles, headline, bio, quote, availability, contact, careerStart } = PROFILE;
+  for (const value of [roles, headline, bio, availability.label, ...(quote ? [quote] : []), ...contact.channels.map((c) => c.label)]) {
+    expect(missingLocales(value)).toEqual([]);
+  }
+  expect(roles.fr.length).toBeGreaterThan(0);
+  expect(roles.en.length).toBeGreaterThan(0);
+  expect(bio.fr.length).toBeGreaterThan(0);
+  expect(bio.en.length).toBeGreaterThan(0);
+  expect(careerStart).toMatch(/^\d{4}$/);
+  expect(contact.email).toContain('@');
+  for (const channel of contact.channels) expect(channel.href).toMatch(/^(https:\/\/|mailto:)/);
 });
