@@ -12,7 +12,7 @@ export type ChipProps = ParentProps<{
 }>;
 
 const BASE =
-  'inline-flex items-center gap-2 rounded-full border px-3 py-0.5 text-small';
+  'inline-flex items-center gap-2 rounded-full border py-1 pr-3 text-small';
 
 const VARIANT_CLASSES: Record<ChipVariant, string> = {
   core: 'border-foreground bg-foreground text-background',
@@ -24,7 +24,12 @@ const VARIANT_CLASSES: Record<ChipVariant, string> = {
 export function Chip(props: ChipProps) {
   return (
     <span
-      class={[BASE, VARIANT_CLASSES[props.variant ?? 'neutral'], props.class]}
+      class={[
+        BASE,
+        props.icon ? 'pl-2' : 'pl-3',
+        VARIANT_CLASSES[props.variant ?? 'neutral'],
+        props.class,
+      ]}
     >
       <Show when={props.icon}>{(icon) => <BrandIcon icon={icon()} />}</Show>
       {props.children}

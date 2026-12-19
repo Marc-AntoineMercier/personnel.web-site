@@ -26,9 +26,9 @@ describe('BrandIcon', () => {
   });
 
   test('is small by default and large on demand', () => {
-    expect(icon()).toHaveClass('size-5');
-    expect(icon('sm')).toHaveClass('size-5');
+    expect(icon()).toHaveClass('size-4.5');
+    expect(icon('sm')).toHaveClass('size-4.5');
     expect(icon('lg')).toHaveClass('size-8');
-    expect(icon('lg')).not.toHaveClass('size-5');
+    expect(icon('lg')).not.toHaveClass('size-4.5');
   });
 });

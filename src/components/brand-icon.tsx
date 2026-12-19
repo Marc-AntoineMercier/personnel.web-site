@@ -9,7 +9,7 @@ export type BrandIconProps = {
 };
 
 const SIZE_CLASSES: Record<BrandIconSize, string> = {
-  sm: 'size-5',
+  sm: 'size-4.5',
   lg: 'size-8',
 };
 
