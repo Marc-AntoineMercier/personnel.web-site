@@ -1,5 +1,6 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 
+import { SKILLS } from '@/content/skills';
 import { getSkillGroups, selectSkillGroups } from '@/services';
 
 const categories = {
@@ -20,7 +21,17 @@ const projects = [
   { slug: 'a', skills: ['ts', 'ts', 'go'] },
   { slug: 'c', skills: ['js', 'unknown'] },
 ];
+const loadFacade = async () => {
+  vi.resetModules();
+  return import('@/services/skills/skill');
+};
 const run = (locale = 'en') => selectSkillGroups({ skills, categories, projects, locale });
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.doUnmock('@/services/projects/project');
+  vi.resetModules();
+});
 
 test('groups follow the registry order and drop empty or unknown categories', () => {
   expect(run().map((group) => group.id)).toEqual(['languages', 'tools']);
@@ -54,4 +65,37 @@ test('counts nothing when there is no project', () => {
 test('the facade returns groups whose counts match the visible projects', () => {
   const total = getSkillGroups('fr').flatMap((group) => group.skills);
   for (const skill of total) expect(skill.projectCount).toBe(skill.projects.length);
+});
+
+test('the facade never counts a draft project in production', async () => {
+  vi.stubEnv('DEV', false);
+  const facade = await loadFacade();
+  const { readProjectSources } = await import('@/services/projects/project.content');
+  const draftSlugs = readProjectSources()
+    .filter((source) => source.draft)
+    .map((source) => source.slug);
+  const counted = facade
+    .getSkillGroups('fr')
+    .flatMap((group) => group.skills)
+    .flatMap((skill) => skill.projects);
+
+  expect(draftSlugs.length).toBeGreaterThan(0);
+  for (const slug of draftSlugs) expect(counted).not.toContain(slug);
+});
+
+test('the facade counts exactly the sources returned by the visible projects', async () => {
+  const [first = ''] = Object.keys(SKILLS);
+  vi.doMock('@/services/projects/project', () => ({
+    getVisibleProjectSources: () => [{ slug: 'only-one', skills: [first] }],
+  }));
+  const facade = await loadFacade();
+  const entries = facade.getSkillGroups('fr').flatMap((group) => group.skills);
+
+  expect(entries.find((skill) => skill.id === first)).toMatchObject({
+    projectCount: 1,
+    projects: ['only-one'],
+  });
+  expect(
+    entries.filter((skill) => skill.id !== first).every((skill) => skill.projectCount === 0),
+  ).toBe(true);
 });
