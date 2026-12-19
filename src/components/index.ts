@@ -5,6 +5,8 @@ export * from './language-select';
 export * from './theme-select';
 export * from './download-link';
 export * from './callout';
+export * from './button';
+export * from './text-link';
 export * from './container';
 export * from './kicker';
 export * from './section-heading';
