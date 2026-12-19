@@ -1,6 +1,7 @@
-import { createEffect, createSignal, onCleanup } from 'solid-js';
+import { createEffect, createSignal, flush, onCleanup } from 'solid-js';
 import { DEFAULT_THEME_CONFIG } from './theme.config';
 import { isTheme, THEME_LIST } from './theme.registry';
+import { revealTransition } from './theme.reveal';
 import type {
   ResolvedThemeConfig,
   ThemeConfig,
@@ -48,10 +49,13 @@ export function createTheme(props: ThemeConfig): ThemeContextValue {
       return theme();
     },
     themes: THEME_LIST,
-    setTheme(next) {
+    setTheme(next, origin) {
       if (!isTheme(next)) return;
-      setActiveTheme(next);
       for (const strategy of config.strategies) strategy.save?.(next);
+      revealTransition(() => {
+        setActiveTheme(next);
+        flush();
+      }, origin);
     },
   };
 }

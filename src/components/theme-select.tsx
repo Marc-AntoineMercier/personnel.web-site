@@ -10,7 +10,12 @@ export function ThemeSelect() {
 
   const onChange = () => (event: Event & { currentTarget: HTMLSelectElement }) => {
     const next = event.currentTarget.value;
-    if (isTheme(next)) theme.setTheme(next);
+    if (!isTheme(next)) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    theme.setTheme(next, {
+      x: box.left + box.width / 2,
+      y: box.top + box.height / 2,
+    });
   };
 
   return (

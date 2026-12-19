@@ -51,6 +51,50 @@
   }
 }
 
+@property --vt-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-reveal {
+  from {
+    --vt-r: 0px;
+    opacity: 0.4;
+  }
+  to {
+    --vt-r: 190vmax;
+    opacity: 1;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--vt-x, 50%) var(--vt-y, 50%),
+    #000 calc(var(--vt-r) - 35vmax),
+    transparent var(--vt-r)
+  );
+  animation: theme-reveal 1.1s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+::view-transition-group(cursor) {
+  animation: none;
+}
+
+::view-transition-old(cursor) {
+  display: none;
+}
+
+::view-transition-new(cursor) {
+  animation: none;
+}
+
 html[data-custom-cursor],
 html[data-custom-cursor] * {
   cursor: none !important;

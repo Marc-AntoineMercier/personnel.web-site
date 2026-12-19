@@ -1,6 +1,6 @@
 import { fireEvent, render } from '@solidjs/testing-library';
 import { flush } from 'solid-js';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
   THEME_LIST,
@@ -51,6 +51,8 @@ beforeEach(() => {
 afterEach(() => {
   restoreMatchMedia();
   document.documentElement.removeAttribute('data-theme');
+  Reflect.deleteProperty(document, 'startViewTransition');
+  document.documentElement.removeAttribute('style');
 });
 
 describe('ThemeProvider', () => {
@@ -106,6 +108,45 @@ describe('ThemeProvider', () => {
 
     expect(ctx.theme).toBe('forest');
     expect(window.localStorage.getItem('theme')).toBe('forest');
+    expect(document.documentElement.dataset.theme).toBe('forest');
+  });
+
+  test('reveals the new theme from the given origin with a view transition', () => {
+    const startViewTransition = vi.fn((update: () => void) => {
+      update();
+    });
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: startViewTransition,
+    });
+    const { ctx } = setup();
+
+    ctx.setTheme('forest', { x: 40, y: 12 });
+
+    expect(startViewTransition).toHaveBeenCalledOnce();
+    expect(document.documentElement.style.getPropertyValue('--vt-x')).toBe(
+      '40px',
+    );
+    expect(document.documentElement.style.getPropertyValue('--vt-y')).toBe(
+      '12px',
+    );
+    expect(document.documentElement.dataset.theme).toBe('forest');
+    expect(window.localStorage.getItem('theme')).toBe('forest');
+  });
+
+  test('skips the view transition when motion is reduced', () => {
+    const startViewTransition = vi.fn();
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: startViewTransition,
+    });
+    mockMatchMedia({ reduced: true });
+    const { ctx } = setup();
+
+    ctx.setTheme('forest', { x: 1, y: 1 });
+    flush();
+
+    expect(startViewTransition).not.toHaveBeenCalled();
     expect(document.documentElement.dataset.theme).toBe('forest');
   });
 
