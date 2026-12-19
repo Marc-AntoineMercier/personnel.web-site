@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
   getProject,
@@ -14,6 +14,15 @@ import {
   type ProjectRegistry,
   type ProjectSource,
 } from '@/services';
+
+import {
+  DRAFT_CATEGORY,
+  DRAFT_PROJECT,
+  PUBLISHED_CATEGORY,
+  PUBLISHED_PROJECT,
+  mockProjectContent,
+  unmockProjectContent,
+} from '../helpers/project-fixtures';
 
 const registry: ProjectRegistry = { skills: ['ts', 'react'], categories: ['web', 'iot'] };
 const both = (text: string) => ({ fr: text, en: text });
@@ -58,14 +67,20 @@ describe('parseProject', () => {
 
   test.each([
     [undefined, /default export/],
+    [null, /default export/],
+    [[], /Invalid project in a\.project\.tsx/],
     [{ ...valid, title: { fr: 'T' } }, /"title".*en/],
     [{ ...valid, summary: { fr: '', en: 'S' } }, /"summary".*fr/],
     [{ ...valid, category: 'nope' }, /"category"/],
     [{ ...valid, skills: ['nope'] }, /unknown skill "nope"/],
     [{ ...valid, skills: 'ts' }, /"skills"/],
+    [{ ...valid, links: 'x' }, /a\.project\.tsx: "links" must be a list/],
+    [{ ...valid, links: [null] }, /a\.project\.tsx: "links\[0\]"/],
     [{ ...valid, links: [{ label: both('x'), href: 'ftp://x' }] }, /"links\[0\]\.href"/],
     [{ ...valid, links: [{ label: { fr: 'x' }, href: 'https://x.dev' }] }, /"links\[0\]\.label"/],
     [{ ...valid, links: [{ label: { fr: 'x', en: '' }, href: 'https://x.dev' }] }, /"links\[0\]\.label".*en/],
+    [{ ...valid, period: undefined }, /a\.project\.tsx: "period\.from"/],
+    [{ ...valid, period: '2026-01' }, /a\.project\.tsx: "period\.from"/],
     [{ ...valid, period: { from: '2026-13' } }, /"period\.from"/],
     [{ ...valid, period: { from: '2026-05', to: '2026-04' } }, /"period\.to"/],
     [{ ...valid, role: { fr: 'x' } }, /"role"/],
@@ -73,6 +88,8 @@ describe('parseProject', () => {
     [{ ...valid, featured: 'yes' }, /"featured"/],
     [{ ...valid, draft: 1 }, /"draft"/],
     [{ ...valid, Details: { fr: () => null } }, /"Details"/],
+    [{ ...valid, Details: 'x' }, /a\.project\.tsx: "Details"/],
+    [{ ...valid, Details: null }, /a\.project\.tsx: "Details"/],
   ])('rejects case %#', (raw, message) => {
     expect(() => parseProject('a.project.tsx', raw, registry)).toThrow(message);
   });
@@ -190,6 +207,17 @@ describe('selectProjects', () => {
     expect(selectProjects([broken], 'en')[0]?.title).toBe('Seul');
   });
 
+  test('leaves the role and the details absent when the source has none', () => {
+    const [bare] = selectProjects([source({ slug: 'bare' })], 'fr');
+    const [full] = selectProjects(
+      [source({ slug: 'full', role: both('Solo'), Details: { fr: () => null, en: () => null } })],
+      'fr',
+    );
+
+    expect(['role' in bare, 'Details' in bare]).toEqual([false, false]);
+    expect(['role' in full, 'Details' in full]).toEqual([true, true]);
+  });
+
   test('returns nothing for no sources', () => {
     expect(selectProjects([], 'fr')).toEqual([]);
   });
@@ -217,5 +245,51 @@ describe('project facade', () => {
   test('exposes the visible sources the selectors read from', () => {
     const slugs = getVisibleProjectSources().map((s) => s.slug);
     expect(getProjects('fr').map((p) => p.slug).sort()).toEqual([...slugs].sort());
+  });
+});
+
+describe('project facade over fixture sources', () => {
+  const loadFacade = async () => {
+    vi.resetModules();
+    mockProjectContent([DRAFT_PROJECT, PUBLISHED_PROJECT]);
+    return import('@/services/projects/project');
+  };
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    unmockProjectContent();
+    vi.resetModules();
+  });
+
+  test('in production, only the published project is exposed', async () => {
+    vi.stubEnv('DEV', false);
+    const facade = await loadFacade();
+    const categories = facade.getProjectCategories('fr').map((category) => category.id);
+
+    expect(facade.getProjects('fr').map((project) => project.slug)).toEqual([
+      PUBLISHED_PROJECT.slug,
+    ]);
+    expect(facade.getProject(DRAFT_PROJECT.slug, 'fr')).toBeUndefined();
+    expect(facade.getProject(PUBLISHED_PROJECT.slug, 'fr')).toBeDefined();
+    expect(categories).toContain(PUBLISHED_CATEGORY);
+    expect(categories).not.toContain(DRAFT_CATEGORY);
+    expect(facade.getVisibleProjectSources().map((source) => source.slug)).toEqual([
+      PUBLISHED_PROJECT.slug,
+    ]);
+  });
+
+  test('in development, the draft project is exposed too', async () => {
+    vi.stubEnv('DEV', true);
+    const facade = await loadFacade();
+    const categories = facade.getProjectCategories('fr').map((category) => category.id);
+
+    expect(facade.getProjects('fr').map((project) => project.slug).sort()).toEqual(
+      [DRAFT_PROJECT.slug, PUBLISHED_PROJECT.slug].sort(),
+    );
+    expect(facade.getProject(DRAFT_PROJECT.slug, 'fr')).toBeDefined();
+    expect(categories).toContain(DRAFT_CATEGORY);
+    expect(facade.getVisibleProjectSources().map((source) => source.slug).sort()).toEqual(
+      [DRAFT_PROJECT.slug, PUBLISHED_PROJECT.slug].sort(),
+    );
   });
 });

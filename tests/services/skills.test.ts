@@ -3,6 +3,15 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { SKILLS } from '@/content/skills';
 import { getSkillGroups, selectSkillGroups } from '@/services';
 
+import {
+  DRAFT_PROJECT,
+  DRAFT_SKILL,
+  PUBLISHED_PROJECT,
+  PUBLISHED_SKILL,
+  mockProjectContent,
+  unmockProjectContent,
+} from '../helpers/project-fixtures';
+
 const categories = {
   languages: { fr: 'Langages', en: 'Languages' },
   tools: { fr: 'Outils', en: 'Tools' },
@@ -30,6 +39,7 @@ const run = (locale = 'en') => selectSkillGroups({ skills, categories, projects,
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.doUnmock('@/services/projects/project');
+  unmockProjectContent();
   vi.resetModules();
 });
 
@@ -69,18 +79,19 @@ test('the facade returns groups whose counts match the visible projects', () => 
 
 test('the facade never counts a draft project in production', async () => {
   vi.stubEnv('DEV', false);
+  mockProjectContent([DRAFT_PROJECT, PUBLISHED_PROJECT]);
   const facade = await loadFacade();
-  const { readProjectSources } = await import('@/services/projects/project.content');
-  const draftSlugs = readProjectSources()
-    .filter((source) => source.draft)
-    .map((source) => source.slug);
-  const counted = facade
-    .getSkillGroups('fr')
-    .flatMap((group) => group.skills)
-    .flatMap((skill) => skill.projects);
+  const entries = facade.getSkillGroups('fr').flatMap((group) => group.skills);
 
-  expect(draftSlugs.length).toBeGreaterThan(0);
-  for (const slug of draftSlugs) expect(counted).not.toContain(slug);
+  expect(entries.find((skill) => skill.id === PUBLISHED_SKILL)).toMatchObject({
+    projectCount: 1,
+    projects: [PUBLISHED_PROJECT.slug],
+  });
+  expect(entries.find((skill) => skill.id === DRAFT_SKILL)).toMatchObject({
+    projectCount: 0,
+    projects: [],
+  });
+  expect(entries.flatMap((skill) => skill.projects)).not.toContain(DRAFT_PROJECT.slug);
 });
 
 test('the facade counts exactly the sources returned by the visible projects', async () => {

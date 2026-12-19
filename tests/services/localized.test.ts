@@ -29,6 +29,9 @@ test.each([
   ['es', false],
   [3, false],
   [undefined, false],
+  ['constructor', false],
+  ['toString', false],
+  ['__proto__', false],
 ])('isContentLocale(%j) is %s', (value, expected) =>
   expect(isContentLocale(value)).toBe(expected),
 );
@@ -40,6 +43,13 @@ test('localize returns the wanted locale', () => {
 test('localize falls back to the reference locale for an unknown locale', () => {
   expect(localize(label, 'es')).toBe('bonjour');
 });
+
+test.each(['constructor', 'toString', '__proto__'])(
+  'localize does not read the inherited member %s',
+  (locale) => {
+    expect(localize(label, locale)).toBe('bonjour');
+  },
+);
 
 test('localize uses an explicit fallback', () => {
   expect(localize(label, 'es', 'en')).toBe('hello');
@@ -56,6 +66,8 @@ test.each([
   [{ fr: 'a' }, ['en']],
   [{ fr: 'a', en: '' }, ['en']],
   [undefined, ['fr', 'en']],
+  [null, ['fr', 'en']],
+  [{ fr: 'a', en: null }, ['en']],
   ['text', ['fr', 'en']],
 ])('missingLocales(%j) is %j', (value, expected) => {
   expect(missingLocales(value)).toEqual(expected);

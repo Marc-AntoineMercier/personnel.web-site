@@ -27,10 +27,10 @@ function toProject(source: ProjectSource, locale: string): Project {
     })),
     period: source.period,
     ongoing: source.period.to === undefined,
-    role: source.role && localize(source.role, locale),
+    ...(source.role && { role: localize(source.role, locale) }),
     featured: source.featured ?? false,
     draft: source.draft ?? false,
-    Details: source.Details && localize(source.Details, locale),
+    ...(source.Details && { Details: localize(source.Details, locale) }),
   };
 }
 
