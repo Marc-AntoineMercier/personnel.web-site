@@ -31,6 +31,14 @@ describe('<ProjectCard />', () => {
     expect(link).toHaveAttribute('data-cursor', 'frame');
   });
 
+  test('shows the logo of a skill that has one', () => {
+    const { getByRole } = renderApp(() => <ProjectCard project={PROJECT} />);
+    const logo = getByRole('link', { name: /Alpha/ }).querySelector('img');
+
+    expect(skill.icon).toBeDefined();
+    expect(logo).toHaveAttribute('src', skill.icon);
+  });
+
   test('shows the summary, the category and the skills', () => {
     const { getByRole } = renderApp(() => <ProjectCard project={PROJECT} />);
     const link = getByRole('link', { name: /Alpha/ });

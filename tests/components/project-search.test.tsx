@@ -457,10 +457,10 @@ describe('<ProjectSearch /> the filters panel', () => {
     const { input, getByRole } = renderSearch();
 
     click(getByRole('button', { name: 'Filtres' }));
-    click(getByRole('button', { name: /^Pratiqué/ }));
+    click(getByRole('button', { name: /^Maîtrisé/ }));
     click(getByRole('button', { name: /^À la une/ }));
 
-    expect(input).toHaveValue('level:practiced is:featured');
+    expect(input).toHaveValue('level:core is:featured');
     expect(getByRole('status')).toHaveTextContent('1 projet');
   });
 });

@@ -3,8 +3,10 @@ import { skillCategoryKey } from '@/services/texts';
 
 import {
   SKILL_LEVELS,
+  type HighlightedSkill,
   type SkillEntry,
   type SkillGroup,
+  type SkillHighlights,
   type SkillRecord,
 } from './skill.types';
 
@@ -45,6 +47,7 @@ function toSkillEntry(
     id,
     name: skill.name,
     level: skill.level,
+    ...(skill.icon && { icon: skill.icon }),
     projectCount: slugs.length,
     projects: slugs,
   };
@@ -56,6 +59,25 @@ function bySkillRelevance(a: SkillEntry, b: SkillEntry) {
     b.projectCount - a.projectCount ||
     a.name.localeCompare(b.name)
   );
+}
+
+function byUsage(a: SkillEntry, b: SkillEntry) {
+  return b.projectCount - a.projectCount || a.name.localeCompare(b.name);
+}
+
+export function selectSkillHighlights(
+  groups: readonly SkillGroup[],
+): SkillHighlights {
+  const entries: readonly HighlightedSkill[] = groups
+    .flatMap((group) =>
+      group.skills.map((skill) => ({ ...skill, category: group.label })),
+    )
+    .sort(byUsage);
+
+  return {
+    core: entries.filter((skill) => skill.level === 'core'),
+    learning: entries.filter((skill) => skill.level === 'learning'),
+  };
 }
 
 export function selectSkillGroups({
