@@ -5,6 +5,7 @@
   "blog": {
     "title": "Blog",
     "empty": "Aucun article pour le moment.",
+    "home": "← Accueil",
     "back": "← Tous les articles",
     "notFound": "Article introuvable",
     "error": "Impossible d'afficher cet article.",

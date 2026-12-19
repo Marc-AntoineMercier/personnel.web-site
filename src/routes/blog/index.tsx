@@ -12,7 +12,14 @@ export default function BlogIndex() {
   return (
     <main class="mx-auto max-w-3xl p-8">
       <Title>{i18n.t('blog.title')}</Title>
-      <h1 class="mb-8 text-3xl font-bold">{i18n.t('blog.title')}</h1>
+      <a
+        href={paths()}
+        ref={cursor({ behavior: 'underline' })}
+        class="text-sm text-muted"
+      >
+        {i18n.t('blog.home')}
+      </a>
+      <h1 class="mt-8 mb-8 text-3xl font-bold">{i18n.t('blog.title')}</h1>
       <Show
         when={posts().length > 0}
         fallback={<p class="text-muted">{i18n.t('blog.empty')}</p>}

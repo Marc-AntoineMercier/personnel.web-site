@@ -5,6 +5,7 @@
   "blog": {
     "title": "Blog",
     "empty": "No posts yet.",
+    "home": "← Home",
     "back": "← All posts",
     "notFound": "Post not found",
     "error": "This post could not be displayed.",
