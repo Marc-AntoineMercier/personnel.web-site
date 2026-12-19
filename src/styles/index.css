@@ -41,6 +41,11 @@
     color: var(--color-foreground);
   }
 
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-foreground);
+  }
+
   h1,
   h2,
   h3,
