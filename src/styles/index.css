@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+html[data-custom-cursor],
+html[data-custom-cursor] * {
+  cursor: none !important;
+}
+
+:root {
+  --cursor-color: #6366f1;
+}

@@ -1,14 +1,17 @@
 import { Router } from '@/router';
-import { RouterLoading } from '@/components';
-import { I18nProvider, ToastProvider } from '@/contexts';
+import { Cursor, RouterLoading } from '@/components';
+import { CursorProvider, I18nProvider, ToastProvider } from '@/contexts';
 import '@/styles/index.css';
 
 export default function App() {
   return (
     <I18nProvider>
-      <ToastProvider>
-        <Router>{RouterLoading}</Router>
-      </ToastProvider>
+      <CursorProvider>
+        <ToastProvider>
+          <Cursor />
+          <Router>{RouterLoading}</Router>
+        </ToastProvider>
+      </CursorProvider>
     </I18nProvider>
   );
 }
