@@ -15,7 +15,12 @@
   },
   "footer": {
     "copyright": "© {{ year }} {{ name }}",
-    "elsewhere": "Elsewhere"
+    "browse": "Browse",
+    "contact": "Reach me",
+    "site": "This site",
+    "built": "Built with Solid, Tailwind CSS and Vite. Set in Fraunces and Inter.",
+    "source": "Source code",
+    "top": "Back to top"
   },
   "blog": {
     "title": "Blog",
