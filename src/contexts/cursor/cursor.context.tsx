@@ -1,6 +1,7 @@
 import { createContext, useContext, type ParentProps } from 'solid-js';
 import { createCursor } from './cursor';
 import type { CursorConfig, CursorContextValue } from './cursor.types';
+import { Cursor } from '@/components';
 
 export const CursorContext = createContext<CursorContextValue>();
 
@@ -14,6 +15,9 @@ export function useCursor(): CursorContextValue {
 
 export function CursorProvider(props: ParentProps<CursorConfig>) {
   return (
-    <CursorContext value={createCursor(props)}>{props.children}</CursorContext>
+    <CursorContext value={createCursor(props)}>
+      {props.children}
+      <Cursor />
+    </CursorContext>
   );
 }
