@@ -1,5 +1,5 @@
 import { within } from '@solidjs/testing-library';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 import type { ProjectSource } from '@/services/projects/project.types';
 
@@ -9,6 +9,7 @@ import {
   mockProjectContent,
   unmockProjectContent,
 } from '../helpers/project-fixtures';
+import { WARM_UP_TIMEOUT, warmUp } from '../helpers/warm-up';
 
 vi.setConfig({ testTimeout: 15_000 });
 
@@ -86,6 +87,11 @@ async function load({
     },
   };
 }
+
+beforeAll(
+  () => warmUp(() => import('@/components'), () => import('../helpers/render-app')),
+  WARM_UP_TIMEOUT,
+);
 
 afterEach(() => {
   document.body.replaceChildren();

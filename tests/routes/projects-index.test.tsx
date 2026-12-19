@@ -1,6 +1,6 @@
 import { fireEvent } from '@solidjs/testing-library';
 import { flush } from 'solid-js';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import type { ProjectSource } from '@/services/projects/project.types';
 
@@ -13,6 +13,7 @@ import {
   unmockProjectContent,
   type FixtureTexts,
 } from '../helpers/project-fixtures';
+import { WARM_UP_TIMEOUT, warmUp } from '../helpers/warm-up';
 
 const search = vi.hoisted(() => ({
   params: {} as Record<string, string | string[] | undefined>,
@@ -53,6 +54,11 @@ async function setup(sources: readonly ProjectSource[], locale = 'fr') {
 
   return renderApp(() => <Projects />, locale);
 }
+
+beforeAll(
+  () => warmUp(() => import('../helpers/render-app'), () => import('@/routes/projects/index')),
+  WARM_UP_TIMEOUT,
+);
 
 beforeEach(() => {
   vi.resetModules();
