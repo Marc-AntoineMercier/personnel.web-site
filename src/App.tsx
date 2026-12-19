@@ -20,5 +20,6 @@ export default function App() {
         </CursorProvider>
       </I18nProvider>
     </ThemeProvider>
+
   );
 }
