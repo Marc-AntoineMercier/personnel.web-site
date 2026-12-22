@@ -1,7 +1,7 @@
-import type { SkillCategoryId } from '@/content/categories';
+import type { SkillCategory, SkillCategoryId } from '@/content/categories';
 import type { SKILLS } from '@/content/skills';
 
-export type { SkillCategoryId };
+export type { SkillCategory, SkillCategoryId };
 
 export const SKILL_LEVELS = ['core', 'practiced', 'learning'] as const;
 
@@ -13,14 +13,25 @@ export type SkillIcon = string;
 
 export type SkillDefinition = {
   readonly name: string;
-  readonly category: SkillCategoryId;
+  readonly category: SkillCategory;
+  readonly level: SkillLevel;
+  readonly icon?: SkillIcon;
+};
+
+export type Skill = SkillDefinition & {
+  readonly id: string;
+};
+
+export type ProjectSkill = {
+  readonly id: string;
+  readonly name: string;
   readonly level: SkillLevel;
   readonly icon?: SkillIcon;
 };
 
 export type SkillRecord = {
   readonly name: string;
-  readonly category: string;
+  readonly category: { readonly id: string };
   readonly level: SkillLevel;
   readonly icon?: SkillIcon;
 };

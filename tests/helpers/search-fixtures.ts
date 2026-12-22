@@ -1,11 +1,29 @@
 import type { SearchContext } from '@/services/projects/project.search';
+import { SKILLS } from '@/content/skills';
 import type { Project } from '@/services/projects/project.types';
+import type { ProjectSkill, SkillLevel } from '@/services/skills';
 
-export function project(overrides: Partial<Project> & Pick<Project, 'slug' | 'title'>): Project {
+const KNOWN_SKILLS: Readonly<Record<string, { name: string; level: SkillLevel }>> = {
+  ...SKILLS,
+  solid: { name: 'Solid', level: 'practiced' },
+  ts: { name: 'TypeScript', level: 'core' },
+  tailwind: { name: 'Tailwind CSS', level: 'learning' },
+};
+
+export function skillOf(id: string): ProjectSkill {
+  const { name, level } = KNOWN_SKILLS[id] ?? { name: id, level: 'practiced' };
+
+  return { id, name, level };
+}
+
+type ProjectInput = Omit<Partial<Project>, 'skills'> &
+  Pick<Project, 'slug' | 'title'> & { readonly skills?: readonly string[] };
+
+export function project({ skills = [], ...overrides }: ProjectInput): Project {
   return {
     summary: '',
     category: 'web',
-    skills: [],
+    skills: skills.map(skillOf),
     links: [],
     period: { from: '2026-01', to: '2026-02' },
     ongoing: false,

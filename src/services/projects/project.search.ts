@@ -39,7 +39,7 @@ function haystack(project: Project, context: SearchContext): string {
       project.summary,
       project.role ?? '',
       context.categories[project.category] ?? project.category,
-      ...project.skills.map((skill) => context.skills[skill]?.name ?? skill),
+      ...project.skills.map((skill) => skill.name),
     ].join(' '),
   );
 }
@@ -74,23 +74,18 @@ const MATCHERS: Readonly<Record<string, Matcher>> = {
       normalizeText(context.categories[project.category] ?? '') === wanted
     );
   },
-  skill: (project, value, context) => {
+  skill: (project, value) => {
     const wanted = normalizeText(value);
 
-    return project.skills.some((id) => {
-      const name = context.skills[id]?.name ?? id;
-
-      return (
+    return project.skills.some(
+      ({ id, name }) =>
         normalizeText(id) === wanted ||
         normalizeText(name) === wanted ||
-        dashed(name) === wanted
-      );
-    });
+        dashed(name) === wanted,
+    );
   },
-  level: (project, value, context) =>
-    project.skills.some(
-      (id) => context.skills[id]?.level === normalizeText(value),
-    ),
+  level: (project, value) =>
+    project.skills.some(({ level }) => level === normalizeText(value)),
   is: (project, value) => {
     const wanted = normalizeText(value);
 

@@ -10,7 +10,6 @@ import {
   getProject,
   getProjectCategoryLabel,
 } from '@/services/projects';
-import { getSkillIcon, getSkillName } from '@/services/skills';
 
 export default function ProjectPage() {
   const i18n = useI18n();
@@ -68,11 +67,11 @@ export default function ProjectPage() {
                     {(skill) => (
                       <li>
                         <a
-                          href={paths.projects({ q: `skill:${skill}` })}
+                          href={paths.projects({ q: `skill:${skill.id}` })}
                           ref={cursor({ behavior: 'frame' })}
                           class="inline-flex rounded-full"
                         >
-                          <Chip icon={getSkillIcon(skill)}>{getSkillName(skill)}</Chip>
+                          <Chip icon={skill.icon}>{skill.name}</Chip>
                         </a>
                       </li>
                     )}

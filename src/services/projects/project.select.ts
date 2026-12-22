@@ -23,8 +23,13 @@ function toProject(source: ProjectSource, texts: Texts): Project {
     slug: source.slug,
     title: texts.text(projectKey(source.slug, 'title')),
     summary: texts.text(projectKey(source.slug, 'summary')),
-    category: source.category,
-    skills: source.skills,
+    category: source.category.id,
+    skills: source.skills.map(({ id, name, level, icon }) => ({
+      id,
+      name,
+      level,
+      ...(icon !== undefined && { icon }),
+    })),
     links: source.links.map((link) => ({
       label: texts.text(linkKey(link.kind)),
       href: link.href,
@@ -56,7 +61,7 @@ export function selectProjects(
     .filter(
       (project) =>
         (category === undefined || project.category === category) &&
-        (skill === undefined || project.skills.includes(skill)) &&
+        (skill === undefined || project.skills.some(({ id }) => id === skill)) &&
         (featured === undefined || project.featured === featured),
     )
     .sort(byRelevance);
@@ -74,7 +79,7 @@ export function selectProjectCategories(
     .map((id) => ({
       id,
       label: texts.text(projectCategoryKey(id)),
-      count: visible.filter((source) => source.category === id).length,
+      count: visible.filter((source) => source.category.id === id).length,
     }))
     .filter((category) => category.count > 0);
 }

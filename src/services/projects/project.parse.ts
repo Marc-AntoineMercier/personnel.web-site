@@ -17,6 +17,10 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null;
 }
 
+function describe(skill: unknown): string {
+  return isRecord(skill) && typeof skill.id === 'string' ? `"${skill.id}"` : String(skill);
+}
+
 function requireMonth(file: string, field: string, value: unknown): string {
   if (typeof value !== 'string' || !MONTH.test(value)) {
     fail(file, `"${field}" must be a month such as 2026-09`);
@@ -59,14 +63,18 @@ export function parseProject(
 
   const { category, skills, links, period, featured, draft } = raw;
 
-  if (typeof category !== 'string' || !registry.categories.includes(category)) {
+  if (
+    !isRecord(category) ||
+    typeof category.id !== 'string' ||
+    !registry.categories.includes(category.id)
+  ) {
     fail(file, `"category" must be one of: ${registry.categories.join(', ')}`);
   }
 
-  if (!Array.isArray(skills)) fail(file, '"skills" must be a list of skill ids');
+  if (!Array.isArray(skills)) fail(file, '"skills" must be a list of skills');
   for (const skill of skills) {
-    if (typeof skill !== 'string' || !registry.skills.includes(skill)) {
-      fail(file, `"skills" contains unknown skill "${String(skill)}"`);
+    if (!isRecord(skill) || typeof skill.id !== 'string' || !registry.skills.includes(skill.id)) {
+      fail(file, `"skills" contains an unknown skill: ${describe(skill)}`);
     }
   }
 

@@ -110,7 +110,7 @@ describe('<ProjectPage />', () => {
 
     await findByRole('heading', { level: 1 });
 
-    const link = container.querySelector(`a[href*="skill%3A${PUBLISHED_SKILL}"], a[href*="skill:${PUBLISHED_SKILL}"]`);
+    const link = container.querySelector(`a[href*="skill%3A${PUBLISHED_SKILL.id}"], a[href*="skill:${PUBLISHED_SKILL.id}"]`);
 
     expect(link).not.toBeNull();
     expect(link?.getAttribute('href')).toMatch(/\/projects\?q=/);

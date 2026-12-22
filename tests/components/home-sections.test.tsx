@@ -22,20 +22,20 @@ type Options = {
 const TOOLS = {
   typescript: {
     name: 'TypeScript',
-    category: 'languages',
+    category: { id: 'languages' },
     level: 'core',
     icon: '/logos/typescript.svg',
   },
   solid: {
     name: 'Solid',
-    category: 'frontend',
+    category: { id: 'frontend' },
     level: 'core',
     icon: '/logos/solid.svg',
   },
-  vite: { name: 'Vite', category: 'tools', level: 'practiced' },
+  vite: { name: 'Vite', category: { id: 'tools' }, level: 'practiced' },
   rust: {
     name: 'Rust',
-    category: 'languages',
+    category: { id: 'languages' },
     level: 'learning',
     icon: '/logos/rust.svg',
   },
@@ -176,11 +176,17 @@ describe('<SkillsOverview />', () => {
     }
   });
 
-  test('does not link a skill that no project uses', async () => {
+  test('still lets the toolbox chip of a skill that no project uses be followed, and says there is no project', async () => {
     const { render } = await load({ sources: [], skills: TOOLS });
-    const { queryAllByRole } = render('SkillsOverview');
+    const { getAllByRole } = render('SkillsOverview');
+    const links = getAllByRole('link');
 
-    expect(queryAllByRole('link')).toHaveLength(0);
+    expect(links.length).toBeGreaterThan(0);
+
+    for (const link of links) {
+      expect(link.getAttribute('href')).toMatch(/\/projects\?q=skill(:|%3A)/);
+      expect(link).toHaveAttribute('title', "Aucun projet pour l'instant");
+    }
   });
 
   test('shows the core skills as tiles with their category and their project count', async () => {

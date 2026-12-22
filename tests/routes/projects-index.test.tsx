@@ -2,6 +2,7 @@ import { fireEvent } from '@solidjs/testing-library';
 import { flush } from 'solid-js';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import type { ProjectCategory } from '@/content/categories';
 import type { ProjectSource } from '@/services/projects/project.types';
 
 import {
@@ -30,7 +31,7 @@ const texts: Record<string, FixtureTexts> = {};
 function source(
   slug: string,
   title: string,
-  category: string = PUBLISHED_CATEGORY,
+  category: ProjectCategory = PUBLISHED_CATEGORY,
 ): ProjectSource {
   texts[slug] = sameTexts({ title, summary: `Résumé de ${title}` });
 
@@ -118,11 +119,11 @@ describe('<Projects /> search', () => {
   });
 
   test('starts from the q parameter of the address', async () => {
-    search.params = { q: `category:${DRAFT_CATEGORY}` };
+    search.params = { q: `category:${DRAFT_CATEGORY.id}` };
 
     const { getByRole, queryByRole } = await setup(projects);
 
-    expect(getByRole('combobox')).toHaveValue(`category:${DRAFT_CATEGORY}`);
+    expect(getByRole('combobox')).toHaveValue(`category:${DRAFT_CATEGORY.id}`);
     expect(getByRole('link', { name: /Beta/ })).toBeInTheDocument();
     expect(queryByRole('link', { name: /Alpha/ })).toBeNull();
   });

@@ -4,7 +4,6 @@ import { SKILLS } from '@/content/skills';
 import { LOCALES } from '@/contexts/i18n/i18n.locales';
 import {
   getSkillGroups,
-  getSkillIcon,
   selectSkillGroups,
   selectSkillHighlights,
 } from '@/services';
@@ -26,17 +25,18 @@ const texts = fakeTexts({
   'content.skillCategories.empty': 'Empty',
 });
 const skills = {
-  ts: { name: 'TypeScript', category: 'languages', level: 'core' },
-  js: { name: 'JavaScript', category: 'languages', level: 'practiced' },
-  go: { name: 'Go', category: 'languages', level: 'practiced' },
-  rust: { name: 'Rust', category: 'languages', level: 'learning' },
-  vite: { name: 'Vite', category: 'tools', level: 'practiced' },
-  ghost: { name: 'Ghost', category: 'nowhere', level: 'core' },
+  ts: { name: 'TypeScript', category: { id: 'languages' }, level: 'core' },
+  js: { name: 'JavaScript', category: { id: 'languages' }, level: 'practiced' },
+  go: { name: 'Go', category: { id: 'languages' }, level: 'practiced' },
+  rust: { name: 'Rust', category: { id: 'languages' }, level: 'learning' },
+  vite: { name: 'Vite', category: { id: 'tools' }, level: 'practiced' },
+  ghost: { name: 'Ghost', category: { id: 'nowhere' }, level: 'core' },
 } as const;
+const using = (...ids: string[]) => ids.map((id) => ({ id }));
 const projects = [
-  { slug: 'b', skills: ['ts', 'vite', 'go'] },
-  { slug: 'a', skills: ['ts', 'ts', 'go'] },
-  { slug: 'c', skills: ['js', 'unknown'] },
+  { slug: 'b', skills: using('ts', 'vite', 'go') },
+  { slug: 'a', skills: using('ts', 'ts', 'go') },
+  { slug: 'c', skills: using('js', 'unknown') },
 ];
 const loadFacade = async () => {
   vi.resetModules();
@@ -107,9 +107,9 @@ test('the highlights put the most used skill first across the categories, then t
   const groups = selectSkillGroups({
     skills: {
       ...skills,
-      vite: { name: 'Vite', category: 'tools', level: 'core' },
-      zeta: { name: 'Zeta', category: 'tools', level: 'core' },
-      alpha: { name: 'Alpha', category: 'tools', level: 'core' },
+      vite: { name: 'Vite', category: { id: 'tools' }, level: 'core' },
+      zeta: { name: 'Zeta', category: { id: 'tools' }, level: 'core' },
+      alpha: { name: 'Alpha', category: { id: 'tools' }, level: 'core' },
     },
     categories,
     projects,
@@ -135,11 +135,6 @@ test('the highlights are empty when no skill is core or learning', () => {
   expect(selectSkillHighlights(groups)).toEqual({ core: [], learning: [] });
 });
 
-test('the facade gives the icon of a skill, and nothing for an unknown id', () => {
-  expect(getSkillIcon('typescript')).toEqual(SKILLS.typescript.icon);
-  expect(getSkillIcon('typescript')).toBeTruthy();
-  expect(getSkillIcon('nope')).toBeUndefined();
-});
 
 test('the facade returns groups whose counts match the visible projects', () => {
   const total = getSkillGroups('fr').flatMap((group) => group.skills);
@@ -158,11 +153,11 @@ test('the facade never counts a draft project in production', async () => {
   const facade = await loadFacade();
   const entries = facade.getSkillGroups('fr').flatMap((group) => group.skills);
 
-  expect(entries.find((skill) => skill.id === PUBLISHED_SKILL)).toMatchObject({
+  expect(entries.find((skill) => skill.id === PUBLISHED_SKILL.id)).toMatchObject({
     projectCount: 1,
     projects: [PUBLISHED_PROJECT.slug],
   });
-  expect(entries.find((skill) => skill.id === DRAFT_SKILL)).toMatchObject({
+  expect(entries.find((skill) => skill.id === DRAFT_SKILL.id)).toMatchObject({
     projectCount: 0,
     projects: [],
   });
@@ -172,7 +167,7 @@ test('the facade never counts a draft project in production', async () => {
 test('the facade counts exactly the sources returned by the visible projects', async () => {
   const [first = ''] = Object.keys(SKILLS);
   vi.doMock('@/services/projects/project', () => ({
-    getVisibleProjectSources: () => [{ slug: 'only-one', skills: [first] }],
+    getVisibleProjectSources: () => [{ slug: 'only-one', skills: [{ id: first }] }],
   }));
   const facade = await loadFacade();
   const entries = facade.getSkillGroups('fr').flatMap((group) => group.skills);
@@ -184,4 +179,8 @@ test('the facade counts exactly the sources returned by the visible projects', a
   expect(
     entries.filter((skill) => skill.id !== first).every((skill) => skill.projectCount === 0),
   ).toBe(true);
+});
+
+test('every skill carries the id it is filed under', () => {
+  for (const [key, skill] of Object.entries(SKILLS)) expect(skill.id).toBe(key);
 });

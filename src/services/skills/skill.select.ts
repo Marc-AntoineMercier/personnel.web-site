@@ -15,7 +15,7 @@ type SkillGroupsInput = {
   readonly categories: readonly string[];
   readonly projects: readonly {
     readonly slug: string;
-    readonly skills: readonly string[];
+    readonly skills: readonly { readonly id: string }[];
   }[];
   readonly texts: Texts;
 };
@@ -26,10 +26,10 @@ function groupProjectsBySkill(
   const slugsBySkill = new Map<string, Set<string>>();
 
   for (const project of projects) {
-    for (const skill of project.skills) {
-      const slugs = slugsBySkill.get(skill) ?? new Set<string>();
+    for (const { id } of project.skills) {
+      const slugs = slugsBySkill.get(id) ?? new Set<string>();
       slugs.add(project.slug);
-      slugsBySkill.set(skill, slugs);
+      slugsBySkill.set(id, slugs);
     }
   }
 
@@ -93,7 +93,7 @@ export function selectSkillGroups({
       id,
       label: texts.text(skillCategoryKey(id)),
       skills: Object.entries(skills)
-        .filter(([, skill]) => skill.category === id)
+        .filter(([, skill]) => skill.category.id === id)
         .map(([skillId, skill]) => toSkillEntry(skillId, skill, slugsBySkill))
         .sort(bySkillRelevance),
     }))

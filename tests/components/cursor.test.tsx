@@ -14,6 +14,13 @@ function runFrames() {
   for (const callback of pending) callback(0);
 }
 
+function underPointer(element: Element | null) {
+  Object.defineProperty(document, 'elementFromPoint', {
+    configurable: true,
+    value: () => element,
+  });
+}
+
 function setup(config: CursorConfig = {}) {
   const view = render(() => (
     <CursorProvider smoothing={1} {...config}>
@@ -58,6 +65,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   restoreMatchMedia();
   document.documentElement.removeAttribute('data-custom-cursor');
+  Reflect.deleteProperty(document, 'elementFromPoint');
 });
 
 describe('<Cursor />', () => {
@@ -148,6 +156,92 @@ describe('<Cursor />', () => {
     runFrames();
 
     expect(shape()!.style.transform).toBe('translate3d(92px, 12px, 0px)');
+  });
+
+  test('keeps framing the element when it changes size under a still pointer', () => {
+    const { shape, place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+    runFrames();
+
+    place(link, 100, 50, 300, 60);
+    runFrames();
+
+    expect(shape()).toHaveStyle({ width: '316px', height: '76px' });
+  });
+
+  test('hands the frame to the element that scrolls under a still pointer', () => {
+    const { shape, place, getByText } = setup();
+    const link = getByText('frame');
+    const text = getByText('text');
+    place(link, 100, 50, 200, 40);
+    place(text, 100, 50, 120, 20);
+    fireEvent.pointerMove(window, { clientX: 150, clientY: 60 });
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+
+    underPointer(text);
+    fireEvent.scroll(window);
+    runFrames();
+    flush();
+    runFrames();
+
+    expect(shape()).toHaveStyle({ width: '120px', height: '4px' });
+  });
+
+  test('goes back to the dot when the element scrolls away from under the pointer', () => {
+    const { shape, place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerMove(window, { clientX: 150, clientY: 60 });
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+
+    underPointer(document.body);
+    fireEvent.scroll(window);
+    runFrames();
+    flush();
+    runFrames();
+
+    expect(shape()).toHaveStyle({ width: '14px', height: '14px' });
+  });
+
+  test('keeps its frame when nothing can be read under the pointer', () => {
+    const { shape, place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerMove(window, { clientX: 150, clientY: 60 });
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+
+    underPointer(null);
+    fireEvent.scroll(window);
+    runFrames();
+    flush();
+    runFrames();
+
+    expect(shape()).toHaveStyle({ width: '216px', height: '56px' });
+  });
+
+  test('stops measuring once the pointer leaves the element', () => {
+    const { place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+    fireEvent.pointerOver(document.body);
+    flush();
+    runFrames();
+    runFrames();
+
+    expect(frames).toHaveLength(0);
   });
 
   test('moves smoothly towards its goal instead of jumping', () => {

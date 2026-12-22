@@ -110,6 +110,7 @@
     "caption": "What I use most, what I'm learning, and everything else by category.",
     "legend": "Levels",
     "seeProjects": "See projects using {{ name }}",
+    "noProject": "No project yet",
     "core": {
       "title": "The core",
       "caption": "What I use most often."
@@ -167,9 +168,11 @@
       "web": "Web",
       "mobile": "Mobile",
       "api": "API",
+      "cloud": "Cloud",
       "desktop": "Desktop",
       "games": "Games",
-      "iot": "IoT"
+      "iot": "IoT",
+      "documents": "Documents"
     },
     "skillCategories": {
       "languages": "Languages",
@@ -184,26 +187,130 @@
       "hardware": "Hardware & IoT"
     },
     "projects": {
-      "exemple-web": {
-        "title": "Example: web application",
-        "summary": "Presentation text to write.",
-        "role": "Role to write",
+      "docuscan": {
+        "title": "Docuscan",
+        "summary": "Web application that reads invoices (PDF, DOCX, TXT, CSV), extracts the supplier, date, taxes and total, then lets you correct the fields, search, export and follow statistics.",
+        "role": "Sole developer: interface, API and infrastructure",
         "details": [
-          "Detailed description to write.",
-          "This text can contain several paragraphs."
+          "The interface is built with Nuxt 4, Nuxt UI and Tailwind CSS: upload with progress, a document table with bulk selection and deletion, file preview, editing of the extracted fields, duplicate detection and a monthly dashboard. Search is typed in a single field with GitHub-style criteria (status, format, supplier, total, date range).",
+          "The API is built with .NET 8, Entity Framework Core and PostgreSQL. One extractor per format reads the text, then separate rules (supplier, date, taxes, total) pull out the fields. Results export to CSV and migrations are versioned. Tests use xUnit for the API and Vitest for the interface.",
+          "Everything deploys with Docker Compose behind Caddy (automatic HTTPS), from images that GitHub Actions publishes to GHCR. The code lives in three private repositories: interface, API and infrastructure."
         ]
       },
-      "exemple-api": {
-        "title": "Example: API",
-        "summary": "Presentation text to write."
+      "site-personnel": {
+        "title": "This site",
+        "summary": "My bilingual static portfolio: projects with GitHub-style search, skills, a blog and a way to contact me.",
+        "details": [
+          "The site is written in TypeScript with Solid 2.0, Tailwind CSS and Vite. The content (projects, skills, profile) lives in data files and in the French and English dictionaries, with no hard-coded text in components.",
+          "Vitest checks the content, the translations and the design. GitHub Actions verifies every change, then publishes the site to GitHub Pages."
+        ]
       },
-      "exemple-mobile": {
-        "title": "Example: mobile application",
-        "summary": "Presentation text to write."
+      "creative-jam": {
+        "title": "Creative Jam",
+        "summary": "2D game made by a team of five during a game jam, with Godot 4.",
+        "details": [
+          "The game is made with Godot 4.7 and GDScript. The code is organised around a state machine for the character, a system for interacting with objects in the scene and a game clock that broadcasts its events."
+        ]
       },
-      "exemple-jeu": {
-        "title": "Example: game",
-        "summary": "Presentation text to write."
+      "infonuagique-aws": {
+        "title": "AWS infrastructure with Terraform",
+        "summary": "Final exam of the cloud computing course: a network and a web server described in Terraform on AWS.",
+        "details": [
+          "The Terraform code creates a VPC with public and private subnets spread across availability zones, a security group for HTTPS access, a key pair and an EC2 instance in a public subnet."
+        ]
+      },
+      "controle-raspberry-pi": {
+        "title": "Raspberry Pi control",
+        "summary": "Spring Boot application designed to control a Raspberry Pi with the Pi4J library.",
+        "details": [
+          "The project combines Spring Boot, Spring Data JPA and Spring Data REST with a MariaDB database, and adds Pi4J to control the Raspberry Pi."
+        ]
+      },
+      "films-series-api": {
+        "title": "Films and series API",
+        "summary": "REST API to manage films and series, documented with Swagger.",
+        "details": [
+          "Written in TypeScript with Express and Mongoose on MongoDB, the API splits its controllers, services, models and routes under a `v1` version. Its Swagger documentation is served with the application, seeders fill the database, and a Postman collection and Jest tests come with it."
+        ]
+      },
+      "api-pays-devises": {
+        "title": "Countries, cities and currencies API",
+        "summary": "NestJS API on countries, cities and exchange rates, fed by an Airflow ETL pipeline, built as a team.",
+        "details": [
+          "The API is written in TypeScript with NestJS and MongoDB. It manages countries, cities, currencies and their exchange rates, with JWT authentication, rate limiting, Helmet, Swagger documentation, Jest and Supertest tests and Autocannon load tests.",
+          "A separate repository holds the ETL pipeline: Apache Airflow DAGs in Python load data on countries, world cities, currencies and daily exchange rates, with PostgreSQL, Redis and Docker Compose."
+        ]
+      },
+      "mtn-logiciel": {
+        "title": "MTN Logiciel",
+        "summary": "Full stack application built as a team: Spring Boot API and React interface, started with Docker Compose.",
+        "details": [
+          "The backend is Java with Spring Boot and builds into a Docker image, with a Jenkinsfile for continuous integration. The interface is React with Vite, React Router, Axios and Bootstrap, and reads CSV files (PapaParse) and SQL databases in the browser (sql.js).",
+          "Each part has its own repository; a parent repository gathers them as submodules with a Docker Compose file."
+        ]
+      },
+      "trackyb": {
+        "title": "TrackyB",
+        "summary": "Full stack web application built by two people in a web project course, delivered with Docker.",
+        "details": [
+          "The interface is React with React Router, Axios, Material UI, Bootstrap, a sidebar (react-pro-sidebar) and i18next for translation. A parent repository gathers the interface and the server as submodules, and a deployment script installs the application with Docker Compose."
+        ]
+      },
+      "laboratoire-spring-boot": {
+        "title": "Spring Boot lab",
+        "summary": "Small projects to learn Spring Boot: Redis, GraphQL, JWT, AOP and a custom ID generator.",
+        "details": [
+          "Each repository isolates one technique: data with Redis and PostgreSQL, a GraphQL API with code generation, JWT authentication with Spring Security and MariaDB, aspect-oriented programming, and custom generated identifiers. The databases start with Docker Compose."
+        ]
+      },
+      "ionic-react": {
+        "title": "Ionic mobile application",
+        "summary": "Trial of a mobile application with Ionic, React and Capacitor, tested with Cypress and Vitest.",
+        "details": [
+          "The project uses Ionic React and Capacitor to target Android and iOS, with Capacitor plugins (keyboard, status bar, haptics) and Preact signals. Tests use Vitest, Testing Library and Cypress."
+        ]
+      },
+      "python-asynchrone-pi": {
+        "title": "Advanced Python and Raspberry Pi",
+        "summary": "Python exercises on sockets, threads and asyncio, with code for a Raspberry Pi.",
+        "details": [
+          "Two exercise repositories: sockets, threads and asyncio for the Internet of Things course, then an asyncio manager, encapsulation and code that drives a Raspberry Pi."
+        ]
+      },
+      "application-wpf": {
+        "title": "WPF desktop application",
+        "summary": "C# desktop application with WPF: sign in, catalogue, inventory and calendar.",
+        "details": [
+          "The WPF application has pages for sign-up, sign-in, catalogue, inventory, item and calendar, with ViewModels and a message service between windows."
+        ]
+      },
+      "repertoire-sites-fermes": {
+        "title": "Directory of closed websites",
+        "summary": "React application that presents a directory of closed websites, filterable by tags.",
+        "details": [
+          "The interface is React 19 with TypeScript, Material UI, React Router, React Hook Form and Zustand, built with Vite. The entries come from a JSON file, with search and cards. The site is published to GitHub Pages by GitHub Actions."
+        ]
+      },
+      "application-angular-spring": {
+        "title": "Angular and Spring Boot application",
+        "summary": "Web application skeleton with an Angular interface and a Spring Boot server, started with Docker Compose.",
+        "details": [
+          "The interface is Angular 19 with server-side rendering (Angular SSR and Express). The server is Java with Spring Boot and Maven, in a Docker image. A parent repository gathers both parts as submodules with a Docker Compose file."
+        ]
+      },
+      "sites-documentation": {
+        "title": "Documentation sites",
+        "summary": "Two documentation site templates, one with Docusaurus and one with MkDocs Material.",
+        "details": [
+          "The first template uses Docusaurus (TypeScript, MDX) with a blog and a sidebar, the second MkDocs with the Material theme, custom stylesheets and scripts. Each has a GitHub Actions workflow for continuous integration."
+        ]
+      },
+      "cv-latex": {
+        "title": "Résumé in LaTeX",
+        "summary": "My résumé written in LaTeX and compiled to PDF, split into reusable components.",
+        "details": [
+          "The document is assembled from separate files: header, education, experience, academic and personal projects, and skills. Fonts and styles are set separately, in an options folder."
+        ]
       }
     }
   }
