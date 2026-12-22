@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { SKILLS } from '@/content/skills';
 import { LOCALES } from '@/contexts/i18n/i18n.locales';
 import {
   checkProjectTexts,
@@ -34,7 +35,7 @@ const registry: ProjectRegistry = {
 };
 const valid = {
   category: 'web',
-  skills: ['ts'],
+  skills: [{ id: 'ts' }],
   links: [{ kind: 'source', href: 'https://github.com/x/y' }],
   period: { from: '2026-01' },
 };
@@ -71,7 +72,9 @@ describe('parseProject', () => {
     [null, /default export/],
     [[], /Invalid project in a\.project\.tsx/],
     [{ ...valid, category: 'nope' }, /"category"/],
-    [{ ...valid, skills: ['nope'] }, /unknown skill "nope"/],
+    [{ ...valid, skills: [{ id: 'nope' }] }, /unknown skill: "nope"/],
+    [{ ...valid, skills: ['ts'] }, /unknown skill: ts/],
+    [{ ...valid, skills: [null] }, /unknown skill: null/],
     [{ ...valid, skills: 'ts' }, /"skills"/],
     [{ ...valid, links: 'x' }, /a\.project\.tsx: "links" must be a list/],
     [{ ...valid, links: [null] }, /a\.project\.tsx: "links\[0\]"/],
@@ -233,13 +236,26 @@ describe('selectProjects', () => {
   const texts = fakeTexts();
   const sources = [
     source({ slug: 'old', period: { from: '2024-01', to: '2024-06' } }),
-    source({ slug: 'new', period: { from: '2026-06' }, skills: ['ts'], category: 'iot' }),
+    source({ slug: 'new', period: { from: '2026-06' }, skills: [SKILLS.typescript], category: 'iot' }),
     source({ slug: 'star', period: { from: '2023-01' }, featured: true }),
     source({ slug: 'wip', draft: true, period: { from: '2026-09' } }),
   ];
 
   test('orders featured first, then newest period, then slug', () => {
     expect(selectProjects(sources, texts).map((p) => p.slug)).toEqual(['star', 'new', 'old']);
+  });
+
+  test('hands over the skills as they are written, with their name, level and icon', () => {
+    const [project] = selectProjects([sources[1]!], texts);
+
+    expect(project?.skills).toEqual([
+      {
+        id: 'typescript',
+        name: SKILLS.typescript.name,
+        level: SKILLS.typescript.level,
+        icon: SKILLS.typescript.icon,
+      },
+    ]);
   });
 
   test('breaks a tie on the period with the slug', () => {
@@ -259,7 +275,7 @@ describe('selectProjects', () => {
 
   test('filters by category, skill and featured', () => {
     expect(selectProjects(sources, texts, { category: 'iot' }).map((p) => p.slug)).toEqual(['new']);
-    expect(selectProjects(sources, texts, { skill: 'ts' }).map((p) => p.slug)).toEqual(['new']);
+    expect(selectProjects(sources, texts, { skill: 'typescript' }).map((p) => p.slug)).toEqual(['new']);
     expect(selectProjects(sources, texts, { featured: true }).map((p) => p.slug)).toEqual(['star']);
     expect(selectProjects(sources, texts, { category: 'unknown' })).toEqual([]);
   });

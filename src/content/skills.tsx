@@ -1,4 +1,4 @@
-import { defineSkill } from '@/services/skills/skill.define';
+import { defineSkill, identifySkills } from '@/services/skills/skill.define';
 
 import airflow from './logos/airflow.svg';
 import angular from './logos/angular.svg';
@@ -51,7 +51,7 @@ import vite from './logos/vite.svg';
 import vitest from './logos/vitest.svg';
 import vue from './logos/vue.svg';
 
-export const SKILLS = {
+const DEFINITIONS = {
   typescript: defineSkill({
     name: 'TypeScript',
     category: 'languages',
@@ -353,3 +353,5 @@ export const SKILLS = {
     icon: raspberryPi,
   }),
 } as const;
+
+export const SKILLS = identifySkills(DEFINITIONS);
