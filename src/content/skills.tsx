@@ -1,11 +1,14 @@
 import { defineSkill } from '@/services/skills/skill.define';
 
+import angular from './logos/angular.svg';
 import csharp from './logos/csharp.svg';
 import docker from './logos/docker.svg';
 import dotnet from './logos/dotnet.svg';
 import githubActions from './logos/github-actions.svg';
 import godot from './logos/godot.svg';
 import java from './logos/java.svg';
+import mariadb from './logos/mariadb.svg';
+import mysql from './logos/mysql.svg';
 import nuxt from './logos/nuxt.svg';
 import postgresql from './logos/postgresql.svg';
 import solid from './logos/solid.svg';
@@ -29,6 +32,12 @@ export const SKILLS = {
     category: 'frontend',
     level: 'core',
     icon: solid,
+  }),
+  angular: defineSkill({
+    name: 'Angular',
+    category: 'frontend',
+    level: 'practiced',
+    icon: angular,
   }),
   tailwind: defineSkill({
     name: 'Tailwind CSS',
@@ -87,7 +96,7 @@ export const SKILLS = {
   'spring-boot': defineSkill({
     name: 'Spring Boot',
     category: 'backend',
-    level: 'practiced',
+    level: 'core',
     icon: springBoot,
   }),
   postgresql: defineSkill({
@@ -95,6 +104,18 @@ export const SKILLS = {
     category: 'databases',
     level: 'practiced',
     icon: postgresql,
+  }),
+  mysql: defineSkill({
+    name: 'MySQL',
+    category: 'databases',
+    level: 'practiced',
+    icon: mysql,
+  }),
+  mariadb: defineSkill({
+    name: 'MariaDB',
+    category: 'databases',
+    level: 'practiced',
+    icon: mariadb,
   }),
   docker: defineSkill({
     name: 'Docker',
