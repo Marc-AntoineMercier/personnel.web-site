@@ -1,11 +1,9 @@
 import { describe, expect, test } from 'vitest';
 
-import { SKILLS } from '@/content/skills';
 import {
   formatProjectDate,
   formatProjectPeriod,
   getProjectCategoryLabel,
-  getSkillName,
 } from '@/services';
 
 describe('formatProjectDate', () => {
@@ -47,17 +45,5 @@ describe('getProjectCategoryLabel', () => {
 
   test('falls back to the id for an unknown category', () => {
     expect(getProjectCategoryLabel('nope', 'fr')).toBe('nope');
-  });
-});
-
-describe('getSkillName', () => {
-  test('gives the display name of a known skill', () => {
-    const [id, skill] = Object.entries(SKILLS)[0]!;
-
-    expect(getSkillName(id)).toBe(skill.name);
-  });
-
-  test('falls back to the id for an unknown skill', () => {
-    expect(getSkillName('nope')).toBe('nope');
   });
 });

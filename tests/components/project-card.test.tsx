@@ -6,14 +6,14 @@ import type { Project } from '@/services/projects/project.types';
 
 import { renderApp } from '../helpers/render-app';
 
-const [skillId, skill] = Object.entries(SKILLS)[0]!;
+const skill = Object.values(SKILLS)[0]!;
 
 const PROJECT: Project = {
   slug: 'alpha',
   title: 'Alpha',
   summary: 'Le résumé de alpha.',
   category: 'web',
-  skills: [skillId],
+  skills: [skill],
   links: [],
   period: { from: '2026-01', to: '2026-03' },
   ongoing: false,

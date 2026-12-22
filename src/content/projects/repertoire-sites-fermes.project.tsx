@@ -1,15 +1,26 @@
+import { SKILLS } from '@/content/skills';
 import { defineProject } from '@/services/projects/project.define';
+
+const {
+  react,
+  typescript,
+  mui,
+  vite,
+  'github-actions': githubActions,
+  html,
+  css,
+} = SKILLS;
 
 export default defineProject({
   category: 'web',
   skills: [
-    'react',
-    'typescript',
-    'mui',
-    'vite',
-    'github-actions',
-    'html',
-    'css',
+    react,
+    typescript,
+    mui,
+    vite,
+    githubActions,
+    html,
+    css,
   ],
   links: [
     {

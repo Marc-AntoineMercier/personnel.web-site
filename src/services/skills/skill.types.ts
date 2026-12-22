@@ -18,6 +18,17 @@ export type SkillDefinition = {
   readonly icon?: SkillIcon;
 };
 
+export type Skill = SkillDefinition & {
+  readonly id: string;
+};
+
+export type ProjectSkill = {
+  readonly id: string;
+  readonly name: string;
+  readonly level: SkillLevel;
+  readonly icon?: SkillIcon;
+};
+
 export type SkillRecord = {
   readonly name: string;
   readonly category: string;
