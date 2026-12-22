@@ -183,6 +183,13 @@ describe('<SkillsOverview />', () => {
     expect(queryAllByRole('link')).toHaveLength(0);
   });
 
+  test('says why a skill that no project uses cannot be followed', async () => {
+    const { render } = await load({ sources: [], skills: TOOLS });
+    const { getAllByTitle } = render('SkillsOverview');
+
+    expect(getAllByTitle("Aucun projet pour l'instant").length).toBeGreaterThan(0);
+  });
+
   test('shows the core skills as tiles with their category and their project count', async () => {
     const { render } = await load({ sources: [project('a')], skills: TOOLS });
     const { getByRole } = render('SkillsOverview');

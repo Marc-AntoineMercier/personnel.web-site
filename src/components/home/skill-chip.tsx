@@ -12,15 +12,18 @@ export type SkillChipProps = {
 export function SkillChip(props: SkillChipProps) {
   const i18n = useI18n();
 
-  const chip = () => (
-    <Chip variant={props.skill.level} icon={props.skill.icon}>
+  const chip = (title?: string) => (
+    <Chip variant={props.skill.level} icon={props.skill.icon} title={title}>
       {props.skill.name}
       <span class="sr-only">, {i18n.t(`level.${props.skill.level}`)}</span>
     </Chip>
   );
 
   return (
-    <Show when={props.skill.projectCount > 0} fallback={chip()}>
+    <Show
+      when={props.skill.projectCount > 0}
+      fallback={chip(i18n.t('skills.noProject'))}
+    >
       <a
         href={paths.projects({ q: `skill:${props.skill.id}` })}
         title={i18n.t('skills.seeProjects', { name: props.skill.name })}

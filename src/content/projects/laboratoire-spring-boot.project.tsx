@@ -10,6 +10,7 @@ const {
   postgresql,
   mariadb,
   docker,
+  sql,
 } = SKILLS;
 
 export default defineProject({
@@ -23,6 +24,7 @@ export default defineProject({
     postgresql,
     mariadb,
     docker,
+    sql,
   ],
   links: [],
   period: { from: '2025-10', to: '2026-04' },

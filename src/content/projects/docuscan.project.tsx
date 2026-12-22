@@ -12,6 +12,7 @@ const {
   postgresql,
   docker,
   'github-actions': githubActions,
+  sql,
 } = SKILLS;
 
 export default defineProject({
@@ -27,6 +28,7 @@ export default defineProject({
     postgresql,
     docker,
     githubActions,
+    sql,
   ],
   links: [],
   period: { from: '2026-12' },

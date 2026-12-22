@@ -13,6 +13,7 @@ const {
   airflow,
   postgresql,
   redis,
+  sql,
 } = SKILLS;
 
 export default defineProject({
@@ -29,6 +30,7 @@ export default defineProject({
     airflow,
     postgresql,
     redis,
+    sql,
   ],
   links: [],
   period: { from: '2025-10', to: '2025-12' },
