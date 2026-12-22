@@ -110,6 +110,7 @@
     "caption": "Ce que j'utilise le plus, ce que j'apprends, et tout le reste par catégorie.",
     "legend": "Niveaux",
     "seeProjects": "Voir les projets avec {{ name }}",
+    "noProject": "Aucun projet pour l'instant",
     "core": {
       "title": "Le socle",
       "caption": "Ce que j'utilise le plus souvent."
@@ -170,7 +171,8 @@
       "cloud": "Infonuagique",
       "desktop": "Bureau",
       "games": "Jeux",
-      "iot": "IoT"
+      "iot": "IoT",
+      "documents": "Documents"
     },
     "skillCategories": {
       "languages": "Langages",
@@ -301,6 +303,13 @@
         "summary": "Deux modèles de sites de documentation, avec Docusaurus et avec MkDocs Material.",
         "details": [
           "Le premier modèle utilise Docusaurus (TypeScript, MDX) avec un blog et une barre latérale, le second MkDocs avec le thème Material, des feuilles de style et des scripts personnalisés. Chacun a un workflow GitHub Actions d'intégration continue."
+        ]
+      },
+      "cv-latex": {
+        "title": "Curriculum vitae en LaTeX",
+        "summary": "Mon CV écrit en LaTeX et compilé en PDF, découpé en composants réutilisables.",
+        "details": [
+          "Le document est assemblé à partir de fichiers séparés : en-tête, formation, expériences, projets scolaires et personnels, et connaissances. Les polices et les styles se règlent à part, dans un dossier d'options."
         ]
       }
     }

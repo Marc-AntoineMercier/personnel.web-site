@@ -14,6 +14,7 @@ const {
   airflow,
   postgresql,
   redis,
+  sql,
 } = SKILLS;
 
 const { api } = PROJECT_CATEGORIES;
@@ -32,6 +33,7 @@ export default defineProject({
     airflow,
     postgresql,
     redis,
+    sql,
   ],
   links: [],
   period: { from: '2025-10', to: '2025-12' },

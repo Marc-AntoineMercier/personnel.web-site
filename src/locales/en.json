@@ -110,6 +110,7 @@
     "caption": "What I use most, what I'm learning, and everything else by category.",
     "legend": "Levels",
     "seeProjects": "See projects using {{ name }}",
+    "noProject": "No project yet",
     "core": {
       "title": "The core",
       "caption": "What I use most often."
@@ -170,7 +171,8 @@
       "cloud": "Cloud",
       "desktop": "Desktop",
       "games": "Games",
-      "iot": "IoT"
+      "iot": "IoT",
+      "documents": "Documents"
     },
     "skillCategories": {
       "languages": "Languages",
@@ -301,6 +303,13 @@
         "summary": "Two documentation site templates, one with Docusaurus and one with MkDocs Material.",
         "details": [
           "The first template uses Docusaurus (TypeScript, MDX) with a blog and a sidebar, the second MkDocs with the Material theme, custom stylesheets and scripts. Each has a GitHub Actions workflow for continuous integration."
+        ]
+      },
+      "cv-latex": {
+        "title": "Résumé in LaTeX",
+        "summary": "My résumé written in LaTeX and compiled to PDF, split into reusable components.",
+        "details": [
+          "The document is assembled from separate files: header, education, experience, academic and personal projects, and skills. Fonts and styles are set separately, in an options folder."
         ]
       }
     }
