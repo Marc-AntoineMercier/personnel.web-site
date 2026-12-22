@@ -16,7 +16,7 @@ export function getSearchContext(locale: string): SearchContext {
       ]),
     ),
     categories: Object.fromEntries(
-      PROJECT_CATEGORIES.map((id) => [id, texts.text(projectCategoryKey(id))]),
+      Object.keys(PROJECT_CATEGORIES).map((id) => [id, texts.text(projectCategoryKey(id))]),
     ),
   };
 }

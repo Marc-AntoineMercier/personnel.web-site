@@ -37,7 +37,7 @@ export function getProjectCategories(
 ): readonly ProjectCategoryCount[] {
   return selectProjectCategories(
     SOURCES,
-    PROJECT_CATEGORIES,
+    Object.keys(PROJECT_CATEGORIES),
     textsFor(locale),
     INCLUDE_DRAFTS,
   );
@@ -48,7 +48,7 @@ export function getVisibleProjectSources(): readonly ProjectSource[] {
 }
 
 export function getProjectCategoryLabel(id: string, locale: string): string {
-  return PROJECT_CATEGORIES.some((category) => category === id)
+  return Object.hasOwn(PROJECT_CATEGORIES, id)
     ? textsFor(locale).text(projectCategoryKey(id))
     : id;
 }

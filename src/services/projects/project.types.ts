@@ -1,8 +1,8 @@
-import type { ProjectCategoryId } from '@/content/categories';
+import type { ProjectCategory, ProjectCategoryId } from '@/content/categories';
 import type { ProjectSkill, Skill } from '@/services/skills';
 import type { LinkKind } from '@/services/texts';
 
-export type { ProjectCategoryId };
+export type { ProjectCategory, ProjectCategoryId };
 
 export type ProjectPeriod = {
   readonly from: string;
@@ -10,7 +10,7 @@ export type ProjectPeriod = {
 };
 
 export type ProjectShape<
-  Category extends string = string,
+  Category extends { readonly id: string } = { readonly id: string },
   Item extends Skill = Skill,
   Kind extends string = string,
 > = {
@@ -25,7 +25,7 @@ export type ProjectShape<
   readonly draft?: boolean;
 };
 
-export type ProjectDefinition = ProjectShape<ProjectCategoryId, Skill, LinkKind>;
+export type ProjectDefinition = ProjectShape<ProjectCategory, Skill, LinkKind>;
 
 export type ProjectSource = ProjectShape & {
   readonly slug: string;

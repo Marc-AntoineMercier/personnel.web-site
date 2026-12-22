@@ -9,7 +9,7 @@ import type { SkillGroup } from './skill.types';
 export function getSkillGroups(locale: string): readonly SkillGroup[] {
   return selectSkillGroups({
     skills: SKILLS,
-    categories: SKILL_CATEGORIES,
+    categories: Object.keys(SKILL_CATEGORIES),
     projects: getVisibleProjectSources(),
     texts: textsFor(locale),
   });

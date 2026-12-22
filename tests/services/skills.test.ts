@@ -25,12 +25,12 @@ const texts = fakeTexts({
   'content.skillCategories.empty': 'Empty',
 });
 const skills = {
-  ts: { name: 'TypeScript', category: 'languages', level: 'core' },
-  js: { name: 'JavaScript', category: 'languages', level: 'practiced' },
-  go: { name: 'Go', category: 'languages', level: 'practiced' },
-  rust: { name: 'Rust', category: 'languages', level: 'learning' },
-  vite: { name: 'Vite', category: 'tools', level: 'practiced' },
-  ghost: { name: 'Ghost', category: 'nowhere', level: 'core' },
+  ts: { name: 'TypeScript', category: { id: 'languages' }, level: 'core' },
+  js: { name: 'JavaScript', category: { id: 'languages' }, level: 'practiced' },
+  go: { name: 'Go', category: { id: 'languages' }, level: 'practiced' },
+  rust: { name: 'Rust', category: { id: 'languages' }, level: 'learning' },
+  vite: { name: 'Vite', category: { id: 'tools' }, level: 'practiced' },
+  ghost: { name: 'Ghost', category: { id: 'nowhere' }, level: 'core' },
 } as const;
 const using = (...ids: string[]) => ids.map((id) => ({ id }));
 const projects = [
@@ -107,9 +107,9 @@ test('the highlights put the most used skill first across the categories, then t
   const groups = selectSkillGroups({
     skills: {
       ...skills,
-      vite: { name: 'Vite', category: 'tools', level: 'core' },
-      zeta: { name: 'Zeta', category: 'tools', level: 'core' },
-      alpha: { name: 'Alpha', category: 'tools', level: 'core' },
+      vite: { name: 'Vite', category: { id: 'tools' }, level: 'core' },
+      zeta: { name: 'Zeta', category: { id: 'tools' }, level: 'core' },
+      alpha: { name: 'Alpha', category: { id: 'tools' }, level: 'core' },
     },
     categories,
     projects,

@@ -23,7 +23,7 @@ function toProject(source: ProjectSource, texts: Texts): Project {
     slug: source.slug,
     title: texts.text(projectKey(source.slug, 'title')),
     summary: texts.text(projectKey(source.slug, 'summary')),
-    category: source.category,
+    category: source.category.id,
     skills: source.skills.map(({ id, name, level, icon }) => ({
       id,
       name,
@@ -79,7 +79,7 @@ export function selectProjectCategories(
     .map((id) => ({
       id,
       label: texts.text(projectCategoryKey(id)),
-      count: visible.filter((source) => source.category === id).length,
+      count: visible.filter((source) => source.category.id === id).length,
     }))
     .filter((category) => category.count > 0);
 }

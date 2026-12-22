@@ -19,7 +19,7 @@ const PROJECT_MODULES = import.meta.glob<ProjectModule>('/src/content/projects/*
 
 const PROJECT_REGISTRY: ProjectRegistry = {
   skills: Object.keys(SKILLS),
-  categories: PROJECT_CATEGORIES,
+  categories: Object.keys(PROJECT_CATEGORIES),
   linkKinds: LINK_KINDS,
 };
 

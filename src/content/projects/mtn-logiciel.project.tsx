@@ -1,3 +1,4 @@
+import { PROJECT_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
 import { defineProject } from '@/services/projects/project.define';
 
@@ -12,8 +13,10 @@ const {
   git,
 } = SKILLS;
 
+const { web } = PROJECT_CATEGORIES;
+
 export default defineProject({
-  category: 'web',
+  category: web,
   skills: [
     java,
     springBoot,

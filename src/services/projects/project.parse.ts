@@ -63,7 +63,11 @@ export function parseProject(
 
   const { category, skills, links, period, featured, draft } = raw;
 
-  if (typeof category !== 'string' || !registry.categories.includes(category)) {
+  if (
+    !isRecord(category) ||
+    typeof category.id !== 'string' ||
+    !registry.categories.includes(category.id)
+  ) {
     fail(file, `"category" must be one of: ${registry.categories.join(', ')}`);
   }
 

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
+import { PROJECT_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
 import { LOCALES } from '@/contexts/i18n/i18n.locales';
 import {
@@ -34,7 +35,7 @@ const registry: ProjectRegistry = {
   linkKinds: ['source', 'github'],
 };
 const valid = {
-  category: 'web',
+  category: { id: 'web' },
   skills: [{ id: 'ts' }],
   links: [{ kind: 'source', href: 'https://github.com/x/y' }],
   period: { from: '2026-01' },
@@ -71,7 +72,8 @@ describe('parseProject', () => {
     [undefined, /default export/],
     [null, /default export/],
     [[], /Invalid project in a\.project\.tsx/],
-    [{ ...valid, category: 'nope' }, /"category"/],
+    [{ ...valid, category: { id: 'nope' } }, /"category"/],
+    [{ ...valid, category: 'web' }, /"category"/],
     [{ ...valid, skills: [{ id: 'nope' }] }, /unknown skill: "nope"/],
     [{ ...valid, skills: ['ts'] }, /unknown skill: ts/],
     [{ ...valid, skills: [null] }, /unknown skill: null/],
@@ -218,7 +220,7 @@ describe('readProjectSources', () => {
 
 function source(overrides: Partial<ProjectSource> & Pick<ProjectSource, 'slug'>): ProjectSource {
   return {
-    category: 'web', skills: [], links: [], period: { from: '2026-01' }, ...overrides,
+    category: PROJECT_CATEGORIES.web, skills: [], links: [], period: { from: '2026-01' }, ...overrides,
   };
 }
 const categories = ['web', 'iot'];
@@ -236,7 +238,7 @@ describe('selectProjects', () => {
   const texts = fakeTexts();
   const sources = [
     source({ slug: 'old', period: { from: '2024-01', to: '2024-06' } }),
-    source({ slug: 'new', period: { from: '2026-06' }, skills: [SKILLS.typescript], category: 'iot' }),
+    source({ slug: 'new', period: { from: '2026-06' }, skills: [SKILLS.typescript], category: PROJECT_CATEGORIES.iot }),
     source({ slug: 'star', period: { from: '2023-01' }, featured: true }),
     source({ slug: 'wip', draft: true, period: { from: '2026-09' } }),
   ];
@@ -337,7 +339,7 @@ describe('selectProjects', () => {
 });
 
 describe('selectProjectCategories', () => {
-  const sources = [source({ slug: 'a' }), source({ slug: 'b' }), source({ slug: 'c', category: 'iot', draft: true })];
+  const sources = [source({ slug: 'a' }), source({ slug: 'b' }), source({ slug: 'c', category: PROJECT_CATEGORIES.iot, draft: true })];
   const texts = fakeTexts({
     'content.projectCategories.web': 'Web',
     'content.projectCategories.iot': 'IoT',
@@ -400,8 +402,8 @@ describe('project facade over fixture sources', () => {
     ]);
     expect(facade.getProject(DRAFT_PROJECT.slug, 'fr')).toBeUndefined();
     expect(facade.getProject(PUBLISHED_PROJECT.slug, 'fr')).toBeDefined();
-    expect(categories).toContain(PUBLISHED_CATEGORY);
-    expect(categories).not.toContain(DRAFT_CATEGORY);
+    expect(categories).toContain(PUBLISHED_CATEGORY.id);
+    expect(categories).not.toContain(DRAFT_CATEGORY.id);
     expect(facade.getVisibleProjectSources().map((source) => source.slug)).toEqual([
       PUBLISHED_PROJECT.slug,
     ]);
@@ -416,7 +418,7 @@ describe('project facade over fixture sources', () => {
       [DRAFT_PROJECT.slug, PUBLISHED_PROJECT.slug].sort(),
     );
     expect(facade.getProject(DRAFT_PROJECT.slug, 'fr')).toBeDefined();
-    expect(categories).toContain(DRAFT_CATEGORY);
+    expect(categories).toContain(DRAFT_CATEGORY.id);
     expect(facade.getVisibleProjectSources().map((source) => source.slug).sort()).toEqual(
       [DRAFT_PROJECT.slug, PUBLISHED_PROJECT.slug].sort(),
     );
