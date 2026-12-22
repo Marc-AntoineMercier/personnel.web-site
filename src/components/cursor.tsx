@@ -53,7 +53,7 @@ function CursorShape() {
     root.style.borderRadius = `${current.radius}px`;
     root.style.transform = `translate3d(${current.x - current.width / 2}px, ${current.y - current.height / 2}px, 0)`;
 
-    frame = isSettled(current, goal) ? 0 : requestAnimationFrame(tick);
+    frame = element === undefined && isSettled(current, goal) ? 0 : requestAnimationFrame(tick);
   };
 
   const schedule = () => {
