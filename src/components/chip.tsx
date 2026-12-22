@@ -9,7 +9,6 @@ export type ChipProps = ParentProps<{
   variant?: ChipVariant;
   icon?: SkillIcon;
   class?: string;
-  title?: string;
 }>;
 
 const BASE =
@@ -25,7 +24,6 @@ const VARIANT_CLASSES: Record<ChipVariant, string> = {
 export function Chip(props: ChipProps) {
   return (
     <span
-      title={props.title}
       class={[
         BASE,
         props.icon ? 'pl-2' : 'pl-3',
