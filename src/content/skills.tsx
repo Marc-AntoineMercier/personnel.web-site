@@ -85,7 +85,7 @@ export const SKILLS = {
   vitest: defineSkill({
     name: 'Vitest',
     category: 'testing',
-    level: 'practiced',
+    level: 'core',
     icon: vitest,
   }),
   'github-actions': defineSkill({
@@ -277,7 +277,7 @@ export const SKILLS = {
   swagger: defineSkill({
     name: 'Swagger',
     category: 'testing',
-    level: 'practiced',
+    level: 'core',
     icon: swagger,
   }),
   mongodb: defineSkill({
@@ -307,13 +307,13 @@ export const SKILLS = {
   git: defineSkill({
     name: 'Git',
     category: 'tools',
-    level: 'practiced',
+    level: 'core',
     icon: git,
   }),
   jest: defineSkill({
     name: 'Jest',
     category: 'testing',
-    level: 'practiced',
+    level: 'core',
     icon: jest,
   }),
   cypress: defineSkill({
