@@ -223,6 +223,71 @@
         "details": [
           "The project combines Spring Boot, Spring Data JPA and Spring Data REST with a MariaDB database, and adds Pi4J to control the Raspberry Pi."
         ]
+      },
+      "films-series-api": {
+        "title": "Films and series API",
+        "summary": "REST API to manage films and series, documented with Swagger.",
+        "details": [
+          "Written in TypeScript with Express and Mongoose on MongoDB, the API splits its controllers, services, models and routes under a `v1` version. Its Swagger documentation is served with the application, seeders fill the database, and a Postman collection and Jest tests come with it."
+        ]
+      },
+      "api-pays-devises": {
+        "title": "Countries, cities and currencies API",
+        "summary": "NestJS API on countries, cities and exchange rates, fed by an Airflow ETL pipeline, built as a team.",
+        "details": [
+          "The API is written in TypeScript with NestJS and MongoDB. It manages countries, cities, currencies and their exchange rates, with JWT authentication, rate limiting, Helmet, Swagger documentation, Jest and Supertest tests and Autocannon load tests.",
+          "A separate repository holds the ETL pipeline: Apache Airflow DAGs in Python load data on countries, world cities, currencies and daily exchange rates, with PostgreSQL, Redis and Docker Compose."
+        ]
+      },
+      "mtn-logiciel": {
+        "title": "MTN Logiciel",
+        "summary": "Full stack application built as a team: Spring Boot API and React interface, started with Docker Compose.",
+        "details": [
+          "The backend is Java with Spring Boot and builds into a Docker image, with a Jenkinsfile for continuous integration. The interface is React with Vite, React Router, Axios and Bootstrap, and reads CSV files (PapaParse) and SQL databases in the browser (sql.js).",
+          "Each part has its own repository; a parent repository gathers them as submodules with a Docker Compose file."
+        ]
+      },
+      "trackyb": {
+        "title": "TrackyB",
+        "summary": "Full stack web application built by two people in a web project course, delivered with Docker.",
+        "details": [
+          "The interface is React with React Router, Axios, Material UI, Bootstrap, a sidebar (react-pro-sidebar) and i18next for translation. A parent repository gathers the interface and the server as submodules, and a deployment script installs the application with Docker Compose."
+        ]
+      },
+      "laboratoire-spring-boot": {
+        "title": "Spring Boot lab",
+        "summary": "Small projects to learn Spring Boot: Redis, GraphQL, JWT, AOP and a custom ID generator.",
+        "details": [
+          "Each repository isolates one technique: data with Redis and PostgreSQL, a GraphQL API with code generation, JWT authentication with Spring Security and MariaDB, aspect-oriented programming, and custom generated identifiers. The databases start with Docker Compose."
+        ]
+      },
+      "ionic-react": {
+        "title": "Ionic mobile application",
+        "summary": "Trial of a mobile application with Ionic, React and Capacitor, tested with Cypress and Vitest.",
+        "details": [
+          "The project uses Ionic React and Capacitor to target Android and iOS, with Capacitor plugins (keyboard, status bar, haptics) and Preact signals. Tests use Vitest, Testing Library and Cypress."
+        ]
+      },
+      "python-asynchrone-pi": {
+        "title": "Advanced Python and Raspberry Pi",
+        "summary": "Python exercises on sockets, threads and asyncio, with code for a Raspberry Pi.",
+        "details": [
+          "Two exercise repositories: sockets, threads and asyncio for the Internet of Things course, then an asyncio manager, encapsulation and code that drives a Raspberry Pi."
+        ]
+      },
+      "application-wpf": {
+        "title": "WPF desktop application",
+        "summary": "C# desktop application with WPF: sign in, catalogue, inventory and calendar.",
+        "details": [
+          "The WPF application has pages for sign-up, sign-in, catalogue, inventory, item and calendar, with ViewModels and a message service between windows."
+        ]
+      },
+      "repertoire-sites-fermes": {
+        "title": "Directory of closed websites",
+        "summary": "React application that presents a directory of closed websites, filterable by tags.",
+        "details": [
+          "The interface is React 19 with TypeScript, Material UI, React Router, React Hook Form and Zustand, built with Vite. The entries come from a JSON file, with search and cards. The site is published to GitHub Pages by GitHub Actions."
+        ]
       }
     }
   }
