@@ -101,10 +101,8 @@ export function createCursor(props: CursorConfig): CursorContextValue {
     const observer = new MutationObserver(() => setHover(readHover(hovered)));
     onCleanup(() => observer.disconnect());
 
-    makeEventListener(document, 'pointerover', (event: PointerEvent) => {
-      if (!(event.target instanceof Element)) return;
-
-      const marked = event.target.closest(`[${CURSOR_ATTRIBUTE}]`);
+    const hoverOn = (target: Element) => {
+      const marked = target.closest(`[${CURSOR_ATTRIBUTE}]`);
       if (marked === hovered) return;
 
       hovered = marked;
@@ -116,12 +114,41 @@ export function createCursor(props: CursorConfig): CursorContextValue {
         });
       }
       setHover(readHover(marked));
+    };
+
+    let pointer: { readonly x: number; readonly y: number } | undefined;
+    let recheck = 0;
+    onCleanup(() => cancelAnimationFrame(recheck));
+
+    const hoverUnderPointer = () => {
+      recheck = 0;
+      if (!pointer || typeof document.elementFromPoint !== 'function') return;
+
+      const under = document.elementFromPoint(pointer.x, pointer.y);
+      if (under) hoverOn(under);
+    };
+
+    makeEventListener(document, 'pointerover', (event: PointerEvent) => {
+      if (event.target instanceof Element) hoverOn(event.target);
     });
 
-    makeEventListener(window, 'pointermove', () => setVisible(true));
-    makeEventListener(document.documentElement, 'pointerleave', () =>
-      setVisible(false),
+    makeEventListener(
+      window,
+      'scroll',
+      () => {
+        if (!recheck) recheck = requestAnimationFrame(hoverUnderPointer);
+      },
+      { capture: true, passive: true },
     );
+
+    makeEventListener(window, 'pointermove', (event: PointerEvent) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      setVisible(true);
+    });
+    makeEventListener(document.documentElement, 'pointerleave', () => {
+      pointer = undefined;
+      setVisible(false);
+    });
     makeEventListener(window, 'pointerdown', () => setPressed(true));
     makeEventListener(window, 'pointerup', () => setPressed(false));
     makeEventListener(window, 'pointercancel', () => setPressed(false));
