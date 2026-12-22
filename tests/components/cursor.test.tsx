@@ -150,6 +150,36 @@ describe('<Cursor />', () => {
     expect(shape()!.style.transform).toBe('translate3d(92px, 12px, 0px)');
   });
 
+  test('keeps framing the element when it changes size under a still pointer', () => {
+    const { shape, place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+    runFrames();
+
+    place(link, 100, 50, 300, 60);
+    runFrames();
+
+    expect(shape()).toHaveStyle({ width: '316px', height: '76px' });
+  });
+
+  test('stops measuring once the pointer leaves the element', () => {
+    const { place, getByText } = setup();
+    const link = getByText('frame');
+    place(link, 100, 50, 200, 40);
+    fireEvent.pointerOver(link);
+    flush();
+    runFrames();
+    fireEvent.pointerOver(document.body);
+    flush();
+    runFrames();
+    runFrames();
+
+    expect(frames).toHaveLength(0);
+  });
+
   test('moves smoothly towards its goal instead of jumping', () => {
     const { shape } = setup({ smoothing: 0.5 });
 
