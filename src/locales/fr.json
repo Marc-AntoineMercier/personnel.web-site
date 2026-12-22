@@ -288,6 +288,20 @@
         "details": [
           "L'interface est en React 19 avec TypeScript, Material UI, React Router, React Hook Form et Zustand, construite avec Vite. Les fiches viennent d'un fichier JSON, avec une recherche et des cartes. Le site est publié sur GitHub Pages par GitHub Actions."
         ]
+      },
+      "application-angular-spring": {
+        "title": "Application Angular et Spring Boot",
+        "summary": "Squelette d'application web avec une interface Angular et un serveur Spring Boot, lancés avec Docker Compose.",
+        "details": [
+          "L'interface est en Angular 19 avec rendu côté serveur (Angular SSR et Express). Le serveur est en Java avec Spring Boot et Maven, dans une image Docker. Un dépôt parent réunit les deux parties comme sous-modules avec un fichier Docker Compose."
+        ]
+      },
+      "sites-documentation": {
+        "title": "Sites de documentation",
+        "summary": "Deux modèles de sites de documentation, avec Docusaurus et avec MkDocs Material.",
+        "details": [
+          "Le premier modèle utilise Docusaurus (TypeScript, MDX) avec un blog et une barre latérale, le second MkDocs avec le thème Material, des feuilles de style et des scripts personnalisés. Chacun a un workflow GitHub Actions d'intégration continue."
+        ]
       }
     }
   }
