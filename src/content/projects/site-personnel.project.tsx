@@ -2,7 +2,15 @@ import { defineProject } from '@/services/projects/project.define';
 
 export default defineProject({
   category: 'web',
-  skills: ['typescript', 'solid', 'tailwind', 'vite'],
+  skills: [
+    'typescript',
+    'solid',
+    'tailwind',
+    'vite',
+    'vitest',
+    'github-actions',
+    'git',
+  ],
   links: [
     {
       kind: 'source',

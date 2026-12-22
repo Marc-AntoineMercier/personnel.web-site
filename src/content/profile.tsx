@@ -2,10 +2,10 @@ import { defineProfile } from '@/services/profile/profile.define';
 
 export const PROFILE = defineProfile({
   name: 'Marc-Antoine Mercier',
-  availability: { open: false },
+  availability: { open: true },
   careerStart: '2026',
   contact: {
-    email: 'contact@example.com',
+    email: 'marc.mercier.mam@gmail.com',
     channels: [
       {
         kind: 'github',
