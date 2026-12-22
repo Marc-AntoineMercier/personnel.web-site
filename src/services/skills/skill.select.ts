@@ -93,7 +93,7 @@ export function selectSkillGroups({
       id,
       label: texts.text(skillCategoryKey(id)),
       skills: Object.entries(skills)
-        .filter(([, skill]) => skill.category === id)
+        .filter(([, skill]) => skill.category.id === id)
         .map(([skillId, skill]) => toSkillEntry(skillId, skill, slugsBySkill))
         .sort(bySkillRelevance),
     }))

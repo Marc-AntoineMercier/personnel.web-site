@@ -19,11 +19,13 @@ const LOCALE_CODES = Object.keys(LOCALES);
 test.each([
   ['projectCategories', PROJECT_CATEGORIES],
   ['skillCategories', SKILL_CATEGORIES],
-] as const)('every locale labels every %s and nothing else', (name, ids) => {
+] as const)('every locale labels every %s and nothing else', (name, categories) => {
+  const ids = Object.keys(categories);
+
   for (const code of LOCALE_CODES) {
     const labels = LOCALES[code]!.content[name] as Record<string, string>;
 
-    expect(Object.keys(labels).sort()).toEqual([...ids].sort());
+    expect(Object.keys(labels).sort()).toEqual(ids.sort());
     for (const label of Object.values(labels)) expect(label.trim()).not.toBe('');
   }
 });
@@ -40,7 +42,7 @@ test('every locale names every kind of link', () => {
 test('every skill has a name, a known category and a known level', () => {
   for (const skill of Object.values(SKILLS)) {
     expect(skill.name).not.toBe('');
-    expect(SKILL_CATEGORIES).toContain(skill.category);
+    expect(Object.values(SKILL_CATEGORIES)).toContain(skill.category);
     expect(SKILL_LEVELS).toContain(skill.level);
   }
 });

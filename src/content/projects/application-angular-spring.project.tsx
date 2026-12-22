@@ -1,10 +1,13 @@
+import { PROJECT_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
 import { defineProject } from '@/services/projects/project.define';
 
 const { angular, typescript, java, 'spring-boot': springBoot, docker } = SKILLS;
 
+const { web } = PROJECT_CATEGORIES;
+
 export default defineProject({
-  category: 'web',
+  category: web,
   skills: [
     angular,
     typescript,

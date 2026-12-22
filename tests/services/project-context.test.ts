@@ -23,9 +23,9 @@ describe('getSearchContext', () => {
     const labels = (code: string) =>
       LOCALES[code]?.content.projectCategories as Record<string, string>;
 
-    expect(Object.keys(french)).toEqual([...PROJECT_CATEGORIES]);
+    expect(Object.keys(french)).toEqual(Object.keys(PROJECT_CATEGORIES));
 
-    for (const id of PROJECT_CATEGORIES) {
+    for (const id of Object.keys(PROJECT_CATEGORIES)) {
       expect(french[id]).toBe(labels('fr')[id]);
       expect(english[id]).toBe(labels('en')[id]);
     }

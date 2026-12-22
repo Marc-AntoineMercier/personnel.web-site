@@ -1,3 +1,4 @@
+import { PROJECT_CATEGORIES } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
 import { defineProject } from '@/services/projects/project.define';
 
@@ -12,8 +13,10 @@ const {
   docker,
 } = SKILLS;
 
+const { api } = PROJECT_CATEGORIES;
+
 export default defineProject({
-  category: 'api',
+  category: api,
   skills: [
     java,
     springBoot,

@@ -22,20 +22,20 @@ type Options = {
 const TOOLS = {
   typescript: {
     name: 'TypeScript',
-    category: 'languages',
+    category: { id: 'languages' },
     level: 'core',
     icon: '/logos/typescript.svg',
   },
   solid: {
     name: 'Solid',
-    category: 'frontend',
+    category: { id: 'frontend' },
     level: 'core',
     icon: '/logos/solid.svg',
   },
-  vite: { name: 'Vite', category: 'tools', level: 'practiced' },
+  vite: { name: 'Vite', category: { id: 'tools' }, level: 'practiced' },
   rust: {
     name: 'Rust',
-    category: 'languages',
+    category: { id: 'languages' },
     level: 'learning',
     icon: '/logos/rust.svg',
   },

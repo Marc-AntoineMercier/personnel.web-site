@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 
-import { PROJECT_CATEGORIES } from '@/content/categories';
+import { PROJECT_CATEGORIES, type ProjectCategory } from '@/content/categories';
 import { SKILLS } from '@/content/skills';
 import type { ProjectSource } from '@/services/projects/project.types';
 import type { Skill } from '@/services/skills';
@@ -8,7 +8,10 @@ import type { Skill } from '@/services/skills';
 const CONTENT = '@/services/projects/project.content';
 const LOCALES = '@/contexts/i18n/i18n.locales';
 
-const [publishedCategory, draftCategory] = PROJECT_CATEGORIES as [string, string];
+const [publishedCategory, draftCategory] = Object.values(PROJECT_CATEGORIES) as [
+  ProjectCategory,
+  ProjectCategory,
+];
 const [publishedSkill, draftSkill] = Object.values(SKILLS) as [Skill, Skill];
 
 export type ProjectTexts = {
@@ -32,7 +35,7 @@ const state: {
   profile: Record<string, Record<string, unknown>>;
 } = { profile: {} };
 
-function fixture(slug: string, category: string, skill: Skill, draft: boolean): ProjectSource {
+function fixture(slug: string, category: ProjectCategory, skill: Skill, draft: boolean): ProjectSource {
   return {
     slug,
     category,
