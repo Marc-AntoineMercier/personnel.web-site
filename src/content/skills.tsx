@@ -2,6 +2,7 @@ import { defineSkill } from '@/services/skills/skill.define';
 
 import airflow from './logos/airflow.svg';
 import angular from './logos/angular.svg';
+import aws from './logos/aws.svg';
 import bootstrap from './logos/bootstrap.svg';
 import capacitor from './logos/capacitor.svg';
 import csharp from './logos/csharp.svg';
@@ -10,9 +11,11 @@ import cypress from './logos/cypress.svg';
 import docker from './logos/docker.svg';
 import docusaurus from './logos/docusaurus.svg';
 import dotnet from './logos/dotnet.svg';
+import express from './logos/express.svg';
 import git from './logos/git.svg';
 import githubActions from './logos/github-actions.svg';
 import godot from './logos/godot.svg';
+import golang from './logos/golang.svg';
 import graphql from './logos/graphql.svg';
 import html from './logos/html.svg';
 import ionic from './logos/ionic.svg';
@@ -20,7 +23,10 @@ import java from './logos/java.svg';
 import javascript from './logos/javascript.svg';
 import jenkins from './logos/jenkins.svg';
 import jest from './logos/jest.svg';
+import jwt from './logos/jwt.svg';
+import latex from './logos/latex.svg';
 import mariadb from './logos/mariadb.svg';
+import mkdocs from './logos/mkdocs.svg';
 import mongodb from './logos/mongodb.svg';
 import mui from './logos/mui.svg';
 import mysql from './logos/mysql.svg';
@@ -30,10 +36,13 @@ import postgresql from './logos/postgresql.svg';
 import postman from './logos/postman.svg';
 import python from './logos/python.svg';
 import raspberryPi from './logos/raspberry-pi.svg';
+import reactNative from './logos/react-native.svg';
 import react from './logos/react.svg';
 import redis from './logos/redis.svg';
+import rust from './logos/rust.svg';
 import solid from './logos/solid.svg';
 import springBoot from './logos/spring-boot.svg';
+import sql from './logos/sql.svg';
 import swagger from './logos/swagger.svg';
 import tailwindcss from './logos/tailwindcss.svg';
 import terraform from './logos/terraform.svg';
@@ -94,18 +103,20 @@ export const SKILLS = {
   java: defineSkill({
     name: 'Java',
     category: 'languages',
-    level: 'practiced',
+    level: 'core',
     icon: java,
   }),
   rust: defineSkill({
     name: 'Rust',
     category: 'languages',
     level: 'practiced',
+    icon: rust,
   }),
   golang: defineSkill({
     name: 'Go',
     category: 'languages',
     level: 'practiced',
+    icon: golang,
   }),
   vue: defineSkill({
     name: 'Vue',
@@ -134,7 +145,7 @@ export const SKILLS = {
   postgresql: defineSkill({
     name: 'PostgreSQL',
     category: 'databases',
-    level: 'practiced',
+    level: 'core',
     icon: postgresql,
   }),
   mysql: defineSkill({
@@ -152,7 +163,7 @@ export const SKILLS = {
   docker: defineSkill({
     name: 'Docker',
     category: 'devops',
-    level: 'practiced',
+    level: 'core',
     icon: docker,
   }),
   terraform: defineSkill({
@@ -165,6 +176,7 @@ export const SKILLS = {
     name: 'AWS',
     category: 'devops',
     level: 'practiced',
+    icon: aws,
   }),
   godot: defineSkill({
     name: 'Godot',
@@ -200,12 +212,19 @@ export const SKILLS = {
     name: 'SQL',
     category: 'databases',
     level: 'practiced',
+    icon: sql,
   }),
   react: defineSkill({
     name: 'React',
     category: 'frontend',
     level: 'core',
     icon: react,
+  }),
+  'react-native': defineSkill({
+    name: 'React Native',
+    category: 'mobile',
+    level: 'practiced',
+    icon: reactNative,
   }),
   bootstrap: defineSkill({
     name: 'Bootstrap',
@@ -241,6 +260,7 @@ export const SKILLS = {
     name: 'Express',
     category: 'backend',
     level: 'practiced',
+    icon: express,
   }),
   graphql: defineSkill({
     name: 'GraphQL',
@@ -252,6 +272,7 @@ export const SKILLS = {
     name: 'JWT',
     category: 'backend',
     level: 'practiced',
+    icon: jwt,
   }),
   swagger: defineSkill({
     name: 'Swagger',
@@ -317,11 +338,13 @@ export const SKILLS = {
     name: 'MkDocs',
     category: 'testing',
     level: 'practiced',
+    icon: mkdocs,
   }),
   latex: defineSkill({
     name: 'LaTeX',
     category: 'tools',
     level: 'practiced',
+    icon: latex,
   }),
   'raspberry-pi': defineSkill({
     name: 'Raspberry Pi',
