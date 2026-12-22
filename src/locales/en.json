@@ -167,6 +167,7 @@
       "web": "Web",
       "mobile": "Mobile",
       "api": "API",
+      "cloud": "Cloud",
       "desktop": "Desktop",
       "games": "Games",
       "iot": "IoT"
@@ -184,26 +185,44 @@
       "hardware": "Hardware & IoT"
     },
     "projects": {
-      "exemple-web": {
-        "title": "Example: web application",
-        "summary": "Presentation text to write.",
-        "role": "Role to write",
+      "docuscan": {
+        "title": "Docuscan",
+        "summary": "Web application that reads invoices (PDF, DOCX, TXT, CSV), extracts the supplier, date, taxes and total, then lets you correct the fields, search, export and follow statistics.",
+        "role": "Sole developer: interface, API and infrastructure",
         "details": [
-          "Detailed description to write.",
-          "This text can contain several paragraphs."
+          "The interface is built with Nuxt 4, Nuxt UI and Tailwind CSS: upload with progress, a document table with bulk selection and deletion, file preview, editing of the extracted fields, duplicate detection and a monthly dashboard. Search is typed in a single field with GitHub-style criteria (status, format, supplier, total, date range).",
+          "The API is built with .NET 8, Entity Framework Core and PostgreSQL. One extractor per format reads the text, then separate rules (supplier, date, taxes, total) pull out the fields. Results export to CSV and migrations are versioned. Tests use xUnit for the API and Vitest for the interface.",
+          "Everything deploys with Docker Compose behind Caddy (automatic HTTPS), from images that GitHub Actions publishes to GHCR. The code lives in three private repositories: interface, API and infrastructure."
         ]
       },
-      "exemple-api": {
-        "title": "Example: API",
-        "summary": "Presentation text to write."
+      "site-personnel": {
+        "title": "This site",
+        "summary": "My bilingual static portfolio: projects with GitHub-style search, skills, a blog and a way to contact me.",
+        "details": [
+          "The site is written in TypeScript with Solid 2.0, Tailwind CSS and Vite. The content (projects, skills, profile) lives in data files and in the French and English dictionaries, with no hard-coded text in components.",
+          "Vitest checks the content, the translations and the design. GitHub Actions verifies every change, then publishes the site to GitHub Pages."
+        ]
       },
-      "exemple-mobile": {
-        "title": "Example: mobile application",
-        "summary": "Presentation text to write."
+      "creative-jam": {
+        "title": "Creative Jam",
+        "summary": "2D game made by a team of five during a game jam, with Godot 4.",
+        "details": [
+          "The game is made with Godot 4.7 and GDScript. The code is organised around a state machine for the character, a system for interacting with objects in the scene and a game clock that broadcasts its events."
+        ]
       },
-      "exemple-jeu": {
-        "title": "Example: game",
-        "summary": "Presentation text to write."
+      "infonuagique-aws": {
+        "title": "AWS infrastructure with Terraform",
+        "summary": "Final exam of the cloud computing course: a network and a web server described in Terraform on AWS.",
+        "details": [
+          "The Terraform code creates a VPC with public and private subnets spread across availability zones, a security group for HTTPS access, a key pair and an EC2 instance in a public subnet."
+        ]
+      },
+      "controle-raspberry-pi": {
+        "title": "Raspberry Pi control",
+        "summary": "Spring Boot application designed to control a Raspberry Pi with the Pi4J library.",
+        "details": [
+          "The project combines Spring Boot, Spring Data JPA and Spring Data REST with a MariaDB database, and adds Pi4J to control the Raspberry Pi."
+        ]
       }
     }
   }

@@ -167,6 +167,7 @@
       "web": "Web",
       "mobile": "Mobile",
       "api": "API",
+      "cloud": "Infonuagique",
       "desktop": "Bureau",
       "games": "Jeux",
       "iot": "IoT"
@@ -184,26 +185,44 @@
       "hardware": "Matériel et IoT"
     },
     "projects": {
-      "exemple-web": {
-        "title": "Exemple : application web",
-        "summary": "Texte de présentation à écrire.",
-        "role": "Rôle à écrire",
+      "docuscan": {
+        "title": "Docuscan",
+        "summary": "Application web qui lit des factures (PDF, DOCX, TXT, CSV), en extrait le fournisseur, la date, les taxes et le total, puis laisse corriger les champs, chercher, exporter et suivre des statistiques.",
+        "role": "Seul développeur : interface, API et infrastructure",
         "details": [
-          "Description détaillée à écrire.",
-          "Ce texte peut contenir plusieurs paragraphes."
+          "L'interface est en Nuxt 4 avec Nuxt UI et Tailwind CSS : téléversement avec progression, tableau des documents avec sélection et suppression en lot, aperçu du fichier, édition des champs extraits, détection des doublons et tableau de bord mensuel. La recherche se tape dans un seul champ avec des critères à la GitHub (statut, format, fournisseur, total, intervalle de dates).",
+          "L'API est en .NET 8 avec Entity Framework Core et PostgreSQL. Un extracteur par format lit le texte, puis des règles distinctes (fournisseur, date, taxes, total) en tirent les champs. Les résultats s'exportent en CSV et les migrations sont versionnées. Les tests utilisent xUnit côté API et Vitest côté interface.",
+          "Le tout se déploie avec Docker Compose derrière Caddy (HTTPS automatique), à partir d'images publiées dans GHCR par GitHub Actions. Le code est réparti en trois dépôts privés : interface, API et infrastructure."
         ]
       },
-      "exemple-api": {
-        "title": "Exemple : API",
-        "summary": "Texte de présentation à écrire."
+      "site-personnel": {
+        "title": "Ce site",
+        "summary": "Mon site de présentation, bilingue et statique : projets avec recherche à la GitHub, compétences, blog et contact.",
+        "details": [
+          "Le site est écrit en TypeScript avec Solid 2.0, Tailwind CSS et Vite. Le contenu (projets, compétences, profil) vit dans des fichiers de données et dans les dictionnaires français et anglais, sans texte en dur dans les composants.",
+          "Vitest vérifie le contenu, les traductions et le design. GitHub Actions contrôle chaque changement puis publie le site sur GitHub Pages."
+        ]
       },
-      "exemple-mobile": {
-        "title": "Exemple : application mobile",
-        "summary": "Texte de présentation à écrire."
+      "creative-jam": {
+        "title": "Creative Jam",
+        "summary": "Jeu 2D réalisé en équipe de cinq pendant une jam, avec Godot 4.",
+        "details": [
+          "Le jeu est fait avec Godot 4.7 et GDScript. Le code s'organise autour d'une machine à états pour le personnage, d'un système d'interactions avec les objets de la scène et d'une horloge de jeu qui diffuse ses événements."
+        ]
       },
-      "exemple-jeu": {
-        "title": "Exemple : jeu",
-        "summary": "Texte de présentation à écrire."
+      "infonuagique-aws": {
+        "title": "Infrastructure AWS avec Terraform",
+        "summary": "Épreuve finale du cours d'infonuagique : un réseau et un serveur web décrits en Terraform sur AWS.",
+        "details": [
+          "Le code Terraform crée un VPC avec des sous-réseaux publics et privés répartis sur plusieurs zones de disponibilité, un groupe de sécurité pour l'accès HTTPS, une paire de clés et une instance EC2 dans un sous-réseau public."
+        ]
+      },
+      "controle-raspberry-pi": {
+        "title": "Contrôle d'un Raspberry Pi",
+        "summary": "Application Spring Boot conçue pour contrôler un Raspberry Pi avec la bibliothèque Pi4J.",
+        "details": [
+          "Le projet combine Spring Boot, Spring Data JPA et Spring Data REST avec une base MariaDB, et ajoute Pi4J pour contrôler le Raspberry Pi."
+        ]
       }
     }
   }

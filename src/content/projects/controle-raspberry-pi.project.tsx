@@ -1,8 +1,8 @@
 import { defineProject } from '@/services/projects/project.define';
 
 export default defineProject({
-  category: 'games',
-  skills: ['typescript'],
+  category: 'iot',
+  skills: ['java', 'spring-boot'],
   links: [],
-  period: { from: '2024-09', to: '2025-02' },
+  period: { from: '2025-01', to: '2025-01' },
 });
